@@ -1,0 +1,816 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>معين — معاينة تجربة الاستخدام</title>
+<style>
+:root { color-scheme: dark; background:#0e141c; color:#f3f1ea; font-family:"Azkar Ruqaa","Azkar Naskh",serif; }
+* { box-sizing:border-box; }
+body { margin:0; }
+main { max-width:1440px; margin:auto; padding:16px clamp(12px,2.5vw,32px); }
+header,nav,.toolbar,.demo-actions { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
+header { margin-bottom:12px; column-gap:12px; }
+header img { width:48px; height:48px; object-fit:contain; }
+nav { margin-inline-start:auto; }
+h1 { margin:0; font:400 34px/1.1 "Azkar Ruqaa","Azkar Naskh",serif; }
+p { margin:4px 0; color:#b4c3d2; font-size:13px; }
+button,a,select { font: inherit; font-size:14px; padding:8px 10px; border-radius:7px; border:1px solid #34485f; color:#f3f1ea; background:#172536; cursor:pointer; }
+button[aria-pressed=true] { border-color:#e1b867; }
+@media (hover: hover) {
+  :is(button,select,a[href]):not(:disabled):hover:not(:focus-visible) { border-color:#d6ac79; background-color:#344052; }
+  .preview-tools > summary:hover:not(:focus-visible) { background-color:#344052; }
+}
+button[aria-pressed=true] { background:#23364d; }
+:where(button,select,a,summary):focus-visible { outline:2px solid #e1b867; outline-offset:-2px; }
+.surfaces { display:grid; grid-template-columns:minmax(0, calc(var(--demo-width,440px) + 2px)) minmax(0,1fr); gap:14px; align-items:start; }
+section { min-width:0; background:#131e2b; border:1px solid #34485f; border-radius:12px; overflow:hidden; }
+h2 { font-size:12px; font-weight:600; margin:0; padding:10px 12px; }
+iframe { width:100%; height:548px; border:0; display:block; background:#0e141c; }
+#popup { width:100%; }
+#popupSection { width:min(calc(var(--demo-width,440px) + 2px),100%); }
+#card { height:548px; }
+#sideSection { margin-top:14px; max-width:430px; }
+#side { height:510px; }
+#welcomePreview { width:min(780px,calc(100vw - 24px)); max-width:none; padding:0; border:1px solid #405c76; border-radius:14px; background:#131e2b; }
+#welcomePreview > form { display:flex; justify-content:flex-end; padding:6px; }
+#welcomeFrame { height:min(620px,calc(100dvh - 94px)); }
+#welcomePreview::backdrop { background:#08111bd9; }
+#mushafPreview { padding:0; border:1px solid #405c76; border-radius:18px; width:min(960px, calc(100% - 24px)); max-width:none; max-height:none; overflow:hidden; background:#0e141c; }
+#mushafPreview::backdrop { background:#08111bd9; }
+#mushafFrame { height:min(900px, calc(100dvh - 26px)); }
+@media(max-width:480px) {
+  #mushafPreview { width:100%; border:0; border-radius:0; }
+  #mushafFrame { height:100dvh; }
+}
+.ai-preview-launch { display:flex; align-items:center; flex-wrap:wrap; gap:6px 12px; margin-block:0 10px; }
+.ai-preview-launch button { color:#f7dfc2; background:#22374b; border-color:#af8057; font-weight:700; }
+.ai-preview-launch button:hover { background:#354b60; }
+.preview-tools { margin-block:0 12px; }
+.preview-tools > summary { display:list-item; border-radius:7px; width:max-content; min-height:32px; padding:4px 8px; cursor:pointer; color:#d7e4ed; }
+.preview-tools[open] > summary { margin-bottom:6px; }
+.demo-actions { gap:6px; }
+.toolbar { margin-block:9px 0; gap:8px; }
+.paper-picker { display:flex; gap:5px; margin-inline-end:8px; }
+.icon-sample { display:inline-flex; direction:ltr; align-items:center; justify-content:center; min-height:42px; gap:10px; border:1px solid #34485f; border-radius:8px; padding:3px 8px; }
+.icon-sample.paper { background:#f1f2f1; color:#222; }
+.icon-sample.dark { background:#20324a; }
+.icon-sample span { font-size:10px; }
+[hidden] { display:none!important; }
+#demoStatus { margin-block:8px 0; }
+#typefaceGallery { margin-block: 0 14px; padding: clamp(12px, 2vw, 24px); font-family: "Azkar Naskh", serif; }
+.font-gallery-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.font-gallery-head h2 { font-size: 23px; padding: 0; }
+.font-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr)); gap: 8px; }
+.font-specimen {
+  display: flex; flex-direction: column;
+  min-width: 0; padding: 12px; border: 1px solid #405c76; border-radius: 9px 8px 10px 8px;
+  background: linear-gradient(150deg, #192d45f2, #102237f5), var(--specimen-paint) center / cover;
+}
+.font-specimen h3 { margin: 0; font-size: 15px; color: #f4bc89; }
+.font-specimen p { margin: 0; }
+.font-specimen .specimen-kind { color: #aabfd1; min-height: 20px; font-size: 12px; }
+.font-specimen .specimen-heading { margin-top: 9px; color: #f7e6d3; font: 400 23px/1.6 var(--specimen-face); }
+.font-specimen .specimen-reading { font: 400 21px/1.95 var(--specimen-face); color: #f3e4d0; }
+.font-specimen .specimen-detail { margin-top: auto; border-top: 1px solid #405c76; padding-top: 5px; color: #b8cddd; font: 400 13px/1.5 var(--specimen-face); }
+@media(max-width:867px) { .surfaces{ grid-template-columns:minmax(0,1fr); } nav{margin-inline-start:0;} }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img id="brand" alt="">
+    <div><h1>معين</h1><p id="previewVersion"></p></div>
+    <nav aria-label="ألوان المعاينة">
+      <button id="dark" type="button">اليان · داكن</button>
+      <button id="light" type="button">اليان · فاتح</button>
+      <button id="classic" type="button">أسود وذهبي</button>
+      <button id="telegram" type="button">ورق البرقية</button>
+    </nav>
+  </header>
+  <div class="ai-preview-launch">
+    <button id="aiWaitDemo" type="button" aria-pressed="false">جرّب الذِّكر أثناء انتظار الرد</button>
+    <p id="aiPreviewGuide">يظهر الذِّكر أثناء انتظار الرد. يمكنك تخصيصه من الإعدادات ← التذكيرات.</p>
+  </div>
+  <details class="preview-tools">
+    <summary>أدوات المعاينة</summary>
+    <div class="demo-actions">
+      <button id="motion" type="button">إيقاف الحركة</button>
+      <button id="show" type="button">افتح البطاقة</button>
+      <button id="long" type="button">جرّب آية طويلة</button>
+      <button id="repeat" type="button">جرّب العدّاد</button>
+      <button id="quickDemo" type="button">جرّب الذكر السريع</button>
+      <button id="prayerCueDemo" type="button">جرّب التذكير قبل الصلاة</button>
+      <button id="beadDemo" type="button">جرّب المسبحة</button>
+      <button id="authDemo" type="button" aria-pressed="false">جرّب صفحة دخول</button>
+      <button id="verses" type="button">جرّب فواصل الآيات</button>
+      <button id="quranAudit" type="button">راجع بطاقات القرآن</button>
+      <button id="retry" type="button">اختبر رجوع الذكر</button>
+      <button id="typefaces" type="button" aria-expanded="false" aria-controls="typefaceGallery">قارن الخطوط العربية</button>
+      <button id="welcomeDemo" type="button">صفحة الترحيب</button>
+      <button id="feedbackDemo" type="button">ملاحظات الإزالة</button>
+    </div>
+    <div class="toolbar">
+      <div class="paper-picker" id="paperPicker" role="group" aria-label="خلفية البطاقة">
+        <button id="linen" type="button">فرشاة زيتية</button>
+        <button id="margin" type="button">خامة هادئة</button>
+      </div>
+      <label for="sampleSite">الموقع التجريبي</label>
+      <select id="sampleSite" dir="ltr">
+        <option value="https://reading.example/">reading.example</option>
+        <option value="https://work.example/">work.example</option>
+      </select>
+      <p>أيقونة كروم بالحجم الفعلي</p>
+      <div class="icon-sample paper"><img data-size="16" width="16" height="16" alt="16 pixels"><span>16 px</span><img data-size="32" width="32" height="32" alt="32 pixels"><span>32 px</span></div>
+      <div class="icon-sample dark"><img data-size="16" width="16" height="16" alt="16 pixels"><span>16 px</span><img data-size="32" width="32" height="32" alt="32 pixels"><span>32 px</span></div>
+    </div>
+    <p id="demoStatus" role="status"></p>
+  </details>
+  <section id="typefaceGallery" aria-labelledby="typefaceTitle" hidden>
+    <div class="font-gallery-head">
+      <h2 id="typefaceTitle">مقارنة الخطوط العربية</h2>
+      <p>نفس العنوان، ونفس مقتطف الآية، ونفس الحجم في كل عيّنة.</p>
+    </div>
+    <div id="fontSpecimens" class="font-grid"></div>
+    <p id="localFontsNote" hidden>الخطوط المعتمدة على macOS تظهر عند توفّرها على الجهاز.</p>
+  </section>
+  <div class="surfaces">
+    <section id="popupSection"><h2 id="popupHeading">نافذة الإضافة</h2><iframe id="popup" title="نافذة إضافة معين"></iframe></section>
+    <section><h2>البطاقة العائمة · غيّر الحجم من أزرار البطاقة</h2><iframe id="card" title="معاينة البطاقة العائمة" allowfullscreen></iframe></section>
+  </div>
+  <section id="sideSection" hidden><h2>لوحة القراءة الجانبية</h2><iframe id="side" title="لوحة معين الجانبية"></iframe></section>
+</main>
+<dialog id="welcomePreview" aria-label="صفحات الترحيب والملاحظات">
+  <form method="dialog"><button>إغلاق المعاينة</button></form>
+  <iframe id="welcomeFrame" title="صفحة معين"></iframe>
+</dialog>
+<dialog id="mushafPreview" aria-label="معاينة المصحف"><iframe id="mushafFrame" title="المصحف"></iframe></dialog>
+<script>
+
+@@EXTENSION_LINE@@
+@@FEATURES@@
+
+
+const now = new Date();
+const day = date => [date.getFullYear(), date.getMonth() + 1, date.getDate()].map(value => String(value).padStart(2, "0")).join("-");
+let hijriRequest;
+let hijriRetryAfter = 0;
+
+async function refreshPreviewHijri(A) {
+  const eligible = () => {
+    const settings = A.normalizeSettings(areas.sync.azkar_settings);
+    return settings.egyptHijri && !settings.hijriOffset &&
+      Intl.DateTimeFormat().resolvedOptions().timeZone === "Africa/Cairo";
+  };
+  if (!eligible()) return { ok:false };
+  const today = new Date();
+  const cached = areas.local[A.HIJRI_CONFIRMATION_KEY];
+  if (cached?.date === A.dateKey(today)) return { ok:true };
+  if (hijriRequest) return hijriRequest;
+  if (+today < hijriRetryAfter) return { ok:false };
+
+  hijriRequest = (async () => {
+    try {
+      const response = await fetch(A.CALENDAR_AUTHORITY, {
+        credentials:"omit", cache:"no-store", signal:AbortSignal.timeout(5000)
+      });
+      const confirmation = response.ok ? A.parseAuthorityDate(await response.text(), today) : null;
+      if (confirmation?.date === A.dateKey(today) && confirmation.date === A.dateKey() && eligible()) {
+        await set("local", { [A.HIJRI_CONFIRMATION_KEY]:confirmation });
+        return { ok:true };
+      }
+    } catch {
+      // Offline and blocked requests leave the calculated calendar available.
+    }
+    hijriRetryAfter = Date.now() + 5 * 60000;
+    return { ok:false };
+  })();
+  try { return await hijriRequest; }
+  finally { hijriRequest = null; }
+}
+
+const tomorrow = new Date(now);
+tomorrow.setDate(tomorrow.getDate() + 1);
+const times = { Fajr:"05:11", Sunrise:"06:38", Dhuhr:"11:44", Asr:"14:35", Maghrib:"16:50", Isha:"18:12" };
+const areas = {
+  sync: {
+    azkar_settings: {
+      activeCategory:"all", style:"watercolor", theme:"dark",
+      prayerEnabled:true, prayerCard:true, prayerLat:30.0444, prayerLng:31.2357,
+      prayerCity:"القاهرة · بيانات تجريبية", prayerCityEn:"Cairo · Preview location", prayerZone:"Africa/Cairo", prayerDate:day(now), prayerTimings:times,
+      prayerTomorrow:{ date:day(tomorrow), timings:{ ...times, Fajr:"05:12" } }
+    },
+    azkar_saved:[]
+  },
+  local:{},
+  session:{}
+};
+const listeners = new Map();
+const tabActivation = new Set();
+window.demoSiteUrl = "https://reading.example/";
+let featuresQueue = Promise.resolve();
+const featureStorage = {
+  async write(area,patch) {
+    await set(area,patch,{persist:false});
+    if (!persistPreviewState() && location.protocol !== "file:") throw new Error("Preview storage unavailable");
+  },
+  async remove(area,keys) {
+    await featureStorage.write(area,Object.fromEntries(keys.map(key => [key,undefined])));
+    for (const key of keys) delete areas[area][key];
+  }
+};
+const previewStateKey = "azkar-preview-state-v2";
+const previewKeys = {
+  sync: ["azkar_settings", "azkar_saved", "azkar_focus_until"],
+  local: ["azkar_site_modes", "azkar_beads", "azkar_bead_placement", "azkar_mushaf_position",
+    "azkar_mushaf_bookmark", "azkar_general_cycle", "azkar_session_morning", "azkar_session_evening",
+    "azkar_reading_history", "azkar_floating_progress", "azkar_personal_entries", "azkar_lastshown", "mueen_reminder_activity", "mueen_quran_listening_v1", "mueen_quran_playback_preferences_v1", "mueen_prayer_cues", "mueen_guided_tour_2_popup", "mueen_guided_tour_2_reader", "mueen_guided_tour_2_card"]
+};
+const samplePrayerFields = ["prayerLat", "prayerLng", "prayerCity", "prayerCityEn", "prayerZone", "prayerDate", "prayerTimings", "prayerTomorrow", "prayerConfig"];
+
+function previousPreviewValue(key) {
+  try { return JSON.parse(localStorage.getItem(key) || "null"); }
+  catch { return null; }
+}
+
+function loadPreviewState() {
+  const state = previousPreviewValue(previewStateKey);
+  if (state?.sync && state?.local) {
+    for (const [area, keys] of Object.entries(previewKeys)) {
+      for (const key of keys) {
+        if (Object.hasOwn(state[area], key)) areas[area][key] = state[area][key];
+      }
+    }
+    areas.sync.azkar_settings = { ...sampleSettings, ...areas.sync.azkar_settings };
+    return;
+  }
+  const bead = previousPreviewValue("azkar-preview-bead");
+  Object.assign(areas.sync.azkar_settings, bead?.preferences, previousPreviewValue("azkar-preview-reminder-preferences"));
+  Object.assign(areas.local, {
+    azkar_beads: bead?.record, azkar_bead_placement: bead?.placement,
+    azkar_site_modes: previousPreviewValue("azkar-preview-site-modes"),
+    azkar_general_cycle: previousPreviewValue("azkar-preview-general-cycle"),
+    azkar_mushaf_position: previousPreviewValue("azkar-preview-mushaf"),
+    azkar_mushaf_bookmark: previousPreviewValue("azkar-preview-mushaf-bookmark")
+  });
+}
+
+function persistPreviewState() {
+  const state = Object.fromEntries(Object.entries(previewKeys).map(([area, keys]) => [
+    area, Object.fromEntries(keys.map(key => [key, areas[area][key]]))
+  ]));
+  state.sync.azkar_settings = { ...state.sync.azkar_settings };
+  if (!state.sync.azkar_settings.prayerPlace) {
+    for (const key of samplePrayerFields) if (JSON.stringify(state.sync.azkar_settings[key]) === JSON.stringify(sampleSettings[key])) delete state.sync.azkar_settings[key];
+  }
+  try {
+    localStorage.setItem(previewStateKey, JSON.stringify(state));
+    return true;
+  } catch {
+    // The preview can still work in memory if local storage is unavailable.
+    return false;
+  }
+}
+
+const sampleSettings = { ...areas.sync.azkar_settings };
+loadPreviewState();
+const onChange = new Set();
+const asset = path => extension.assets[path] || path;
+const clone = value => value === undefined ? undefined : structuredClone(value);
+const $ = id => document.getElementById(id);
+const status = text => { $("demoStatus").textContent = text; };
+
+function refreshPreviewControls() {
+  const settings = areas.sync.azkar_settings;
+  const profile = settings.style === "watercolor";
+  const theme = !profile ? settings.style : settings.theme === "auto"
+    ? (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark") : settings.theme;
+  const widths = $("popup").contentWindow.AZKAR?.POPUP_WIDTHS;
+  const width = widths?.[settings.popupSize] || widths?.standard || 440;
+  document.documentElement.style.setProperty("--demo-width", width + "px");
+  const english = settings.lang === "en";
+  const pixels = new Intl.NumberFormat(english ? "en" : "ar-EG-u-nu-arab", { useGrouping:false });
+  const sizeText = size => pixels.format(size) + (english ? " px" : " بكسل");
+  $("previewVersion").textContent = (english ? "Version " : "الإصدار ") + pixels.format(Number(extension.version));
+  $("popupHeading").textContent = (english ? "Extension popup" : "نافذة الإضافة") + " · " + sizeText(width);
+  const folder = profile ? (theme === "light" ? "yan-light/" : "") : settings.style + "/";
+  const icons = "assets/icons/" + folder;
+  $("brand").src = asset(icons + "tile.png");
+  document.querySelectorAll("[data-size]").forEach(img => {
+    img.src = asset(icons + "icon" + img.dataset.size + ".png");
+    img.alt = sizeText(Number(img.dataset.size));
+    img.nextElementSibling.textContent = img.alt;
+  });
+  for (const mode of ["dark","light","classic","telegram"]) $(mode).setAttribute("aria-pressed", String(mode === theme));
+  $("paperPicker").hidden = !profile;
+  for (const paper of ["linen","margin"]) $(paper).setAttribute("aria-pressed",
+    String(profile && (settings.paper || "linen") === paper));
+  $("motion").textContent = settings.motion === "off" ? "تشغيل الحركة" : "إيقاف الحركة";
+  $("motion").setAttribute("aria-pressed", String(settings.motion === "off"));
+}
+
+function set(area, patch, { persist = true } = {}) {
+  const changed = {};
+  for (const [key,value] of Object.entries(patch)) {
+    const previous = areas[area][key];
+    if (JSON.stringify(previous) === JSON.stringify(value)) continue;
+    changed[key] = { oldValue:clone(previous), newValue:clone(value) };
+    areas[area][key] = clone(value);
+  }
+  if (Object.keys(changed).length) {
+    queueMicrotask(() => onChange.forEach(fn => fn(changed, area)));
+    if (area === "sync" && changed.azkar_settings) refreshPreviewControls();
+    if (persist && previewKeys[area]?.some(key => Object.hasOwn(changed, key))) persistPreviewState();
+  }
+  return Promise.resolve();
+}
+
+function read(area, keys, callback) {
+  const selected = keys == null ? Object.keys(areas[area]) : Array.isArray(keys) ? keys : [keys];
+  const result = Object.fromEntries(selected.map(key => [key, clone(areas[area][key])]));
+  if (callback) queueMicrotask(() => callback(result));
+  return Promise.resolve(result);
+}
+
+function patchSettings(patch) {
+  return set("sync", { azkar_settings:{ ...areas.sync.azkar_settings, ...patch } });
+}
+
+function previewGeneralCycle(A, message, patch) {
+  if (!Number.isSafeInteger(message.round)) return {};
+  const previous = areas.local[A.GENERAL_CYCLE_KEY];
+  const cycle = A.advanceGeneralCycle(A.normalizeSettings(areas.sync.azkar_settings), message, previous);
+  if (cycle) patch[A.GENERAL_CYCLE_KEY] = cycle;
+  return { cycle: cycle || previous, cycleFinished: Boolean(cycle && cycle.completed > message.round) };
+}
+
+function dispatchCard(category, startId, guide = false) {
+  return new Promise(resolve => {
+    const callback = listeners.get("card");
+    if (!callback) return resolve({ shown:false });
+    const timeout = setTimeout(() => resolve({ shown:false, reason:"unavailable" }), 2500);
+    callback({ type:"AZKAR_PREVIEW", category, startId, guide }, {}, result => {
+      clearTimeout(timeout);
+      resolve(result);
+    });
+  });
+}
+
+let sideLoaded = false;
+function showSide() {
+  $("sideSection").hidden = false;
+  if (!sideLoaded) {
+    $("side").srcdoc = popupDocument("side");
+    sideLoaded = true;
+  }
+  $("sideSection").scrollIntoView({ block:"nearest" });
+}
+
+let mushafOpener;
+function showWelcome(feedback = false) {
+  const settings = areas.sync.azkar_settings;
+  const light = matchMedia("(prefers-color-scheme: light)").matches;
+  const A = $("popup").contentWindow?.AZKAR;
+  const {style, theme} = A?.getVisualTheme(settings, light) ?? {style:"watercolor", theme:"dark"};
+  const english = settings.lang === "en";
+  const font = settings.fontFace === "ruqaa" ? "ruqaa" : "naskh";
+  const source = extension.welcome.replace(/<html[^>]*>/, '<html class="azkar-popup" lang="' + (english ? 'en' : 'ar') +
+    '" dir="' + (english ? 'ltr' : 'rtl') + '" data-style="' + style + '" data-theme="' + theme + '" data-font="' + font + '">');
+  $("welcomeFrame").srcdoc = inlineAssets(feedback ? source.replace("<body>", "<body data-preview-feedback>") : source);
+  const dialog = $("welcomePreview");
+  dialog.querySelector("button").textContent = english ? "Close preview" : "إغلاق المعاينة";
+  if (!dialog.open) dialog.showModal();
+}
+$("welcomeDemo").addEventListener("click", () => showWelcome());
+$("feedbackDemo").addEventListener("click", () => showWelcome(true));
+
+function showMushaf(target, url, returnFocus = target.document.activeElement) {
+  const dialog = $("mushafPreview");
+  if (dialog.open) return;
+  mushafOpener = returnFocus;
+  mushafOpener?.focus({ preventScroll: true });
+  const source = inlineAssets(extension.mushaf);
+  const input = new URLSearchParams(url.split("?")[1] || "");
+  const params = new URLSearchParams();
+  for (const key of ["surah","ayah"]) {
+    const value = input.get(key);
+    if (value && /^\d{1,3}$/.test(value)) params.set(key,value);
+  }
+  if (input.get("guide") === "reading") params.set("guide","reading");
+  const query = params.toString().replaceAll("&","&amp;");
+  $("mushafFrame").srcdoc = query ? source.replace("<html ", '<html data-preview-query="' + query + '" ') : source;
+  dialog.showModal();
+}
+$("mushafPreview").addEventListener("close", () => {
+  if ($("mushafPreview").open) return;
+  void $("mushafFrame").contentWindow?.closePreviewRecitation?.();
+  $("mushafFrame").srcdoc = "";
+  // Wait for the reader iframe to release focus after its document is unloaded.
+  setTimeout(() => {
+    if (!$("mushafPreview").open) mushafOpener?.focus({ preventScroll: true });
+  }, 30);
+});
+
+window.installAzkarMock = (target, role) => {
+  target.document.hasFocus = () => true;
+  const shortcutKeys = extension.commands._execute_action.suggested_key;
+  const mac = /mac/i.test(navigator.userAgentData?.platform || navigator.platform);
+  function subscribe(collection, callback) {
+    collection.add(callback);
+    target.addEventListener("pagehide", () => collection.delete(callback), {once:true});
+  }
+  target.chrome = {
+    storage:{
+      ...Object.fromEntries(["sync","local"].map(area => [area,{
+        get:(keys,callback) => read(area,keys,callback), set:patch => set(area,patch)
+      }])),
+      onChanged:{ addListener:callback => subscribe(onChange, callback) }
+    },
+    tabs:{
+      query:async (_query, callback) => {
+        const tabs = [{id:1,url:window.demoSiteUrl}];
+        if (callback) queueMicrotask(() => callback(tabs));
+        return tabs;
+      },
+      onActivated:{addListener:callback => subscribe(tabActivation, callback)},
+      create:async ({ url }) => {
+        if (url?.split("?")[0] === "mushaf/index.html") showMushaf(target, url);
+        else status("تعديل الاختصار متاح في إعدادات كروم بعد تثبيت الإضافة.");
+      },
+      getCurrent:async () => role === "mushaf" ? {id:2} : null,
+      update:async () => {},
+      remove:async () => $("mushafPreview").close()
+    },
+    action:{ setIcon:async ({ path }) => { $("brand").src = asset((path[32] ?? path[128]).replace(/^\.\.\//, "")); } },
+    commands:{ getAll:async () => [{name:"_execute_action",shortcut:mac ? shortcutKeys.mac : shortcutKeys.default}] },
+    windows:{
+      getCurrent:async () => ({id:1}),
+      update:async () => {},
+      create:async ({ url }) => {
+        if (url?.split("?")[0] === "mushaf/index.html") showMushaf(target, url);
+        else if (url === "popup/index.html?surface=reader") showSide();
+        else throw new Error("Unsupported preview window");
+      }
+    },
+    sidePanel:{ open:async () => showSide() },
+    runtime:{
+      getManifest:() => ({version:extension.version,version_name:extension.version,commands:extension.commands}),
+      getPlatformInfo:async () => ({os:mac ? "mac" : /win/i.test(navigator.userAgentData?.platform || navigator.platform) ? "win" : "linux"}),
+      getURL:asset,
+      id:"mueen-preview",
+      getContexts:async () => $("mushafPreview").open
+        ? [{tabId:2, windowId:1, documentUrl:"mushaf/index.html"}] : [],
+      onMessage:{ addListener:callback => listeners.set(role,callback) },
+      async sendMessage(message,callback) {
+        if (message.target === "mueen-mushaf-guide") {
+          return new Promise(resolve => {
+            const reader = listeners.get("mushaf");
+            if (!reader || !$("mushafPreview").open || message.tabId !== 2) return resolve(false);
+            if (!reader(message,{id:"mueen-preview"},resolve)) resolve(false);
+          });
+        }
+        let result = {ok:false, reason:"unavailable"};
+        const muted = areas.sync.azkar_focus_until > Date.now();
+        const A = target.AZKAR;
+        if (A?.setPersonalRecords) A.setPersonalRecords(areas.local[A.PERSONAL_KEY]);
+        if (message.type?.startsWith("MUEEN_")) {
+          if (message.type === "MUEEN_PRAYER_CUE_CLAIM") {
+            const prefs = A.normalizeSettings(areas.sync.azkar_settings);
+            const mode = A.resolveSiteMode(A.siteHost(window.demoSiteUrl), areas.local[A.SITE_MODES_KEY], prefs.excludedSites);
+            if (role !== "card" || mode === "muted" || muted) return {ok:false,reason:"unavailable"};
+          }
+          const model = $("popup").contentWindow.AZKAR || A;
+          if (!model?.prayerAlerts) return {ok:false};
+          const next = featuresQueue.then(() => MueenFeatures.handle(model,featureStorage,message,areas));
+          featuresQueue = next.catch(() => {});
+          result = await next.catch(() => ({ok:false,reason:"write"}));
+          if (callback) callback(result);
+          return result;
+        }
+        if (message.type === "AZKAR_REFRESH_HIJRI" && A?.parseAuthorityDate) {
+          result = await refreshPreviewHijri(A);
+        }
+        if (message.type === "AZKAR_PERSONAL_UPDATE") {
+          const entries = A.changePersonal(areas.local[A.PERSONAL_KEY], message.action, message.entry);
+          if (!entries) return {ok:false};
+          await set("local", {[A.PERSONAL_KEY]:entries});
+          result = {ok:true};
+        }
+        if (message.type === "AZKAR_PATCH_SETTINGS") {
+          await set("sync", {azkar_settings:(target.AZKAR || $("popup").contentWindow.AZKAR).mergeSettings(areas.sync.azkar_settings, message.patch)});
+          result = {ok:true};
+        }
+        if (message.type === "AZKAR_SET_SITE_MODE") {
+          const A = target.AZKAR;
+          const settings = A.normalizeSettings(areas.sync.azkar_settings);
+          const rules = A.changeSiteMode(areas.local[A.SITE_MODES_KEY], message.host, message.mode, settings.excludedSites);
+          result = { ok: Boolean(rules) };
+          if (rules) {
+            await set("local", {[A.SITE_MODES_KEY]:rules});
+            result = {ok:true};
+          }
+        }
+        if (message.type === "AZKAR_CHANGE_SAVED") {
+          const A = target.AZKAR;
+          const saved = A.changeSaved(areas.sync[A.SAVED_KEY], message.id, message.save, message.save ? message.restore : undefined);
+          await set("sync", {[A.SAVED_KEY]:saved});
+          result = {ok:true};
+        }
+        if (message.type === "AZKAR_PAGE_OPENED") {
+          const A = target.AZKAR;
+          const settings = A.normalizeSettings(areas.sync.azkar_settings);
+          const entries = A.rotationEntries(A.rotationFor(settings).categories);
+          const { candidates, starts } = settings.activeCategory === "all"
+            ? A.generalChoices(entries, areas.local[A.GENERAL_CYCLE_KEY])
+            : { candidates: entries, starts: entries };
+          const event = MueenFeatures.cardEvent(A,settings,areas.local);
+          const startId = event?.entryId || A.resumeFloating(candidates, areas.local[A.FLOATING_PROGRESS_KEY]) || A.pickStart(starts, [])?.id;
+          const interval = settings.cardIntervalMinutes * 60000;
+          const remaining = interval - (Date.now() - (areas.local.azkar_lastshown || 0));
+          const mode = A.resolveSiteMode(A.siteHost(window.demoSiteUrl), areas.local[A.SITE_MODES_KEY], settings.excludedSites);
+          const show = Boolean(startId) && settings.enabled && mode === "normal" && (!["smart", "timer"].includes(settings.frequency) || remaining <= 0);
+          if (show && !muted) await set("local",{azkar_lastshown:Date.now()});
+          result = {show: show && !muted, muted, startId, reminderId:event?.id,
+            retryAfter: settings.frequency === "timer" ? (show ? interval : remaining) : undefined};
+        }
+        if (message.type === "AZKAR_COUNT_FLOATING") {
+          const A = target.AZKAR;
+          if (message.date && message.date !== A.dateKey()) return {ok:false};
+          const alreadyRead = A.completedGeneralCount(message, areas.local[A.GENERAL_CYCLE_KEY]);
+          if (alreadyRead) return alreadyRead;
+          const {patch, ...response} = A.countFloating(message.entryId, message.expected,
+            areas.local[A.FLOATING_PROGRESS_KEY], areas.local[A.READING_HISTORY_KEY]);
+          const round = patch && response.complete ? previewGeneralCycle(A, message, patch) : {};
+          if (patch) await set("local", patch);
+          result = {...response, ...round};
+        }
+        if (message.type === "AZKAR_AI_OPEN_MUSHAF") {
+          const prefs = A.normalizeSettings(areas.sync.azkar_settings);
+          const mode = A.resolveSiteMode(A.siteHost(window.demoSiteUrl), areas.local[A.SITE_MODES_KEY], prefs.excludedSites);
+          if (role === "card" && !muted && prefs.enabled && prefs.aiWaitEnabled && mode !== "muted") {
+            showMushaf(target, "mushaf/index.html", target.document.getElementById("aiPreviewInput"));
+            result = {ok:true};
+          }
+        }
+        if (["AZKAR_COUNT_BEAD","AZKAR_AI_COUNT_BEAD"].includes(message.type)) {
+          const A = target.AZKAR;
+          const record = A.incrementBead(areas.local[A.BEADS_KEY], message.phrase);
+          const settings = A.normalizeSettings(areas.sync.azkar_settings);
+          const mode = A.resolveSiteMode(A.siteHost(window.demoSiteUrl), areas.local[A.SITE_MODES_KEY], settings.excludedSites);
+          const allowed = message.type === "AZKAR_AI_COUNT_BEAD"
+            ? role === "card" && settings.aiWaitEnabled && mode !== "muted"
+            : settings.beadsEnabled && mode === "normal";
+          result = {ok: Boolean(record) && !muted && settings.enabled && allowed};
+          if (result.ok) await set("local", {[A.BEADS_KEY]:record});
+        }
+        if (message.type === "AZKAR_RESET_BEAD_SESSION") {
+          const liveSettings = A.normalizeSettings(areas.sync.azkar_settings);
+          const today = A.dateKey();
+          if (message.phrase !== liveSettings.beadPhrase || message.date !== today) return {ok:false};
+          const record = A.resetBeadSession(areas.local[A.BEADS_KEY], message.phrase, today);
+          if (!record) return {ok:false};
+          const nextSettings = A.mergeSettings(areas.sync.azkar_settings, {beadMode:"session"});
+          // Update both surfaces before notifying them and persist their state together.
+          set("local", {[A.BEADS_KEY]:record}, {persist:false});
+          set("sync", {azkar_settings:nextSettings}, {persist:false});
+          result = {ok:true, persisted:persistPreviewState()};
+        }
+        if (message.type === "AZKAR_QUICK_READY") {
+          const A = target.AZKAR;
+          const settings = A.normalizeSettings(areas.sync.azkar_settings);
+          const mode = A.resolveSiteMode(A.siteHost(window.demoSiteUrl), areas.local[A.SITE_MODES_KEY], settings.excludedSites);
+          if (muted || !A.quickOnSite(settings, mode)) result = {retry: 1000};
+          else {
+            const {state, event, ...response} = MueenFeatures.quickOffer(A,settings,areas.session.quick);
+            areas.session.quick = state;
+            result = {...response,reminderId:event?.id};
+          }
+        }
+        if (message.type === "AZKAR_SET_FOCUS") {
+          if (message.untilTomorrow !== true && !target.AZKAR.validFocusDuration(message.minutes)) result = {ok:false};
+          else {
+            const until = message.untilTomorrow === true ? new Date().setHours(24,0,0,0) : message.minutes ? Date.now() + message.minutes * 60000 : 0;
+            await set("sync", {azkar_focus_until:until});
+            result = {ok:true, until};
+          }
+        }
+        if (message.type === "AZKAR_MARK_READ") {
+          const A = target.AZKAR.recordReading ? target.AZKAR : $("popup").contentWindow.AZKAR;
+          if (message.date && message.date !== A.dateKey()) return {ok:false};
+          const history = areas.local[A.READING_HISTORY_KEY];
+          const patch = {[A.READING_HISTORY_KEY]: A.recordReading(history,message.entryId)};
+          result = {ok: true, ...previewGeneralCycle(A, message, patch)};
+          await set("local", patch);
+        }
+        if (message.type === "AZKAR_PREVIEW_TAB") {
+          const A = target.AZKAR;
+          const settings = A.normalizeSettings(areas.sync.azkar_settings);
+          const mode = A.resolveSiteMode(A.siteHost(window.demoSiteUrl), areas.local[A.SITE_MODES_KEY], settings.excludedSites);
+          if (muted) result = {shown:false, muted:true};
+          else if (!settings.enabled) result = {shown:false, reason:"disabled"};
+          else if (!(message.category && settings.categories[message.category]
+            ? A.rotationEntries([message.category], true).length : A.hasCardEntries(settings))) {
+            result = {shown:false, reason:"noCategories"};
+          }
+          else if (!A.siteHost(window.demoSiteUrl) || A.siteHost(window.demoSiteUrl) === "chromewebstore.google.com") result = {shown:false, reason:"unavailable"};
+          else if (mode !== "normal") result = {shown:false, reason:mode === "quick" ? "quickOnly" : "excluded"};
+          else {
+            result = await dispatchCard(message.category, undefined, message.guide === true);
+            if (result.shown && message.guide === true) $("card").scrollIntoView({block:"nearest"});
+          }
+        }
+        if (message.type === "AZKAR_FETCH_PRAYERS") {
+          result.timings = clone(target.AZKAR.prayerTimingsForDate(areas.sync.azkar_settings));
+          result.ok = Boolean(result.timings);
+        }
+        if (message.type === "AZKAR_TEST_NOTIFICATION") {
+          if (muted) result = {ok:false, muted:true};
+          else if (areas.sync.azkar_settings.enabled === false) result = {ok:false, reason:"disabled"};
+          else {
+            status("معاينة تنبيه تجريبي · معين");
+            result = {ok:true, preview:true};
+          }
+        }
+        if (message.type === "AZKAR_READING_SESSION") {
+          const azkar = target.AZKAR;
+          const key = azkar.SESSION_KEYS[message.category];
+          if (!key) return {ok:false};
+          const before = azkar.readingSession(message.category, areas.local[key]);
+          if (!before || message.date !== before.date) return {state:before};
+          const session = azkar.changeSession(message.category, areas.local[key], message.action, message.entryId, message.date);
+          const patch = {[key]:session?.started ? session : null};
+          if (azkar.completedReading(before, session, message.action, message.entryId)) {
+            const historyKey = azkar.READING_HISTORY_KEY;
+            patch[historyKey] = azkar.recordReading(areas.local[historyKey], message.entryId, message.date);
+          }
+          await set("local",patch);
+          result = {state:session};
+        }
+        if (callback) callback(result);
+        return result;
+      }
+    }
+  };
+};
+
+function inlineAssets(source) {
+  return source.replaceAll(/\.\.\/assets\/(?:fonts|icons|art)\/[\w.-]+/g, path => asset(path.slice(3)));
+}
+function popupDocument(surface, tab = "home") {
+  return inlineAssets(extension.popup
+    .replace('<html class="azkar-popup"', '<html class="azkar-popup" data-surface="' + surface + '" data-initial-tab="' + tab + '"'));
+}
+if (document.fonts && typeof FontFace === "function") for (const [family, file, weight] of [
+  ["Azkar Ruqaa", "ArefRuqaa-Regular.ttf", "400"],
+  ["Azkar Sans", "NotoSansArabic-VF.ttf", "100 900"], ["Azkar Naskh", "NotoNaskhArabic-Regular.ttf", "400"]
+]) {
+  document.fonts.add(new FontFace(family, 'url("' + asset("assets/fonts/" + file) + '")', { weight }));
+}
+
+const fontSpecimens = [
+  { name:"نوتو نسخ", kind:"نسخ للقراءة", file:"assets/fonts/NotoNaskhArabic-Regular.ttf" },
+  { name:"عارف رقعة", kind:"رقعة تقليدية", file:"assets/fonts/ArefRuqaa-Regular.ttf" },
+  { name:"رقّاص", kind:"مستوحى من الرقعة المصرية", file:"preview-fonts/Rakkas-Regular.ttf" },
+  { name:"فرح", kind:"طابع يدوي · macOS", local:"Farah" },
+  { name:"البيان", kind:"خط نصّي · macOS", local:"Al Bayan Plain" },
+  { name:"دمشق", kind:"خط واجهة · macOS", local:"Damascus" },
+  { name:"الكوفي القياسي", kind:"كوفي · macOS", local:"KufiStandardGK" },
+  { name:"نوتو سانس عربي", kind:"خط واجهة بدون زوائد", file:"assets/fonts/NotoSansArabic-VF.ttf" }
+];
+
+async function renderFontSpecimens() {
+  const grid = $("fontSpecimens");
+  grid.style.setProperty("--specimen-paint", `url("${asset("assets/art/paper-linen.webp")}")`);
+  const loaded = await Promise.all(fontSpecimens.map(async (sample, index) => {
+    const family = "Specimen " + index;
+    const source = sample.file ? `url("${asset(sample.file)}")` : `local("${sample.local}")`;
+    try {
+      const face = await new FontFace(family, source).load();
+      document.fonts.add(face);
+    } catch {
+      return null;
+    }
+    const tile = document.createElement("article");
+    tile.className = "font-specimen";
+    tile.style.setProperty("--specimen-face", `"${family}"`);
+    for (const [tag, css, text] of [
+      ["h3", "", sample.name], ["p", "specimen-kind", sample.kind],
+      ["p", "specimen-heading", "أذكار الصباح والمساء"],
+      ["p", "specimen-reading", "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ"],
+      ["p", "specimen-detail", "البقرة : ٢٠١"]
+    ]) {
+      const node = document.createElement(tag);
+      if (css) node.className = css;
+      node.textContent = text;
+      tile.append(node);
+    }
+    return tile;
+  }));
+  grid.replaceChildren(...loaded.filter(Boolean));
+  $("localFontsNote").hidden = loaded.every(Boolean);
+}
+
+let specimenLoad;
+$("typefaces").onclick = async () => {
+  const gallery = $("typefaceGallery");
+  gallery.hidden = !gallery.hidden;
+  $("typefaces").setAttribute("aria-expanded", String(!gallery.hidden));
+  if (gallery.hidden) return;
+  specimenLoad ??= renderFontSpecimens();
+  await specimenLoad;
+  if (!gallery.hidden) gallery.scrollIntoView({ block:"nearest" });
+};
+$("popup").addEventListener("load", () => {
+  const app = $("popup").contentDocument.querySelector("#app");
+  if (!app) return;
+  refreshPreviewControls();
+  const observer = new ResizeObserver(() => {
+    $("popup").style.height = Math.ceil(app.getBoundingClientRect().height) + "px";
+  });
+  observer.observe(app);
+});
+$("popup").srcdoc = popupDocument("preview");
+$("card").srcdoc = extension.card;
+$("sampleSite").onchange = event => {
+  window.demoSiteUrl = event.target.value;
+  listeners.delete("card");
+  $("card").srcdoc = extension.card;
+  $("aiWaitDemo").setAttribute("aria-pressed", "false");
+  tabActivation.forEach(callback => callback({tabId:1,windowId:1}));
+};
+
+for (const mode of ["dark","light","classic","telegram"]) {
+  $(mode).onclick = () => patchSettings(mode === "classic" || mode === "telegram" ? {style:mode} : {style:"watercolor",theme:mode});
+}
+for (const paper of ["linen","margin"]) $(paper).onclick = () => patchSettings({style:"watercolor",paper});
+$("motion").onclick = () => patchSettings({motion:areas.sync.azkar_settings.motion === "off" ? "system" : "off"});
+$("show").onclick = async () => {
+  await patchSettings({autoCollapseSeconds:0});
+  await dispatchCard();
+  status("");
+};
+$("long").onclick = async () => {
+  await patchSettings({autoCollapseSeconds:0});
+  await dispatchCard("morning");
+  status("");
+};
+$("repeat").onclick = async () => {
+  await patchSettings({autoCollapseSeconds:0});
+  await dispatchCard("tasbih", "t_adada_khalqihi");
+  status("");
+};
+$("quickDemo").onclick = async () => {
+  await patchSettings({quickEnabled:true,quickInterval:2,quickDuration:3,quickPosition:"top-left"});
+  status("الذكر السريع يظهر في الزاوية. اضغط عليه لإخفائه، أو جرّب الكتابة في حقل المعاينة.");
+};
+$("prayerCueDemo").onclick = () => {
+  const target = $("card").contentDocument;
+  const shown = target && !target.dispatchEvent(new Event("mueen-preview-prayer-cue", {cancelable:true}));
+  status(shown ? "" : "تأكد من ضبط المواقيت وإلغاء الكتم قبل تجربة التنبيه.");
+  if (shown) $("card").scrollIntoView({block:"nearest"});
+};
+$("beadDemo").onclick = () => {
+  void patchSettings({beadsEnabled:true});
+  status("اضغط للعدّ، أو اضغط مطوّلًا واسحب لتحريك المسبحة. غيّر الذكر أو ارجع للزاوية من الإعدادات ← عام.");
+};
+$("aiWaitDemo").onclick = () => {
+  const target = $("card").contentDocument;
+  if (!target?.getElementById("aiPreview")) return;
+  $("card").contentWindow.focus();
+  target.dispatchEvent(new Event("mueen-preview-ai"));
+  const open = !target.getElementById("aiPreview").hidden;
+  $("aiWaitDemo").setAttribute("aria-pressed", String(open));
+  const reminderEnabled = areas.sync.azkar_settings.aiWaitEnabled !== false;
+  $("aiPreviewGuide").textContent = open
+    ? (reminderEnabled ? "الرد التجريبي قيد التجهيز. يظهر التذكير حسب المدة التي ضبطتها."
+      : "التذكير متوقف. يمكنك تفعيله من الإعدادات ← التذكيرات.")
+    : "يظهر الذِّكر أثناء انتظار الرد. يمكنك تخصيصه من الإعدادات ← التذكيرات.";
+  if (open) $("card").scrollIntoView({block:"nearest"});
+};
+$("authDemo").onclick = () => {
+  const form = $("card").contentDocument.querySelector(".mock-auth");
+  if (!form) return;
+  form.hidden = !form.hidden;
+  form.querySelector("input").disabled = form.hidden;
+  $("authDemo").setAttribute("aria-pressed", String(!form.hidden));
+  status(form.hidden ? "أُغلق نموذج الدخول. يمكن أن تظهر التذكيرات مجددًا." : "تتأجّل التذكيرات ما دام نموذج الدخول مفتوحًا.");
+};
+$("verses").onclick = async () => {
+  await patchSettings({autoCollapseSeconds:0});
+  await dispatchCard("morning", "m_ikhlas");
+  status("");
+};
+$("quranAudit").onclick = async () => {
+  await patchSettings({autoCollapseSeconds:0});
+  const result = await dispatchCard("duas", "d_la_tuakhidhna");
+  status(result.shown ? "البقرة ثم هود ثم يونس. استخدم زرّ التالي في البطاقة للتنقّل بينها." : "جرّب بعد انتهاء مهلة فتح الصفحة.");
+};
+$("retry").onclick = async () => {
+  await patchSettings({autoCollapseSeconds:2,reappearMinutes:0.08});
+  await dispatchCard();
+  status("اترك البطاقة. هتتصغّر بعد ثانيتين، وبعد حوالي ٥ ثواني هترجع بذكر جديد.");
+};
+refreshPreviewControls();
+</script>
+</body>
+</html>
