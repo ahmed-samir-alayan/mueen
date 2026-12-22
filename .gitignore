@@ -1,0 +1,11 @@
+.DS_Store
+.env
+.env.*
+node_modules/
+dist/
+*.zip
+*.pem
+*.key
+mueen/mushaf/data/tajweed.json
+qf-*.json
+quran-foundation-*.json
