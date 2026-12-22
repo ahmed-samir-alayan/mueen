@@ -22,7 +22,11 @@
 - **مواقيت الصلاة والتقويم:** حساب المواقيت على الجهاز بعد اختيار الموقع، متابعة الصلاة القادمة والتقويم الهجري.
 - **الأذكار:** بطاقة عائمة، ذكر سريع، مكتبة للقراءة والبحث والمحفوظات والأذكار الشخصية.
 - **المسبحة والتذكيرات:** عدّاد تسبيح، خيارات تذكير مرنة، وذكر أثناء انتظار الردود على مواقع الذكاء الاصطناعي المدعومة.
-- **دليل مُعين والتخصيص:** دليل تفاعلي ومظاهر اليان الداكن والفاتح والأسود والذهبي وورق البرقية، مع العربية الافتراضية وإنجليزية اختيارية.
+- **دليل مُعين والتخصيص:** دليل تفاعلي يشرح الأدوات خطوة بخطوة داخل الواجهة، ومظاهر اليان الداكن والفاتح والأسود والذهبي وورق البرقية، مع العربية الافتراضية وإنجليزية اختيارية.
+
+<img src="docs/screenshots/02-mushaf.png" alt="المصحف والتلاوة والتجويد في الإصدار الكامل المرشح">
+
+> الصور تعرض الإصدار الكامل المرشح؛ التلوين الإرشادي الظاهر في صورة المصحف غير مفعّل في نسخة المصدر العام لحين حسم حقوق بياناته.
 
 <img src="docs/screenshots/03-prayer.png" alt="مواقيت الصلاة والتقويم">
 <img src="docs/screenshots/04-dhikr.png" alt="الأذكار والمسبحة والتذكيرات">
@@ -34,6 +38,24 @@
 2. افتح `chrome://extensions` في Chrome 116 أو أحدث.
 3. فعّل **Developer mode** ثم اختر **Load unpacked** وحدّد مجلد `mueen/`.
 4. عدّل ملفات المصدر ثم اضغط Reload على الإضافة.
+
+### البناء والاختبارات
+
+المتطلبات: Python 3.9+ وNode.js 20+ (لا يلزم تنزيل مكتبات البناء).
+
+```sh
+git clone https://github.com/ahmed-samir-alayan/mueen.git
+cd mueen
+git switch -c feature/my-change
+python3 tools/build.py
+python3 tests/package.test.py
+node tests/worker.test.mjs "$PWD/mueen" public
+```
+
+- `dist/Mueen-V2.html`: معاينة مستقلة ببيئة Chrome محاكاة؛ ليست اختبار التثبيت الحقيقي.
+- `dist/Mueen-Development.zip`: حزمة تطوير من المصدر العام، وليست حزمة إصدار المتجر الكاملة.
+- اختبر أيضًا مجلد `mueen/` في Chrome الحقيقي، ثم `git add` و`git commit` و`git push -u origin feature/my-change` وافتح Pull Request. قبل العمل التالي: `git switch main && git pull --ff-only`. لا حاجة إلى الاعتماد على مجلد من جهاز المطوّر الأصلي.
+- غيّر رقم الإصدار في manifest بعد اختبار الإصدار التالي، واحفظ الحزمة المعتمدة داخليًا. لا تضف بيانات تجويد غير مرخّصة أو ملفات ZIP إلى المستودع.
 
 الإصدار الحالي على المتجر قد يظل أذكار 1.x إلى أن تتم مراجعة وتوزيع مُعين 2.0.0. هذه الشجرة هي مصدر التطوير المستند إلى 2.0.0، وليست حزمة المتجر المطابقة حرفيًا؛ انظر [حالة بيانات المصدر](SOURCE-STATUS.md).
 
@@ -60,6 +82,6 @@
 
 ### Develop
 
-Clone this repository, open `chrome://extensions`, enable Developer mode, choose **Load unpacked**, and select `mueen/`. Chrome 116+ is required. Reload after changes. See [source status](SOURCE-STATUS.md) for the optional annotation data and the distinction from the full private release. The Store may continue to show Azkar until version 2 is approved and distributed.
+Clone this repository, open `chrome://extensions`, enable Developer mode, choose **Load unpacked**, and select `mueen/`. Chrome 116+ is required. Reload after changes. The command sequence above builds an offline preview and a public development ZIP, then checks the package and worker. Use feature branches and pull requests; run real Chrome tests before a release. The Quran screenshot depicts the full candidate with optional annotation colors; this public build intentionally omits that table. See [source status](SOURCE-STATUS.md) for the optional annotation data and the distinction from the full private release. The Store may continue to show Azkar until version 2 is approved and distributed.
 
 Contributions and feedback are welcome. Respect Quran text integrity, source attribution, and each third-party license. Original code is MIT licensed, copyright **Eng. Ahmed Samir**; retain the copyright and license notice. Third-party content is governed separately. See [privacy policy](https://ahmed-samir-alayan.github.io/mueen/Privacy-Policy.html), [third-party notices](THIRD-PARTY.md) and [the Chrome Web Store listing](https://chromewebstore.google.com/detail/libagpbppfgncllgoakcnfcoalfohijm).

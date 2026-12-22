@@ -4,6 +4,8 @@ This public-source snapshot is based on Mueen 2.0.0 from the verified private re
 
 Quran Foundation's current [developer terms](https://api-docs.quran.foundation/legal/developer-terms/) prohibit sharing its content or raw API data in public repositories and restrict derived data that includes or allows reconstruction of that content. Mueen's earlier technical audit compared its annotation table to Quran Foundation as a verification source; that audit alone does not establish independent authorship or a redistribution license. Do not infer a right to redistribute from technical validation. Any replacement dataset must be from documented permissible sources, rigorously verified, and separately licensed. Do not add raw responses, secrets, actual user records, private development artifacts, or the full private release ZIP.
 
+The five store screenshots are exact marketing captures of the full candidate, not a representation of the data-complete public build. Only the Quran screenshot depicts optional annotation colors that are absent here. The public tooling builds from checkout without a private file; it intentionally refuses to package an annotation hash or table. The preview is a mock-browser demonstration, not a substitute for real Chrome tests.
+
 This snapshot must not be uploaded to the Chrome Web Store as if it were the full 2.0.0 release. The exact private release is unchanged. Establish data provenance before any public full-release distribution.
 
 هذه نسخة المصدر العام، وليست حزمة المتجر الكاملة. النص القرآني محفوظ كما هو. حُجبت فقط بيانات التلوين الاختيارية حتى يُحسم مصدرها وحق إعادة توزيعها، مع الإبقاء على برمجيات التجويد نفسها. لا تُنشر بيانات مرجعية أو مفاتيح خدمات أو بيانات مستخدمين في المستودع.
