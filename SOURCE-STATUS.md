@@ -1,0 +1,9 @@
+# Public-source scope / نطاق المصدر العام
+
+This public-source snapshot is based on Mueen 2.0.0 from the verified private release candidate. Original JavaScript, CSS, HTML, assets and the verbatim Tanzil Quran text are retained. The optional `mushaf/data/tajweed.json` precomputed annotation data is deliberately not distributed, because its complete creation provenance / redistribution rights have not yet been established; the associated `tajweedHash` field is empty in the public tree so the reader does not offer a missing resource. The reading, recitation, bookmarks, other functionality and the actual Quran text are not changed by this source-publication boundary.
+
+Quran Foundation's current [developer terms](https://api-docs.quran.foundation/legal/developer-terms/) prohibit sharing its content or raw API data in public repositories and restrict derived data that includes or allows reconstruction of that content. Mueen's earlier technical audit compared its annotation table to Quran Foundation as a verification source; that audit alone does not establish independent authorship or a redistribution license. Do not infer a right to redistribute from technical validation. Any replacement dataset must be from documented permissible sources, rigorously verified, and separately licensed. Do not add raw responses, secrets, actual user records, private development artifacts, or the full private release ZIP.
+
+This snapshot must not be uploaded to the Chrome Web Store as if it were the full 2.0.0 release. The exact private release is unchanged. Establish data provenance before any public full-release distribution.
+
+هذه نسخة المصدر العام، وليست حزمة المتجر الكاملة. النص القرآني محفوظ كما هو. حُجبت فقط بيانات التلوين الاختيارية حتى يُحسم مصدرها وحق إعادة توزيعها، مع الإبقاء على برمجيات التجويد نفسها. لا تُنشر بيانات مرجعية أو مفاتيح خدمات أو بيانات مستخدمين في المستودع.
