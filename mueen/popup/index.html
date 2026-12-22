@@ -1,0 +1,2655 @@
+<!DOCTYPE html>
+<html class="azkar-popup" lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>/* Components share these color roles across all three palettes. */
+html.azkar-popup, #azkar-root, #azkar-quick, #azkar-bead {
+  --onyx-bg: #111114;
+  --onyx-accent: #edc760;
+  --telegram-bg: #ddc091;
+  --telegram-rule: #8c745a;
+  --bg: #0b1b30;
+  --bg-2: #13263d;
+  --panel: #20354e;
+  --panel-2: #294560;
+  --border: #49647d;
+  --control-border: #91a9be;
+  --text: #f3e4d0;
+  --muted: #b8cddd;
+  --accent: #f4bc89;
+  --on-accent: #0b1b30;
+  --paint-opacity: .54;
+  --shadow: 0 16px 42px #020a16a8;
+}
+:is(html.azkar-popup, #azkar-root, #azkar-quick, #azkar-bead)[data-theme="light"] {
+  --bg: #edf2f5;
+  --bg-2: #f8fafb;
+  --panel: #e5ecf1;
+  --panel-2: #d8e3eb;
+  --border: #9cabb8;
+  --control-border: #576c7c;
+  --text: #1f2933;
+  --muted: #405367;
+  --accent: #20272e;
+  --on-accent: #f8fafb;
+  --paint-opacity: .16;
+  --shadow: 0 16px 38px #15294250;
+}
+:is(html.azkar-popup, #azkar-root, #azkar-quick, #azkar-bead)[data-style="classic"] {
+  --bg: var(--onyx-bg);
+  --bg-2: #1a1a1d;
+  --panel: #252528;
+  --panel-2: #313135;
+  --border: #535354;
+  --control-border: #92918e;
+  --text: #f5f3ed;
+  --muted: #ccccc8;
+  --accent: var(--onyx-accent);
+  --on-accent: var(--onyx-bg);
+  --paint-opacity: .82;
+  --paint-position: center 65%;
+  --accent-wash: #f5f3ed17;
+  --accent-wash-strong: #f5f3ed2e;
+  --paint-glaze: linear-gradient(154deg, #f5f3ed14, transparent 55%);
+  --shadow: 0 16px 42px #0009;
+}
+:is(html.azkar-popup, #azkar-root, #azkar-quick, #azkar-bead)[data-style="telegram"] {
+  --bg: var(--telegram-bg);
+  --bg-2: #eddbb6;
+  --panel: #e6cca1;
+  --panel-2: #d8bc8b;
+  --border: var(--telegram-rule);
+  --control-border: #775329;
+  --letter-ink: #332318;
+  --ui-icon-ink: #282521;
+  --letter-impression: 0 0 .28px #33271d40;
+  --paint-glaze: none;
+  --ink-atlas: url("../assets/icons/paper-ink-mask.png");
+  --text: var(--letter-ink);
+  --muted: #584128;
+  --accent: #653d19;
+  --on-accent: #fff3d8;
+  --paint-opacity: .76;
+  --shadow: 0 14px 35px #36240e68;
+}
+:is(html.azkar-popup, #azkar-root)[data-style="watercolor"][data-paper="linen"] { --paint-opacity: .82; --paint-position: center 65%; }
+:is(html.azkar-popup, #azkar-root)[data-style="watercolor"][data-paper="margin"] { --paint-opacity: .23; }
+:is(html.azkar-popup, #azkar-root)[data-style="watercolor"][data-theme="light"][data-paper="linen"] { --paint-opacity: .72; }
+:is(html.azkar-popup, #azkar-root)[data-style="watercolor"][data-theme="light"][data-paper="margin"] { --paint-opacity: .055; }
+:is(html.azkar-popup, #azkar-root, #azkar-quick, #azkar-bead)[data-comfort="on"] { --paint-opacity: .12; }
+:is(html.azkar-popup, #azkar-root)[data-style="watercolor"][data-comfort="on"] { --paint-opacity: .12; }
+:is(html.azkar-popup, #azkar-root)[data-style="watercolor"][data-theme="light"][data-comfort="on"] { --paint-opacity: .055; }
+ .info-slogan { text-align: center; color: var(--accent, currentColor); font-weight: 700; margin-block: .55rem .25rem; }
+</style>
+  <style>/* Shared typography, motion and glyph roles for the Arabic surfaces. */
+html.azkar-popup, #azkar-root, #azkar-quick, #azkar-bead {
+  --bg-solid: var(--bg);
+  --azkar-accent: var(--accent);
+  --interface-icon-size: 20px;
+  --utility-icon-size: 15px;
+  --paint-image: none;
+  --paint-size: cover;
+  --accent-wash: color-mix(in srgb, var(--accent) 12%, transparent);
+  --accent-wash-strong: color-mix(in srgb, var(--accent) 21%, transparent);
+  --paint-corner: 12px 9px 13px 10px / 9px 13px 10px 12px;
+  --paint-radius: 8px 6px 9px 7px / 6px 9px 7px 8px;
+  --paint-glaze: linear-gradient(154deg, color-mix(in srgb, var(--accent) 10%, transparent), transparent 53%);
+  --ink-rim: inset 0 1px 0 color-mix(in srgb, var(--text) 10%, transparent);
+  --hover-pigment: var(--accent);
+  --hover-amount: 14%;
+  --hover-row-amount: 21%;
+  --hover-edge: color-mix(in srgb, var(--hover-pigment) 62%, var(--border));
+  --hover-surface: color-mix(in srgb, var(--hover-pigment) var(--hover-amount), var(--panel));
+  --hover-wash: color-mix(in srgb, var(--hover-pigment) var(--hover-row-amount), transparent);
+  --hover-field: color-mix(in srgb, var(--hover-pigment) var(--hover-amount), var(--bg));
+  --hover-solid: color-mix(in srgb, var(--accent) 87%, var(--text));
+  --font-sans: "Azkar Sans", system-ui, sans-serif;
+  --font-naskh: "Azkar Naskh", "Noto Naskh Arabic", "Geeza Pro", serif;
+  --font-arabic: var(--font-naskh);
+  --font-ui: var(--font-arabic);
+  --font-heading: var(--font-ui);
+  --font-reading: var(--font-arabic);
+  --font-numeral: var(--font-sans);
+  --curve: cubic-bezier(.22,.78,.25,1);
+}
+:is(html.azkar-popup, #azkar-root, #azkar-quick, #azkar-bead)[data-font="ruqaa"] {
+  --font-arabic: "Azkar Ruqaa", var(--font-naskh);
+  font-synthesis-weight: none;
+}
+
+:is(html.azkar-popup, #azkar-root) .azk-reference-number {
+  font: 550 1em/1.25 var(--font-numeral);
+  font-variant-numeric: tabular-nums;
+  unicode-bidi: isolate;
+  vertical-align: baseline;
+}
+:is(html.azkar-popup, #azkar-root) .azk-reference-colon {
+  padding-inline: .15em;
+}
+:is(html.azkar-popup, #azkar-root, #azkar-quick, #azkar-bead)[lang="en"] { --font-ui: var(--font-sans); --font-heading: var(--font-sans); }
+
+:where(html.azkar-popup) .azk-icon, #azkar-root .azk-icon, #azkar-bead .azk-icon {
+  display: inline-block; inline-size: var(--interface-icon-size); block-size: var(--interface-icon-size);
+  vertical-align: middle; flex: none; forced-color-adjust: none;
+  background: var(--ui-icon-ink, currentColor);
+  mask: var(--ink-atlas, url("../assets/icons/ink-mask.webp")) var(--ink-x) var(--ink-y) / var(--ink-grid) no-repeat;
+}
+@media (forced-colors: active) {
+  :is(html.azkar-popup, #azkar-root, #azkar-bead) .azk-icon { background: CanvasText; }
+}
+/* These glyphs are drawn for RTL. Mirror only logical reading/navigation directions. */
+.azk-icon:dir(ltr):is([data-glyph="next"],[data-glyph="prev"]) { scale: -1 1; }
+:where(html.azkar-popup,#azkar-root) [data-ink-transform="half-turn"] { transform: rotate(180deg); }
+:where(html.azkar-popup,#azkar-root) [data-ink-transform="flip-x"] { transform: scaleX(-1); }
+:where(html.azkar-popup,#azkar-root) [data-ink-transform="flip-y"] { transform: scaleY(-1); }
+
+:is(html.azkar-popup, #azkar-root, #azkar-quick, #azkar-bead) .azk-ayah-number {
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: 1.55em;
+  block-size: 1.55em;
+  padding-inline: .2em;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  color: var(--accent);
+  font: 650 .56em/1 var(--font-numeral);
+  direction: ltr;
+  unicode-bidi: isolate;
+  vertical-align: .25em;
+}
+
+:is(html.azkar-popup, #azkar-root) .azk-verse-end { white-space: nowrap; }
+:is(html.azkar-popup, #azkar-root) .azk-quran-stops { --font-reading: var(--font-naskh); }
+</style>
+  <style>@font-face { font-family: "Azkar Ruqaa"; src: url("../assets/fonts/ArefRuqaa-Regular.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "Azkar Sans"; src: url("../assets/fonts/NotoSansArabic-VF.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Azkar Naskh"; src: url("../assets/fonts/NotoNaskhArabic-Regular.ttf") format("truetype"); font-display: swap; }
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+.sr-only {
+  position: absolute; inline-size: 1px; block-size: 1px; margin: -1px; padding: 0;
+  clip-path: inset(50%); overflow: hidden; white-space: nowrap;
+}
+html, body { width: var(--popup-width,440px); margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-ui); }
+html, body { max-width: 100vw; }
+html, body, button, input, select { color-scheme: dark; }
+html[data-theme="light"], html[data-theme="light"] :is(body,button,input,select) { color-scheme: light; }
+html[data-surface], html[data-surface] body { width: 100%; height: 100%; }
+body { overflow: hidden; }
+h1, h2, p { margin: 0; }
+button, input, select { font: inherit; }
+button, summary { cursor: pointer; }
+:where(button, select, input, summary, a) { border-radius: var(--paint-radius); }
+summary { list-style: none; }
+summary::-webkit-details-marker { display: none; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+html.azkar-popup {
+  --paper-a: url("../assets/art/paper-linen.webp");
+  --paper-b: url("../assets/art/paper-margin.webp");
+  --paper-light: url("../assets/art/paper-linen-light.webp");
+  --paper-onyx: url("../assets/art/paper-onyx.webp");
+  --paper-telegram: url("../assets/art/paper-telegram.webp");
+}
+#app {
+  --radius: var(--paint-corner);
+  --view-inset: 14px;
+  --section-inset: 10px;
+  --section-spacing: 8px;
+  --surface: color-mix(in srgb, var(--bg-2) 74%, transparent);
+  --label-size: 15px;
+  --sub-label-size: 13px;
+  --nav-icon-size: var(--interface-icon-size);
+  --control-icon-size: var(--interface-icon-size);
+  --setup-width: 72px;
+  --entry-action-width: 44px;
+  width: 100%; height: 600px; max-height: 600px;
+  display: grid; grid-template-columns: minmax(0,1fr); grid-template-rows: auto auto minmax(0,1fr);
+  isolation: isolate; position: relative;
+}
+html:is([data-surface="side"],[data-surface="reader"]) #app { height: 100dvh; max-height: none; }
+#app::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: var(--paint-image) var(--paint-position, center) / var(--paint-size) no-repeat;
+  opacity: var(--paint-opacity);
+}
+
+
+.hd {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 5px var(--view-inset); min-height: 47px;
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in srgb,var(--bg) 59%,transparent);
+}
+.hd-brand, .hd-actions { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.hd-name { font: 400 28px/1.25 var(--font-heading); }
+.logo { width: 36px; height: 36px; flex: none; overflow: hidden; }
+.logo img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.hd-info-btn { width: 34px; height: 34px; padding: 0; line-height: 0; border: 1px solid var(--border); background: var(--surface); color: var(--accent); border-radius: 7px; display: grid; place-items: center; }
+.hd-info-btn > span { display: grid; place-items: center; line-height: 0; }
+.hd-info-btn .azk-icon { inline-size: var(--nav-icon-size); block-size: var(--nav-icon-size); }
+.master-toggle { height: 34px; align-items: center; }
+html:is([data-surface="side"],[data-surface="reader"]) #openSidePanel,
+html:is([data-surface="side"],[data-surface="reader"]) .popup-width-row { display: none; }
+.master-toggle, .switch { position: relative; display: inline-flex; cursor: pointer; flex: none; }
+.master-toggle input, .switch input { position: absolute; inline-size: 100%; block-size: 100%; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.track, .sw-track { display: grid; align-items: center; padding: 3px; height: 22px; width: 38px; border: 1px solid var(--control-border); background: var(--panel); border-radius: 18px; }
+.thumb, .sw-thumb { background: var(--muted); border-radius: 50%; height: 14px; width: 14px; transition: transform .16s var(--curve), background .16s; }
+:is(.switch,.master-toggle) input:checked + :is(.track,.sw-track) { border-color: var(--accent); }
+:is(.switch,.master-toggle) input:checked + :is(.track,.sw-track) > span { background: var(--accent); transform: translateX(15px); }
+html[dir="rtl"] :is(.switch,.master-toggle) input:checked + :is(.track,.sw-track) > span { transform: translateX(-15px); }
+:is(.switch:not(.home-switch .switch),.master-toggle) input:focus-visible + :is(.track,.sw-track) { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+#panelScroll { min-height: 0; overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+.panel { display: none; padding: 9px var(--view-inset) 11px; }
+#panel-home {
+  --home-card-label: clamp(15px, 4.2vw, 18px);
+  --home-reading-icon-size: calc(var(--control-icon-size) - 1px);
+  --section-spacing: 0px;
+  padding-block: 6px 7px;
+}
+#panel-home.active { display: flex; flex-direction: column; gap: 5px; min-height: 100%; }
+.panel.active { display: block; animation: enter .15s var(--curve) both; }
+@keyframes enter { from { opacity: .65; } to { opacity: 1; } }
+.tabs {
+  display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 2px;
+  padding: 3px var(--view-inset) 0; border-bottom: 1px solid var(--border);
+  background: color-mix(in srgb,var(--bg-2) 73%,transparent);
+}
+.tab {
+  position: relative; display: flex; align-items: center; justify-content: center; gap: 6px;
+  min-width: 0; min-height: 40px; padding: 3px 2px 4px; border: 0; border-bottom: 2px solid transparent;
+  background: transparent; color: var(--muted); border-radius: 5px 5px 0 0;
+  font: 650 var(--label-size)/1.4 var(--font-ui); white-space: nowrap;
+}
+.tab .azk-icon { inline-size: var(--nav-icon-size); block-size: var(--nav-icon-size); }
+.tab > [data-icon] { line-height: 0; }
+.tab.active { border-color: var(--accent); background: color-mix(in srgb,var(--panel) 62%,transparent); color: var(--accent); }
+.saved-count { padding: 1px 5px; border-radius: 5px; font: 600 11px/1.3 var(--font-numeral); background: var(--panel); }
+.app-notice {
+  position: absolute; inset-inline: var(--view-inset); bottom: 8px; z-index: 5;
+  padding: 6px 10px; border: 1px solid var(--border); border-radius: var(--paint-radius);
+  background: var(--bg-2); color: var(--text); pointer-events: none;
+}
+#app:has(.bookmark-undo:not([hidden])) { grid-template-rows: auto auto minmax(0,1fr) auto; }
+.bookmark-undo {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 5px var(--view-inset); border-block-start: 1px solid var(--border);
+  background: var(--bg-2); color: var(--text); font: 590 14px/1.5 var(--font-ui);
+}
+.bookmark-undo button { color: var(--accent); }
+
+.daily-front, .daily-sessions { display: grid; min-inline-size: 0; }
+.daily-front { border: 1px solid var(--border); background: var(--surface); overflow: hidden; }
+.daily-sessions { border-radius: inherit; }
+.daily-session {
+  display: grid; grid-template-columns: auto minmax(0,1fr) auto auto; align-items: center;
+  min-inline-size: 0; inline-size: 100%; min-block-size: 45px;
+  gap: 6px; padding: 5px 8px; text-align: start;
+  color: var(--text); background: transparent; border: 0; border-radius: inherit;
+  transition: background .14s;
+}
+.daily-icon { width: var(--control-icon-size); display: grid; place-items: center; flex: none; color: var(--accent); }
+.daily-icon .azk-icon,
+.home-secondary .setting-sheet > summary > [data-icon]:not(.sheet-chevron) .azk-icon {
+  inline-size: var(--home-reading-icon-size); block-size: var(--home-reading-icon-size);
+}
+.daily-name { min-width: 0; overflow-wrap: anywhere; font: 680 var(--home-card-label)/1.42 var(--font-ui); }
+.daily-progress { grid-column: 3; color: var(--muted); font: 570 12px/1.35 var(--font-ui); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.daily-arrow { grid-column: 4; color: var(--accent); display: grid; place-items: center; }
+:is(.daily-arrow,.home-mushaf-arrow) .azk-icon { width: 15px; height: 15px; }
+.quiet-btn, .mini-btn, .test-btn, .reader-primary {
+  display: inline-flex; flex: none; align-items: center; justify-content: center; gap: 5px; min-height: 30px;
+  padding: 4px 8px; border: 1px solid var(--border); border-radius: 6px;
+  color: var(--text); background: var(--panel); text-decoration: none; font: 650 13px/1.45 var(--font-ui);
+}
+:where(.quiet-btn,.mini-btn,.reader-primary,.home-setup) > [data-icon] { display: grid; place-items: center; flex: none; line-height: 0; }
+.quiet-btn:disabled, .reader-primary:disabled { opacity: .44; cursor: default; }
+.quiet-btn.icon-only { width: 32px; }
+.library-status, .reader-status, .hint-text { color: var(--muted); font: 500 13px/1.7 var(--font-ui); }
+.library-status { padding: 0 3px 8px; }
+
+.select-field { position: relative; min-width: 0; }
+.select-num {
+  display: block; max-inline-size: 100%; min-height: 30px; padding: 3px 7px; padding-inline-end: 22px;
+  appearance: none; text-overflow: ellipsis; border: 1px solid var(--border); border-radius: 6px; cursor: pointer;
+  color: var(--text); background: var(--surface); font: 550 13px/1.5 var(--font-ui);
+}
+.select-chevron {
+  position: absolute; inset-inline-end: 8px; top: 50%; transform: translateY(-50%);
+  color: var(--accent); line-height: 0; pointer-events: none;
+}
+.select-chevron .azk-icon { width: 12px; height: 12px; }
+.catalog-toolbar { display: flex; align-items: stretch; gap: 6px; margin-block-end: 8px; }
+.catalog-toolbar .search-field { flex: 1; min-width: 0; margin: 0; }
+.search-field {
+  display: flex; align-items: center; gap: 6px; padding: 4px 8px; margin-bottom: 8px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 7px; color: var(--accent);
+}
+.search-field input { min-width: 0; width: 100%; min-height: 26px; font: 530 14px/1.5 var(--font-ui); border: 0; background: transparent; color: var(--text); }
+.search-field:focus-within {
+  border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent);
+}
+.search-field input:focus-visible { outline: none; }
+.search-field input::placeholder { color: var(--muted); }
+.catalog-list { display: grid; gap: 6px; }
+.catalog-list.category-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.catalog-item { min-width: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 7px; display: grid; grid-template-columns: minmax(0,1fr) 32px; overflow: hidden; }
+.catalog-group { grid-template-columns: minmax(0,1fr); }
+.catalog-open {
+  min-width: 0; min-height: 45px; display: flex; align-items: center; gap: 6px;
+  padding: 4px 7px; color: var(--text); text-align: start; border: 0; border-radius: 6px; background: transparent;
+}
+.catalog-open { border-radius: inherit; }
+.catalog-item:not(.catalog-group) > .catalog-open {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+.catalog-dot { display: grid; place-items: center; width: 22px; height: 22px; flex: none; color: var(--accent); }
+.catalog-group-name, .catalog-name strong { font: 620 14px/1.55 var(--font-ui); }
+.catalog-group-name, .catalog-name { min-width: 0; flex: 1; }
+.catalog-name strong { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: start; }
+.catalog-name small, .catalog-group-count { display: block; color: var(--muted); font: 530 12px/1.5 var(--font-ui); }
+.catalog-bookmark {
+  display: grid; place-items: center; padding: 0; min-block-size: 32px;
+  border: 0; border-inline-start: 1px solid var(--border); border-radius: inherit;
+  border-start-start-radius: 0; border-end-start-radius: 0;
+  color: var(--muted); background: transparent;
+}
+.catalog-bookmark:focus-visible { color: var(--accent); background: var(--hover-wash); }
+.catalog-group-arrow { display: none; }
+:is(.catalog-bookmark,#readerBookmark)[aria-pressed="true"] { color: var(--accent); }
+.library-pagination { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; }
+#catalogPage, .reader-progress { font: 550 13px/1.5 var(--font-ui); color: var(--muted); }
+.library-reader { padding: var(--section-inset); border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+.reader-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
+.saved-share { margin: 2px var(--section-inset) 8px; }
+.share-dialog {
+  width: min(94%, 430px); max-height: calc(100dvh - 16px); padding: 9px; color: var(--text);
+  background: var(--bg-2); border: 1px solid var(--border); border-radius: var(--paint-corner);
+}
+.share-dialog::backdrop { background: #070e1ba6; }
+.share-dialog[open] { display: grid; grid-template-rows: auto minmax(0,1fr) auto; overflow: hidden; }
+.share-dialog header, .share-dialog footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.share-dialog footer { justify-content: flex-end; }
+.share-dialog h2 { font: 400 19px/1.4 var(--font-heading); }
+.share-preview { margin-block: 8px; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+#shareStatus { font-size: 13px; }
+#shareImage { display: block; inline-size: 100%; block-size: auto; border-radius: 5px; }
+#shareDownload { display: inline-flex; align-items: center; gap: 6px; padding: 6px 9px; border-radius: 6px; text-decoration: none; font-size: 13px; }
+.reader-head, .reader-actions { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; margin-block-end: var(--section-spacing); }
+.reader-actions :is(#readerPrevious,.reader-primary) { min-block-size: 44px; }
+.reader-actions .reader-primary { margin-inline-start: auto; min-inline-size: 112px; padding-inline: 10px; font-size: 15px; }
+.reader-actions #readerCount { font: 690 23px/1.25 var(--font-numeral); font-variant-numeric: tabular-nums; }
+.reader-count-numbers { display: inline-flex; align-items: baseline; gap: .28em; }
+.reader-category { color: var(--accent); font: 630 13px/1.6 var(--font-ui); margin-block-end: 4px; }
+#readerTitle { font: 400 26px/1.35 var(--font-heading); }
+.reader-text { margin-block: 5px 8px; font: var(--reading-size,25px)/1.77 var(--font-reading); white-space: pre-line; overflow-wrap: anywhere; }
+.reader-reference { margin-block: 5px var(--section-spacing); font: 550 12px/1.5 var(--font-ui); color: var(--muted); }
+.reader-traits { margin: 0; padding-inline-start: 1.25em; }
+.reader-traits li + li { margin-block-start: 3px; }
+#libraryReader .reader-text { margin-block: 12px; }
+.reader-head { margin-block-end: 9px; }
+.reader-meaning {
+  margin-block: 10px 6px; border: 1px solid var(--border);
+  border-radius: var(--paint-corner); background: var(--panel); overflow: hidden;
+}
+.reader-meaning > summary {
+  display: flex; align-items: center; gap: 8px; min-height: 42px;
+  padding: 6px 12px; border-radius: inherit; color: var(--accent);
+  font: 650 15px/1.55 var(--font-ui);
+}
+.reader-meaning > summary > [data-icon] {
+  flex: 0 0 18px; inline-size: 18px;
+}
+.reader-meaning > summary > [data-icon] { display: grid; place-items: center; }
+.reader-meaning > summary > [data-icon]:not(.sheet-chevron) {
+  flex-basis: var(--interface-icon-size); inline-size: var(--interface-icon-size);
+}
+.reader-meaning > summary > .sheet-chevron .azk-icon {
+  inline-size: var(--utility-icon-size); block-size: var(--utility-icon-size);
+}
+.reader-meaning-body {
+  padding: 10px; border-block-start: 1px solid var(--border);
+  display: grid; gap: 10px; overflow-wrap: anywhere; font: 400 15px/1.65 var(--font-ui);
+}
+.reader-meaning-body section { display: grid; min-width: 0; gap: 4px; }
+.reader-meaning-body section + section { padding-block-start: 9px; border-block-start: 1px solid var(--border); }
+.reader-meaning-body h3 { margin: 0; color: var(--accent); font: 650 13px/1.65 var(--font-ui); }
+.reader-meaning-body :is(p,dt,dd):lang(ar) { font: 400 17px/1.75 var(--font-naskh); }
+.reader-meaning-body dl { display: grid; grid-template-columns: fit-content(42%) minmax(0,1fr); gap: 4px 9px; align-items: baseline; margin: 0; }
+.reader-meaning-body dt { color: var(--accent); }
+.reader-meaning-body dd { margin: 0; }
+.reader-meaning-body .reader-meaning-caption { color: var(--muted); font: 500 12px/1.65 var(--font-ui); }
+.reader-meaning-number {
+  display: inline-block; margin-inline-end: 6px; padding-inline: 4px;
+  border-radius: var(--paint-radius); background: var(--panel); color: var(--accent);
+  font: 650 11px/1.6 var(--font-numeral);
+}
+.saved-reference { margin-inline: var(--section-inset); }
+.reader-primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+html[data-style="telegram"] #shareDownload {
+  background: var(--panel-2);
+  border-color: var(--accent);
+  color: var(--letter-ink);
+}
+.reader-actions :is(#readerNext, #readerMarkRead, #readerCount) {
+  border-color: color-mix(in srgb, var(--accent) 72%, var(--border));
+  background: color-mix(in srgb, var(--panel) 74%, transparent);
+  color: var(--accent);
+}
+.reader-actions :is(#readerNext, #readerMarkRead) .azk-icon { inline-size: 21px; block-size: 21px; }
+#readerRestart { color: var(--muted); margin-top: 5px; }
+
+.home-prayers {
+  margin-block-end: var(--section-spacing); overflow: hidden;
+  border: 1px solid var(--border); background-color: var(--surface);
+}
+.prayer-top {
+  display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center;
+  gap: 8px; padding: 4px var(--section-inset);
+}
+#homePrayerSetup { grid-column: 2; margin-inline-end: -6px; color: var(--accent); }
+.prayer-hero {
+  display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 7px; align-items: center;
+  min-height: 48px;
+}
+.ph-label { color: var(--muted); font: 560 14px/1.35 var(--font-ui); }
+.ph-about { display: grid; grid-template-columns: minmax(0,1fr); min-width: 0; }
+.ph-name { font: 650 clamp(22px, 5.85vw, 28px)/1.2 var(--font-ui); }
+.ph-clock { display: flex; align-items: center; gap: clamp(4px, 1.6vw, 8px); white-space: nowrap; }
+.ph-time {
+  color: var(--accent); font: 700 clamp(24px, 7.15vw, 33px)/1.15 var(--font-numeral);
+  font-variant-numeric: tabular-nums;
+}
+.ph-remain {
+  display: flex; align-items: center; min-block-size: 28px; padding: 2px 6px;
+  color: var(--text); font: 690 14px/1.35 var(--font-ui); font-variant-numeric: tabular-nums;
+  border: 1px solid color-mix(in srgb, var(--accent) 48%, var(--border));
+  border-radius: var(--paint-radius); background: color-mix(in srgb, var(--accent) 14%, var(--bg-2));
+}
+@media (max-width: 340px) {
+  .prayer-hero:not([hidden]) { display: contents; }
+  .ph-about { display: flex; align-items: baseline; gap: 7px; grid-column: 1 / -1; }
+  .ph-clock { justify-content: end; }
+}
+.prayer-times { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); border-block-start: 1px solid var(--border); }
+.pt-row {
+  display: grid; justify-items: center; align-content: center; gap: 2px; min-inline-size: 0;
+  min-block-size: 49px; padding: 3px 2px; text-align: center;
+  font: 620 clamp(11px,3.1vw,13px)/1.4 var(--font-ui);
+}
+.pt-row > span:not(.pt-icon) { max-inline-size: 100%; overflow-wrap: anywhere; }
+.pt-row + .pt-row { border-inline-start: 1px solid var(--border); }
+.pt-row time {
+  min-inline-size: 0; max-inline-size: 100%; color: var(--muted);
+  font: 590 clamp(10px, 3.05vw, 13px)/1.35 var(--font-numeral);
+  font-variant-numeric: tabular-nums;
+}
+html[lang="en"] .pt-row time { font-size: clamp(10px, 2.8vw, 12px); }
+html[lang="en"] .ph-clock {
+  display: grid; justify-items: end; gap: 2px; padding-block: 1px;
+}
+html[lang="en"] .ph-time { grid-row: 1; }
+html[lang="en"] .ph-remain { min-block-size: 22px; font-size: 12px; }
+html[lang="en"] .ph-label { white-space: nowrap; }
+@media (max-width: 390px) {
+  html[lang="en"] .ph-label { font-size: 12px; }
+  html[lang="en"] #panel-home.active { gap: 5px; }
+}
+.pt-row.pt-next { background: color-mix(in srgb, var(--panel) 76%, transparent); color: var(--accent); box-shadow: inset 0 -2px var(--accent); }
+.pt-icon { display: grid; place-items: center; inline-size: 18px; block-size: 18px; }
+.pt-icon .azk-icon { inline-size: 17px; block-size: 17px; }
+.pt-row.pt-next time, .pt-icon { color: var(--accent); }
+.prayer-estimate { margin: 0; padding: 5px 8px; font-size: 11px; color: var(--muted); }
+.prayer-empty {
+  display: grid; justify-items: start; gap: 3px; padding-block: 4px;
+  color: var(--muted); font: 540 13px/1.55 var(--font-ui);
+}
+.empty {
+  display: grid; justify-items: center; text-align: center; gap: 5px;
+  padding: 12px 10px; border: 1px dashed var(--border); border-radius: 8px;
+  background: var(--surface); color: var(--muted); font: 540 14px/1.6 var(--font-ui);
+}
+.empty .azk-icon { width: 26px; height: 26px; color: var(--accent); }
+.pe-title { color: var(--text); font-weight: 670; }
+
+.home-site {
+  display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 5px 8px;
+  margin-block-start: auto; min-block-size: 38px;
+  padding: 3px 6px; background: var(--surface); border: 1px solid var(--border);
+}
+.site-identity, .site-actions { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.site-identity { padding-inline: 3px; }
+.site-identity > [data-icon] { color: var(--accent); display: grid; place-items: center; }
+.site-identity .azk-icon { inline-size: var(--control-icon-size); block-size: var(--control-icon-size); }
+#siteName { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 600 12px/1.4 var(--font-sans); }
+.site-actions { justify-content: space-between; }
+.site-actions :is(select, button) {
+  min-block-size: 30px; border: 1px solid var(--border); border-radius: var(--paint-radius);
+  background: var(--bg-2); color: var(--text); font: 600 12px/1.35 var(--font-ui);
+}
+.site-picker { position: relative; flex: 0 1 auto; inline-size: 135px; min-inline-size: 0; }
+.site-picker select {
+  display: block; appearance: none; inline-size: 100%; max-inline-size: 100%;
+  padding: 0 7px; padding-inline-end: 23px; text-overflow: ellipsis;
+}
+.site-picker .select-chevron .azk-icon { width: 12px; height: 12px; }
+.site-actions button { flex: none; padding-inline: 6px; color: var(--accent); }
+@supports (appearance: base-select) {
+  #siteMode, #siteMode::picker(select) { appearance: base-select; }
+  #siteMode { display: flex; align-items: center; }
+  #siteMode > button {
+    all: unset; display: flex; align-items: center; inline-size: 100%; min-inline-size: 0;
+  }
+  #siteMode selectedcontent { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #siteMode::picker-icon { display: none; }
+  #siteMode::picker(select) {
+    min-inline-size: 145px; margin-block: 3px; padding: 3px;
+    border: 1px solid var(--border); border-radius: var(--paint-radius);
+    background: var(--bg-2); color: var(--text); box-shadow: var(--shadow);
+    font: 600 12px/1.45 var(--font-ui);
+  }
+  #siteMode option { gap: 6px; min-height: 29px; padding: 4px 7px; border-radius: var(--paint-radius); }
+  #siteMode option:checked { color: var(--accent); }
+}
+@media(max-width:309px) {
+  .home-site { grid-template-columns: minmax(0,1fr); }
+}
+
+.home-controls {
+  --home-radius: 12px;
+  --row-edge-radius: calc(var(--home-radius) - 1px);
+  display: grid; flex: 1 0 auto; max-block-size: 208px;
+  margin-block-end: var(--section-spacing); border: 1px solid var(--border);
+  border-radius: var(--home-radius); background: var(--surface); overflow: hidden;
+}
+.home-controls:has(.library-status:not([hidden])) { max-block-size: none; }
+.home-control {
+  display: grid; grid-template-columns: minmax(0,1fr) var(--setup-width);
+  min-inline-size: 0;
+}
+.home-control + .home-control { border-block-start: 1px solid var(--border); }
+.home-switch {
+  display: grid; grid-template-columns: var(--control-icon-size) minmax(0,1fr) 38px; align-items: center; gap: 8px;
+  min-inline-size: 0; min-block-size: 42px; padding: 5px var(--section-inset);
+  text-align: start; color: var(--text); font: 650 var(--home-card-label)/1.42 var(--font-ui);
+  border: 0; background: transparent; border-radius: 0; cursor: pointer;
+}
+.home-switch [data-i18n] { min-inline-size: 0; overflow-wrap: anywhere; }
+.home-setup, #homePrayerSetup {
+  display: inline-flex; align-self: center; align-items: center; justify-content: center;
+  gap: 5px; min-block-size: 34px; inline-size: var(--setup-width, 72px);
+  padding: 3px 6px; color: var(--accent); background: var(--panel);
+  border: 1px solid var(--border); border-radius: var(--paint-radius);
+  font: 600 var(--sub-label-size)/1.45 var(--font-ui); white-space: nowrap;
+  transition: background-color .14s, border-color .14s, box-shadow .14s;
+}
+.home-control > .home-setup {
+  align-self: stretch; inline-size: 100%; border: 0;
+  border-inline-start: 1px solid var(--border); border-radius: 0;
+  background: color-mix(in srgb, var(--panel) 50%, transparent);
+}
+.home-control:first-child > .home-switch { border-start-start-radius: var(--row-edge-radius); }
+.home-control:first-child > .home-setup { border-start-end-radius: var(--row-edge-radius); }
+.home-control-icon, .home-setup [data-icon] { display: grid; place-items: center; color: var(--accent); }
+.home-control-icon .azk-icon, .home-setup .azk-icon { inline-size: var(--control-icon-size); block-size: var(--control-icon-size); }
+.home-control-icon[data-icon="tasbih"] .azk-icon {
+  inline-size: var(--home-reading-icon-size); block-size: var(--home-reading-icon-size);
+}
+.home-control-mushaf { grid-template-columns: minmax(0,1fr); }
+#openMushaf {
+  grid-template-columns: var(--control-icon-size) minmax(0,1fr) auto auto;
+  color: var(--accent);
+  background-color: color-mix(in srgb, var(--accent) 16%, transparent);
+}
+#openMushaf > [data-i18n="openMushaf"] { font-weight: 800; }
+html[data-style="classic"] #openMushaf { background-color: color-mix(in srgb, var(--accent) 12%, transparent); }
+html[data-style="telegram"] #openMushaf {
+  color: var(--letter-ink); background-color: color-mix(in srgb, var(--letter-ink) 9%, transparent);
+}
+html[data-style="watercolor"][data-theme="light"] #openMushaf {
+  background-color: color-mix(in srgb, var(--accent) 11%, transparent);
+}
+.home-controls:not(:has(#mushafOpenStatus:not([hidden]))) #openMushaf {
+  border-end-start-radius: var(--row-edge-radius);
+  border-end-end-radius: var(--row-edge-radius);
+}
+#showCard { grid-template-columns: var(--control-icon-size) minmax(0,1fr) auto; }
+.home-action-state {
+  padding: 2px 6px; border: 1px solid var(--border); border-radius: var(--paint-radius);
+  color: var(--muted); font: 580 var(--sub-label-size)/1.35 var(--font-ui); white-space: normal; overflow-wrap: anywhere; text-align: center;
+}
+#openMushaf .home-action-state { color: var(--accent); }
+#openMushaf .home-mushaf-arrow { grid-column: 4; }
+#libraryStatus { grid-column: 1 / -1; }
+.home-mushaf-arrow { display: grid; place-items: center; }
+.home-card:disabled { opacity: .5; cursor: default; }
+.home-controls .library-status { padding: 3px var(--section-inset) 6px; }
+.home-focus-active { margin-inline-start: auto; font: 650 12px/1.4 var(--font-numeral); direction: ltr; }
+.home-focus-active:not([hidden]) + .sheet-chevron { margin-inline-start: 0; }
+.home-focus .settings-body { padding: 0 var(--section-inset) 9px; }
+
+.prayer-loc { display: flex; align-items: center; gap: 6px; justify-content: space-between; padding-block: 5px; }
+.prayer-city { min-width: 0; overflow-wrap: anywhere; color: var(--muted); font: 550 13px/1.55 var(--font-ui); }
+
+.setting-sheet { margin-block-end: var(--section-spacing); background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.setting-sheet > summary {
+  display: flex; align-items: center; gap: 8px; padding: 7px var(--section-inset); min-height: 40px;
+  border-radius: inherit; color: var(--text); font: 400 18px/1.45 var(--font-heading);
+  overflow-wrap: anywhere;
+}
+.setting-sheet > summary > [data-icon] { display: grid; place-items: center; flex: none; color: var(--accent); }
+.setting-sheet > summary > [data-icon]:not(.sheet-chevron) .azk-icon {
+  inline-size: var(--interface-icon-size); block-size: var(--interface-icon-size);
+}
+.setting-sheet > summary > .sheet-chevron .azk-icon {
+  inline-size: var(--utility-icon-size); block-size: var(--utility-icon-size);
+}
+.setting-summary-value {
+  flex: 0 1 auto; min-inline-size: 38px; margin-inline-start: auto;
+  color: var(--muted); font: 580 var(--sub-label-size)/1.4 var(--font-ui); text-align: end;
+}
+.setting-summary-value + .sheet-chevron { margin-inline-start: 0; }
+.setting-sheet[open] > summary > .setting-summary-value { display: none; }
+.setting-sheet[open] > summary > .setting-summary-value + .sheet-chevron { margin-inline-start: auto; }
+:is(.setting-sheet,.reader-meaning,.saved-item details)[open] > summary {
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+.sheet-chevron {
+  display: grid; place-items: center; flex: none; margin-inline-start: auto;
+  color: var(--accent); line-height: 0; transition: transform .16s;
+}
+details[open] > summary .sheet-chevron { transform: rotate(180deg); }
+.sheet-body { padding: 5px var(--section-inset) var(--section-spacing); border-top: 1px solid var(--border); }
+.row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 5px 9px; min-height: 38px; padding-block: 5px; }
+.row + .row { border-top: 1px solid color-mix(in srgb,var(--border) 62%,transparent); }
+.row-label { min-width: 0; color: var(--text); font: 570 14px/1.6 var(--font-ui); overflow-wrap: anywhere; }
+.seg { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 2px; border: 1px solid var(--border); background: var(--bg); border-radius: 6px; max-width: 100%; }
+.seg button {
+  min-width: 0; min-height: 29px; padding: 4px 7px; border: 1px solid transparent; color: var(--muted); background: transparent;
+  border-radius: 4px; font: 590 13px/1.45 var(--font-ui);
+}
+.seg button.active, .seg button[aria-pressed="true"] { background: var(--panel); color: var(--accent); border-color: var(--border); }
+.seg-wrap { margin: 5px 0; width: 100%; }
+.seg-wrap button { flex: 1 1 30%; }
+.font-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-block-start: 5px; }
+.font-options button { display: grid; justify-items: center; gap: 2px; }
+.font-option-sample { font: 400 20px/1.3 var(--font-naskh); color: var(--text); }
+.font-options [data-val="ruqaa"] .font-option-sample { font-family: "Azkar Ruqaa", var(--font-naskh); }
+.style-options, .paper-options { width: 100%; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); margin: 4px 0; }
+.style-options { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.style-options button { flex-direction: column; min-height: 64px; padding: 4px 2px; text-align: center; }
+.style-options .style-swatch { width: min(62px,95%); height: 23px; border-radius: var(--paint-radius); }
+.style-options button, .paper-options button { display: flex; justify-content: center; align-items: center; gap: 6px; }
+.paper-options button { min-height: 42px; }
+.style-swatch, .paper-thumb { display: block; width: 26px; height: 18px; flex: none; border: 1px solid var(--border); border-radius: 4px; background: var(--bg); }
+.paper-thumb { width: 36px; height: 23px; }
+.style-swatch, .paper-linen { background: var(--paper-a) center / cover, var(--bg); }
+html[data-style="watercolor"][data-theme="light"] :is(.paper-linen,.style-swatch:not(.onyx,.telegram)) {
+  background-image: var(--paper-light);
+}
+.paper-margin { background: var(--paper-b) center / cover, var(--bg); }
+.style-swatch.onyx { background: var(--paper-onyx) center / cover, var(--onyx-bg); border-color: var(--onyx-accent); }
+.style-swatch.telegram { background: var(--paper-telegram) center / cover, var(--telegram-bg); border-color: var(--telegram-rule); }
+.paper-setting { margin: 4px 0 7px; }
+.icon-options {
+  display: grid; grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 5px; padding: 4px; margin-block-start: 4px;
+}
+.icon-options button { display: grid; justify-items: center; gap: 4px; padding: 5px; min-inline-size: 0; }
+.icon-preview { display: flex; align-items: center; justify-content: center; gap: 5px; color: var(--accent); }
+.icon-preview [data-icon] { display: grid; place-items: center; }
+.icon-preview .azk-icon { inline-size: 17px; block-size: 17px; }
+.icon-options [data-val="painted"] { --ink-atlas: url("../assets/icons/ink-mask.webp"); }
+.icon-options [data-val="clean"] { --ink-atlas: url("../assets/icons/clean-mask.png"); }
+html[data-style="telegram"] .icon-options [data-val="painted"] { --ink-atlas: url("../assets/icons/paper-ink-mask.png"); }
+html[data-style="telegram"] .icon-options [data-val="clean"] { --ink-atlas: url("../assets/icons/paper-clean-mask.png"); }
+.font-sample { padding: 5px 8px; border-radius: 6px; text-align: center; color: var(--accent); background: var(--panel); font: var(--reading-size,25px)/1.65 var(--font-reading); }
+.check { display: flex; align-items: center; gap: 5px; min-height: 32px; color: var(--text); border-radius: var(--paint-radius); font: 570 14px/1.55 var(--font-ui); }
+.check:has(input:enabled) { cursor: pointer; }
+.check input { margin: 0; accent-color: var(--accent); }
+.calendar-compare { gap: 9px; min-block-size: 36px; padding: 4px 9px; }
+.calendar-compare input { flex: 0 0 auto; inline-size: 15px; block-size: 15px; }
+#categorySettings, #categorySettings .category-grid { display: grid; gap: 6px; }
+#categorySettings .category-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+#categorySettings .category-daily { grid-template-columns: minmax(0,1fr); }
+#categorySettings .category-grid:not(.category-daily) > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+.category-setting { min-width: 0; display: grid; }
+.category-daily .category-setting {
+  grid-template-columns: minmax(0,1fr) minmax(0,36%);
+  gap: 6px;
+}
+.category-name { min-width: 0; display: flex; align-items: center; gap: 6px; }
+.category-name .azk-icon { color: var(--accent); inline-size: 17px; block-size: 17px; }
+.category-name > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+.done-badge {
+ -inline-size: 100%; min-block-size: 44px; padding: 4px 6px;
+  color: var(--muted); background: var(--bg); border: 1px solid var(--border);
+  border-radius: var(--paint-radius); font: 620 var(--sub-label-size)/1.45 var(--font-ui);
+}
+.done-badge.is-done { color: var(--accent); border-color: var(--accent); }
+.hint-text { margin-block: 4px; }
+.num { width: auto; max-width: 95px; padding: 1px 5px; min-height: 29px; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 5px; font: 630 12px/1.25 var(--font-numeral); font-variant-numeric: tabular-nums; }
+.num[data-min] { inline-size: 52px; text-align: center; }
+.num[data-reminder-time] { inline-size: 72px; text-align: center; }
+.timing-title {
+  display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap;
+  gap: 3px 8px; padding-block: 3px; border-block-start: 1px solid var(--border);
+}
+.timing-default { color: var(--muted); font: 550 11px/1.5 var(--font-ui); }
+.quick-presets { display: flex; flex-wrap: wrap; }
+#paceSeg { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; }
+.quick-presets > button { flex: 1 0 auto; }
+.timing-form { padding-block: 5px 3px; }
+.timing-form-row, .timing-field { display: flex; align-items: center; gap: 4px 6px; }
+.timing-form-row { flex-wrap: wrap; }
+.timing-field { color: var(--text); font: 550 12px/1.5 var(--font-ui); }
+.timing-field .num { inline-size: 38px; text-align: center; }
+#focusMinutes { inline-size: 52px; }
+.timing-error { color: var(--text); margin-block: 2px 4px; font: 600 12px/1.5 var(--font-ui); }
+.num[aria-invalid="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.settings-language { padding: 7px 10px; }
+.settings-language .row { margin: 0; }
+#languageHeading { display: inline-flex; align-items: center; gap: 6px; }
+#languageHeading .azk-icon { color: var(--accent); }
+.test-btn { margin-block: 4px; }
+#testNotifStatus:empty { margin: 0; }
+.focus-status { margin-block: 5px; color: var(--accent); font: 550 13px/1.6 var(--font-ui); overflow-wrap: anywhere; }
+.shortcut-row, .shortcut-defaults > div { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 8px; }
+.shortcut-row { padding-block: 4px 8px; color: var(--text); }
+.shortcut-row .mini-btn { margin-inline-start: auto; }
+.shortcut-defaults { margin: 0; border-block-start: 1px solid var(--border); color: var(--muted); }
+.shortcut-defaults > div { justify-content: space-between; padding-block: 4px; }
+.shortcut-defaults dd { margin: 0; }
+:is(.shortcut-row,.shortcut-defaults) { font: 550 13px/1.5 var(--font-ui); }
+:is(.shortcut-row,.shortcut-defaults) kbd {
+  display: inline-block; color: var(--accent); background: var(--bg-2); border: 1px solid var(--border);
+  border-radius: var(--paint-radius); padding: 2px 5px; white-space: nowrap; font: 650 12px/1.5 var(--font-sans);
+}
+
+.saved-list { display: grid; gap: 7px; }
+.saved-item { display: grid; grid-template-columns: minmax(0,1fr) 35px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.saved-item details { min-width: 0; border-radius: inherit; }
+.saved-item summary { display: grid; grid-template-columns: 21px minmax(0,1fr) 15px; gap: 5px 6px; align-items: center; list-style: none; padding: 6px var(--section-inset); min-height: 46px; border-radius: inherit; border-start-end-radius: 0; border-end-end-radius: 0; }
+.saved-chevron { grid-area: 1 / 3 / span 2; margin: 0; }
+.saved-chevron .azk-icon { width: 13px; height: 13px; }
+.saved-icon { color: var(--accent); grid-row: span 2; }
+.saved-cat { color: var(--muted); font: 540 12px/1.35 var(--font-ui); }
+.saved-title { color: var(--text); text-align: start; unicode-bidi: isolate; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 670 14px/1.5 var(--font-ui); }
+.saved-text { padding: 7px var(--section-inset) 9px; border-top: 1px solid var(--border); white-space: pre-line; overflow-wrap: anywhere; font: 19px/1.7 var(--font-reading); }
+.saved-del { display: grid; place-items: center; width: 28px; height: 28px; align-self: start; justify-self: center; margin-top: 7px; border: 1px solid transparent; color: var(--muted); background: transparent; border-radius: 5px; }
+
+.info-card { padding: 12px clamp(8px, 3vw, 13px); min-inline-size: 0; overflow-wrap: anywhere; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-2); text-align: center; }
+.info-sadaqah { color: var(--accent); font: 400 clamp(20px, 6vw, 23px)/1.45 var(--font-heading); }
+.info-dua { margin-block: 8px; color: var(--text); font: 19px/1.7 var(--font-reading); }
+.info-note { margin-block: 7px; color: var(--text); font: 400 16px/1.55 var(--font-ui); }
+.about-body { padding-block-start: var(--section-spacing); }
+.about-heart { color: var(--accent); margin-inline-start: .25em; white-space: nowrap; }
+.about-heart .azk-icon {
+  --ink-atlas: url("../assets/icons/ink-mask.webp");
+  inline-size: 16px; block-size: 16px;
+}
+html[data-style="telegram"] .about-heart .azk-icon { --ink-atlas: url("../assets/icons/paper-ink-mask.png"); }
+.info-version { margin-block: 5px; color: var(--muted); font: 500 11px/1.55 var(--font-sans); }
+
+:is(.settings-nav,.library-nav) {
+  display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 5px;
+  margin-block: 0 9px; padding: 4px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+}
+:is(.settings-nav,.library-nav) button {
+  min-width: 0; min-height: 39px; display: flex; align-items: center; justify-content: center; gap: 5px;
+  padding: 3px 4px; border: 1px solid transparent; border-radius: 5px;
+  color: var(--muted); background: transparent; font: 650 var(--label-size)/1.4 var(--font-ui);
+}
+.settings-nav button {
+  display: grid; justify-items: center; align-content: center; gap: 2px;
+  min-height: 48px; padding-inline: 2px;
+  white-space: normal;
+}
+:is(.settings-nav,.library-nav) button[aria-pressed="true"] { color: var(--accent); border-color: var(--border); background: var(--panel-2); }
+:is(.settings-nav,.library-nav) [data-icon] { line-height: 0; }
+:is(.settings-nav,.library-nav) .azk-icon { inline-size: var(--nav-icon-size); block-size: var(--nav-icon-size); }
+.library-nav { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.library-nav button { overflow-wrap: normal; }
+@media (max-width: 360px) {
+  .library-nav button { gap: 3px; padding-inline: 3px; }
+}
+:is(.settings-nav,.library-nav) button [data-icon] { flex: none; }
+.settings-view { display: grid; gap: 8px; }
+.setting-block { min-width: 0; border: 1px solid var(--border); background: var(--surface); border-radius: var(--radius); }
+.settings-body { padding: 0 var(--section-inset) var(--section-spacing); }
+.settings-view .hint-text {
+  color: var(--muted); font: 520 13px/1.75 var(--font-ui); margin: 4px 0 6px;
+}
+.settings-view .row { display: grid; grid-template-columns: minmax(0,1fr) auto; }
+.settings-view .row :is(.num, .switch, .mini-btn) { justify-self: end; }
+.settings-view > .setting-sheet { margin: 0; }
+.notification-help > summary { padding: 3px 4px; color: var(--muted); font-size: 13px; }
+#savedPage { color: var(--muted); font: 550 12px/1.3 var(--font-numeral); }
+.settings-view .select-num { max-inline-size: 162px; }
+.bead-placement { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; padding-block: 4px 7px; }
+.bead-placement .hint-text { flex: 1 1 155px; margin: 0; }
+.bead-placement button { margin-inline-start: auto; }
+.bead-session {
+  display: grid; gap: 7px; margin-block: 5px 8px; padding: 9px 10px;
+  border: 1px solid var(--border); border-radius: var(--paint-radius); background: var(--bg-2);
+}
+.bead-session-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 10px; }
+.bead-session-value {
+  color: var(--accent); font: 650 18px/1.3 var(--font-numeral);
+  font-variant-numeric: tabular-nums; overflow-wrap: anywhere;
+}
+.bead-session .hint-text { margin: 0; }
+.bead-session-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 9px; }
+.bead-session-actions .quiet-btn { min-height: 34px; }
+.bead-session-actions .quiet-btn[aria-disabled="true"] { opacity: .58; cursor: default; }
+.bead-session-status { color: var(--accent); font-size: .92em; line-height: 1.45; }
+.bead-session-status:empty { display: none; }
+.bead-history { padding-block-start: 5px; border-block-start: 1px solid var(--border); }
+.bead-history > summary { padding: 4px; color: var(--accent); }
+.bead-history-day { padding-block: 4px; }
+.bead-history-day + .bead-history-day { border-block-start: 1px solid var(--border); }
+.bead-history-day time { color: var(--muted); font-size: 12px; }
+.bead-history-day > div { display: flex; justify-content: space-between; align-items: center; gap: 5px; font-family: var(--font-reading); }
+.bead-history-count { font-family: var(--font-numeral); font-variant-numeric: tabular-nums; }
+:is(.notification-help,.bead-history) > summary { display: flex; align-items: center; gap: 5px; }
+:is(.notification-help,.bead-history) .sheet-chevron .azk-icon { width: 13px; height: 13px; }
+/* Paint shows at the edges of controls while text has a steadier ground. */
+:is(.setting-sheet,.setting-block,.daily-front,.catalog-item,.home-prayers,
+    .library-reader,.saved-item,.info-card,.settings-nav,.library-nav,.home-site) {
+  background-image: var(--paint-glaze);
+  border-radius: var(--paint-corner);
+  box-shadow: var(--ink-rim);
+}
+.home-controls { background-image: var(--paint-glaze); box-shadow: var(--ink-rim); }
+html[data-style="watercolor"] :is(.setting-block,.settings-nav,.home-prayers) { backdrop-filter: blur(2px); }
+:is(#openMushaf,#showCard,.home-setup,#homePrayerSetup):enabled:active {
+  background-color: color-mix(in srgb, var(--accent) 26%, var(--bg-2));
+}
+:is(.hd-info-btn,.quiet-btn,.mini-btn,.reader-primary,.test-btn,.done-badge) {
+  border-radius: var(--paint-radius);
+  box-shadow: var(--ink-rim);
+}
+html[data-style="telegram"] :is(.home-prayers,.info-card,.library-reader) {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ui-icon-ink) 12%, transparent);
+}
+
+@media(max-width:365px) {
+  #app { --view-inset: 10px; --section-inset: 8px; --label-size: 14px; --sub-label-size: 12px; }
+  html[lang="en"] .settings-nav button { font-size: 12px; }
+  .prayer-top { gap: 5px; }
+  .prayer-hero { gap: 4px; }
+  .settings-view .row:has(.seg) { grid-template-columns: minmax(0,1fr); justify-items: start; }
+  .catalog-group-count { display: none; }
+}
+@media(max-width:315px) {
+  html[lang="en"] .settings-nav { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:299px) {
+  .tabs { padding-inline: 4px; }
+  :is(html[lang="en"], html[lang="ar"]) .tab { font-size: 12px; white-space: normal; line-height: 1.35; }
+  .tab .azk-icon { inline-size: 20px; block-size: 20px; }
+  .hd { gap: 6px; }
+  .pt-row { font-size: 11px; gap: 1px; }
+  .pt-row time { font-size: 10px; }
+  .ph-label, .ph-remain { font-size: 11px; }
+  .ph-name { font-size: 22px; }
+  .home-site { gap: 2px; }
+  .site-actions :is(select, button) { min-block-size: 27px; }
+  #homePrayerSetup [data-icon] { display: none; }
+  .prayer-top { gap: 5px; padding: 4px 7px; }
+  #panel-home { padding-block: 6px; }
+  .pt-row { min-height: 54px; }
+  #homePrayerSetup { inline-size: auto; padding-inline: 6px; }
+  .home-switch { gap: 5px; }
+  .home-setup { padding-inline: 5px; }
+  .reading-history:not([open]) #historySummary { display: none; }
+  .settings-nav button { font-size: 11px; padding-inline: 1px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after { animation-duration: .001s !important; transition-duration: .001s !important; }
+}
+html[data-motion="off"] *,html[data-motion="off"] *::before,html[data-motion="off"] *::after {
+  animation-duration: .001s !important; transition-duration: .001s !important;
+}
+
+.home-secondary { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; }
+.home-secondary:has(details[open]) { grid-template-columns: minmax(0,1fr); }
+.home-secondary .setting-sheet { margin: 0; min-width: 0; }
+.home-secondary .setting-sheet > summary { min-height: 38px; gap: 6px; padding: 5px 7px; font: 650 var(--home-card-label)/1.4 var(--font-ui); }
+.home-secondary:not(:has(details[open])) #historySummary { display: none; }
+.reading-history[open] > :is(.reading-week, .history-day) { margin-inline: 7px; }
+.reading-history > summary > [data-i18n] { flex: 1; }
+.reading-history .sheet-chevron { margin-inline-start: 0; }
+#historySummary { color: var(--muted); font-weight: 400; }
+.reading-week { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: 4px; margin-block: 5px 3px; }
+.reading-day {
+  min-width: 0; padding: 5px 2px; display: grid; place-items: center; gap: 4px;
+  background: var(--bg-2); color: var(--muted); border: 1px solid var(--border);
+  border-radius: 5px; text-align: center; font: 12px/1.4 var(--font-ui);
+}
+.reading-day.read { cursor: pointer; color: var(--accent); border-color: var(--accent); }
+.reading-day.read[aria-pressed="true"] { background: var(--panel-2); }
+.history-day { margin-block: 6px 2px; }
+.history-day h3 { margin: 3px 0 5px; font: 550 13px/1.5 var(--font-ui); color: var(--muted); }
+.reading-day time { display: grid; min-inline-size: 0; justify-items: center; gap: 2px; font-size: 10px; white-space: nowrap; }
+.reading-day .reading-day-number { font: 550 11px/1.4 var(--font-numeral); font-variant-numeric: tabular-nums; }
+.reading-day strong { font: 650 15px/1.3 var(--font-numeral); font-variant-numeric: tabular-nums; }
+html[data-style="telegram"] :is(.reader-text,#readerTitle,.info-dua,.font-sample) {
+  color: var(--letter-ink); text-shadow: var(--letter-impression);
+}
+
+.date-strip {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 5px;
+  width: 100%;
+  min-height: 35px;
+  padding: 3px 8px;
+  border: 1px solid color-mix(in srgb, var(--accent) 36%, var(--border));
+  border-radius: var(--paint-radius);
+  background: var(--panel);
+  color: var(--text);
+  font: 680 clamp(14px,3.65vw,16px)/1.25 var(--font-ui);
+}
+.date-strip :is([data-icon], #homeHijriDate) { color: var(--accent); }
+.date-strip [data-icon] { display: grid; place-items: center; }
+.date-action .azk-icon { inline-size: var(--utility-icon-size); block-size: var(--utility-icon-size); }
+.date-action { display: inline-flex; align-items: center; gap: 3px; color: var(--accent); }
+.date-action-label { font-size: 12px; white-space: nowrap; }
+@media (max-width: 350px) { .date-action-label { display: none; } }
+.date-pair { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 1px 8px; }
+.date-pair > span { min-width: 0; }
+.date-strip #homeGregorianDate { color: var(--text); border-inline-start: 1px solid var(--border); padding-inline-start: 8px; }
+
+.search-field:has(input), input.num { border-color: var(--control-border); }
+.home-switch:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: -2px; }
+@media (max-width: 340px) {
+  .reader-actions { gap: 6px; }
+  .reader-actions .reader-primary { margin-inline-start: 0; min-inline-size: 0; }
+  .home-action-state { max-inline-size: 8em; }
+  .home-secondary .setting-sheet > summary { line-height: 1.4; }
+  .ph-time { font-size: clamp(17px, 6vw, 23px); }
+}
+@media (forced-colors: active) {
+  :is(.master-toggle, .switch) :is(.track, .sw-track) { border-color: ButtonText; }
+  :is(.master-toggle, .switch) :is(.thumb, .sw-thumb) { forced-color-adjust: none; background: ButtonText; }
+  :is(.master-toggle, .switch) input:checked + :is(.track, .sw-track) > span { background: Highlight; }
+  :is(.seg button, .catalog-bookmark)[aria-pressed="true"], .tab[aria-current="page"] { outline: 2px solid Highlight; outline-offset: -2px; }
+}
+
+.calendar-dialog {
+  --occasion-edge: color-mix(in srgb, var(--accent) 57%, var(--border));
+  --occasion-strong: color-mix(in srgb, var(--accent) 32%, var(--panel));
+  --occasion-soft: color-mix(in srgb, var(--accent) 13%, var(--bg-2));
+  --occasion-gradient: linear-gradient(140deg, var(--occasion-strong), var(--occasion-soft));
+  --calendar-today-ring: var(--accent);
+  width: min(400px, calc(100% - 18px));
+  max-height: calc(100% - 18px);
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--paint-corner);
+  background: var(--paint-glaze), var(--bg-2);
+  color: var(--text);
+  box-shadow: var(--shadow);
+  font: 550 14px/1.5 var(--font-ui);
+}
+.calendar-dialog[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); }
+.calendar-dialog::backdrop { background: #070e1b99; }
+.calendar-header, .calendar-navigation, .calendar-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.calendar-header { padding: 5px 10px; border-block-end: 1px solid var(--border); }
+.calendar-header h2 { font-size: 17px; min-inline-size: 0; }
+.calendar-header-actions { display: flex; flex: none; align-items: center; gap: 4px; }
+.calendar-navigation strong { text-align: center; }
+.calendar-dialog :is(#calendarClose, #calendarInfo, #calendarPrevious, #calendarNext) {
+  inline-size: 32px; block-size: 32px; padding: 0; color: var(--accent);
+}
+#calendarClose { inline-size: 38px; }
+.calendar-body { padding: 8px 10px; overflow: auto; overscroll-behavior: contain; }
+.calendar-info {
+  padding: 4px 8px; margin-block-end: 7px;
+  border: 1px solid var(--border); border-radius: var(--paint-radius); background: var(--panel);
+}
+#calendarInfo[aria-expanded="true"] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 15%, var(--panel)); }
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 3px;
+  margin-block: 5px;
+  text-align: center;
+}
+.calendar-weekday { font-size: 10px; color: var(--muted); overflow-wrap: anywhere; }
+.calendar-day {
+  position: relative;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  min-height: 34px;
+  padding: 2px 1px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--text);
+  font: 650 13px/1.15 var(--font-numeral);
+}
+.calendar-day strong { font-size: 13px; color: var(--text); }
+.calendar-day small { color: var(--accent); font-size: 10px; font-weight: 650; }
+.calendar-day.is-occasion, .calendar-occasion-key {
+  border-color: var(--occasion-edge);
+  background: var(--occasion-gradient);
+}
+.calendar-day.is-occasion small { color: var(--text); }
+.calendar-day[aria-pressed="true"] { box-shadow: inset 0 0 0 1px var(--text); }
+.calendar-day[aria-current="date"] {
+  border-color: var(--calendar-today-ring);
+  box-shadow: inset 0 0 0 1px var(--calendar-today-ring);
+}
+.calendar-day:focus-visible { outline: 2px solid var(--text); outline-offset: -3px; }
+@media (forced-colors: active) {
+  .calendar-day.is-occasion, .calendar-occasion-key {
+    border-inline-start-width: 3px;
+    border-inline-start-color: LinkText;
+  }
+  .calendar-day[aria-current="date"] { outline: 1px solid Highlight; outline-offset: -2px; }
+  .calendar-day[aria-current="date"]:focus-visible { outline-width: 2px; }
+}
+.calendar-occasion-key {
+  width: fit-content; padding: 0 6px; border: 1px solid var(--occasion-edge);
+  border-radius: var(--paint-radius); color: var(--text);
+}
+.calendar-selection {
+  padding: 4px 6px;
+  border-radius: var(--paint-radius);
+  background: var(--panel);
+  color: var(--accent);
+  text-align: center;
+}
+.calendar-upcoming { margin-block: 5px; }
+.calendar-upcoming h3 { margin: 0; font-size: 13px; }
+.calendar-upcoming ol { margin: 0; padding: 0; list-style: none; }
+.calendar-upcoming li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  padding-block: 2px;
+  border-block-end: 1px solid var(--border);
+}
+.calendar-upcoming li span { color: var(--muted); text-align: end; font-size: 12px; }
+.calendar-actions { margin-block-start: 7px; justify-content: flex-end; }
+
+:is(#occasionSetup,#calendarSetup) .row.sub {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+:is(#occasionSetup,#calendarSetup) :is(#occasionTime, #hijriOffset) {
+  inline-size: 76px;
+  min-block-size: 31px;
+  border-radius: var(--paint-radius);
+  background: var(--bg);
+  text-align: center;
+  font: 630 12px/1.25 var(--font-numeral);
+  font-variant-numeric: tabular-nums;
+}
+#hijriOffset { padding-inline: 16px; }
+
+.calendar-dialog { --calendar-hijri-ink: #ffda89; }
+html[data-style="watercolor"][data-theme="light"] .calendar-dialog { --calendar-hijri-ink: #34536d; }
+html[data-style="classic"] .calendar-dialog { --calendar-hijri-ink: #ffda89; }
+html[data-style="telegram"] .calendar-dialog { --calendar-hijri-ink: #653d19; }
+.calendar-key { display: flex; flex-wrap: wrap; gap: 4px 13px; font-size: 14px; font-weight: 700; }
+.calendar-key .calendar-gregorian-text { color: var(--text); }
+.calendar-key .calendar-hijri-text, .calendar-day small { color: var(--calendar-hijri-ink); }
+.calendar-key > span { white-space: nowrap; }
+.calendar-day { min-height: 38px; }
+.calendar-day strong { font-size: 15px; }
+.calendar-day small { font-size: 12px; }
+.calendar-weekday { font-size: 11px; }
+.calendar-selection { font-size: 15px; }
+.calendar-upcoming h3 { font-size: 14px; }
+.calendar-upcoming li { font-size: 15px; }
+.calendar-upcoming li span { font-size: 13px; }
+
+/* Grouped chrome should share the same physical dividers in Home. */
+.hd-brand { min-inline-size: 0; }
+#logo.logo {
+  display: flex; align-items: center; flex-shrink: 1;
+  inline-size: clamp(98px,31vw,136px); block-size: 36px; min-inline-size: 0;
+}
+#logo img {
+  display: block; inline-size: 100%; block-size: 100%;
+  min-inline-size: 0; max-block-size: 100%; object-fit: contain; object-position: center;
+}
+html[data-style="telegram"] #logo img { mix-blend-mode: multiply; }
+.prayer-top { grid-template-columns: minmax(0,1fr) var(--setup-width); gap: 0; padding: 0; }
+.prayer-top :is(.prayer-hero,.prayer-empty) { padding: 5px var(--section-inset); min-inline-size: 0; }
+.prayer-top .prayer-hero:not([hidden]) { display: grid; }
+.prayer-top .ph-clock { min-inline-size: 0; }
+.prayer-top #homePrayerSetup {
+  margin: 0; inline-size: 100%; align-self: stretch; border: 0;
+  border-inline-start: 1px solid var(--border); border-radius: 0;
+  border-start-end-radius: 11px;
+  background: color-mix(in srgb, var(--panel) 50%, transparent);
+}
+@media (max-width: 365px) {
+  .prayer-top .prayer-hero { grid-template-columns: minmax(0,1fr); gap: 3px; }
+  .prayer-top .ph-clock { justify-content: start; justify-items: start; }
+}
+:is(.setting-sheet,.reader-meaning) { overflow: clip; }
+/* The existing panel border is the only edge for collapsed disclosure and reading rows. */
+.daily-session:focus-visible,
+:is(.setting-sheet,.reader-meaning) > summary:focus-visible {
+  outline: none;
+  background-color: var(--hover-wash);
+}
+.daily-front:has(.daily-session:focus-visible),
+:is(.setting-sheet,.reader-meaning):has(> summary:focus-visible) {
+  border-color: var(--accent);
+  box-shadow: none;
+}
+@media (forced-colors: active) {
+  .daily-front:has(.daily-session:focus-visible),
+  :is(.setting-sheet,.reader-meaning):has(> summary:focus-visible) {
+    border-color: Highlight;
+  }
+  .daily-session:focus-visible,
+  :is(.setting-sheet,.reader-meaning) > summary:focus-visible {
+    background-color: Highlight;
+    color: HighlightText;
+  }
+  :is(.daily-session, .setting-sheet > summary, .reader-meaning > summary):focus-visible :is([data-icon], .daily-progress, .setting-summary-value) {
+    color: HighlightText;
+  }
+}
+.catalog-item, .catalog-item.saved-item { grid-template-columns: minmax(0,1fr) var(--entry-action-width); }
+.catalog-item.catalog-group { grid-template-columns: minmax(0,1fr); }
+.catalog-item .catalog-bookmark { align-self: stretch; justify-self: stretch; inline-size: auto; block-size: auto; margin: 0; }
+.catalog-item .saved-del { border: 0; border-inline-start: 1px solid var(--border); border-radius: inherit; border-start-start-radius: 0; border-end-start-radius: 0; }
+.catalog-item.saved-item .catalog-open { min-block-size: 54px; padding-inline: 9px; }
+#readerRestart { margin: 0; }
+.reader-actions #readerCount {
+  --counter-progress: 0%;
+  --counter-direction: to right;
+  min-inline-size: 84px;
+  background-color: var(--panel);
+  background-image: linear-gradient(var(--counter-direction), var(--accent-wash-strong) var(--counter-progress), transparent var(--counter-progress));
+}
+html[dir="rtl"] #readerCount { --counter-direction: to left; }
+#readerCountTarget { color: var(--muted); }
+#readerCount .reader-count-numbers { font-size: 16px; }
+.reader-counter-plus { display: grid; place-items: center; flex: none; }
+#readerCount .reader-counter-plus .azk-icon { inline-size: 13px; block-size: 13px; }
+.personal-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-block-end: 8px; }
+.personal-head .hint-text { margin: 0; }
+.personal-dialog form { min-block-size: 0; overflow: hidden; display: flex; flex-direction: column; }
+.personal-fields { min-block-size: 0; overflow: auto; display: grid; gap: 10px; padding: 8px 2px; }
+.personal-dialog label { display: grid; gap: 4px; font: 600 14px/1.5 var(--font-ui); }
+.personal-dialog :is(textarea,input:not([type="checkbox"]),select) {
+  min-inline-size: 0; inline-size: 100%; min-block-size: 36px; padding: 6px 9px;
+  border: 1px solid var(--control-border); border-radius: var(--paint-radius); font: inherit; color: var(--text); background: var(--bg);
+}
+.personal-dialog textarea { resize: vertical; min-block-size: 50px; }
+.personal-form-row {
+  --personal-control-height: 36px;
+  display: grid; grid-template-columns: minmax(0,1fr) minmax(98px,30%);
+  align-items: end; gap: 8px;
+}
+.personal-count-field { display: grid; gap: 4px; font: 600 14px/1.5 var(--font-ui); }
+.personal-count-control {
+  display: grid; grid-template-columns: 28px minmax(0,1fr) 28px;
+  min-inline-size: 0; block-size: var(--personal-control-height); overflow: clip;
+  border: 1px solid var(--control-border); border-radius: var(--paint-radius); background: var(--bg);
+}
+.personal-count-control:focus-within { border-color: var(--accent); }
+.personal-dialog #personalCount {
+  inline-size: 100%; block-size: 100%; min-block-size: 0;
+  padding: 0 2px; border: 0; border-radius: 0; outline: none;
+  background: transparent; text-align: center; font-variant-numeric: tabular-nums;
+}
+.personal-count-control button {
+  display: grid; place-items: center; min-block-size: 0; padding: 0;
+  border: 0; border-radius: 0; color: var(--accent); background: var(--panel);
+}
+#personalCountUp { border-inline-end: 1px solid var(--border); }
+#personalCountDown { border-inline-start: 1px solid var(--border); }
+.personal-count-control button:disabled { opacity: .5; cursor: default; }
+.personal-count-control button:focus-visible { outline-offset: -3px; }
+.personal-count-control button .azk-icon { inline-size: var(--utility-icon-size); block-size: var(--utility-icon-size); }
+@media (forced-colors: active) {
+  .personal-count-control:focus-within { border-color: Highlight; }
+}
+:is(#personalClose,#savedReaderClose) { min-inline-size: 72px; padding-inline: 12px; }
+.personal-select { position: relative; display: block; min-inline-size: 0; }
+.personal-select #personalCategory {
+  display: block; appearance: none;
+  block-size: var(--personal-control-height); padding-inline-end: 35px; padding-block: 0;
+}
+.personal-select-arrow { position: absolute; inset-inline-end: 12px; inset-block-start: 50%; display: grid; color: var(--accent); transform: translateY(-50%); pointer-events: none; }
+.personal-select-arrow .azk-icon { inline-size: 14px; block-size: 14px; }
+.personal-dialog footer { flex-wrap: wrap; justify-content: space-between; padding-block-start: 8px; border-block-start: 1px solid var(--border); gap: 6px; }
+.personal-dialog label.personal-float {
+  flex: 1 1 155px; display: flex; align-items: center; gap: 7px; min-inline-size: 0; min-block-size: 44px;
+  padding: 6px 8px; border: 1px solid var(--border); border-radius: var(--paint-radius); cursor: pointer;
+  font-size: 13px; overflow-wrap: anywhere;
+}
+.personal-float:has(input:checked) { border-color: var(--accent); color: var(--accent); }
+.personal-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-inline-start: auto; }
+.personal-actions button { min-block-size: 38px; }
+.personal-delete-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+#personalConfirmDelete { border-color: var(--hover-edge); }
+.saved-reader-dialog header { align-items: center; gap: 8px; padding-block-end: 6px; border-block-end: 1px solid var(--border); }
+.saved-reader-dialog h2 { min-inline-size: 0; line-height: 1.4; overflow-wrap: anywhere; }
+.saved-reader-dialog .reader-text { padding-inline: 2px; margin-block: 8px 12px; }
+.saved-reader-dialog footer { padding-block-start: 6px; border-block-start: 1px solid var(--border); }
+</style>
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/icon32.png" />
+  <title>معين</title>
+<style>
+/* Native Chrome action popups are sized intrinsically, before a viewport exists.
+   An explicit root width prevents a tiny initial viewport from clipping the app.
+   Embedded preview, side panel and detached reader remain fluid. */
+html.azkar-popup:not([data-surface]) { width: var(--popup-width,440px); max-width: none; }
+html.azkar-popup[data-surface], body { width: 100%; max-width: 100%; }
+body { max-height: unset; scrollbar-gutter: auto; }
+</style><style>
+/* Prayer settings, reminder center and data portability. */
+.mf-stack { display: grid; gap: 8px; min-width: 0; }
+.mf-stack[hidden], .mf-status:empty, #reminderCenterBadge[hidden] { display: none; }
+.mf-section-head, .mf-actions, .mf-dialog-head, .mf-history-row {
+  display: flex; align-items: center; gap: 8px; min-width: 0;
+}
+.mf-section-head, .mf-dialog-head { justify-content: space-between; }
+.mf-actions { flex-wrap: wrap; }
+.mf-heading, .mf-dialog h2, .mf-label, .mf-note, .mf-excerpt, .mf-reading, .mf-banner, .mf-empty, .mf-reference {
+  margin: 0; min-width: 0; overflow-wrap: anywhere;
+}
+.mf-heading { font-size: .96em; font-weight: 700; color: var(--text); line-height: 1.55; }
+.mf-note, .mf-empty, .mf-reference { color: var(--muted); font-size: .86em; line-height: 1.6; }
+.mf-location { unicode-bidi: plaintext; }
+.mf-icon { inline-size: 17px; block-size: 17px; flex: 0 0 17px; display: inline-grid; place-items: center; color: var(--accent); }
+.mf-icon :is(svg,.azk-icon) { display: block; inline-size: 100%; block-size: 100%; }
+.mf-btn, .mf-input, .mf-check, .mf-prayer-summary {
+  border: 1px solid var(--border); border-radius: 10px; min-inline-size: 0; line-height: 1.5;
+}
+.mf-btn {
+  display: inline-flex; align-items: center; justify-content: center; flex: 0 1 auto; gap: 6px;
+  padding: 5px 9px; min-block-size: 35px; max-inline-size: 100%;
+  color: var(--text); background: var(--bg-2); font: inherit; font-size: .87em; cursor: pointer;
+}
+.mf-btn > span { min-width: 0; overflow-wrap: anywhere; }
+.mf-btn.mf-primary { border-color: color-mix(in srgb,var(--accent) 70%,var(--border)); }
+.mf-input {
+  display: block; width: 100%; padding: 6px 9px; min-height: 36px; color: var(--text);
+  background: var(--bg); font: inherit; font-size: .88em; line-height: 1.45;
+}
+.mf-check {
+  display: flex; align-items: center; gap: 8px; min-block-size: 34px; margin: 0;
+  color: var(--text); padding: 5px 9px; font-size: .88em; cursor: pointer;
+}
+.mf-check input { flex: 0 0 auto; margin: 0; accent-color: var(--accent); inline-size: 15px; block-size: 15px; }
+.mf-btn:focus-visible, .mf-input:focus-visible, .mf-check:has(:focus-visible), .mf-prayer-summary:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: -2px;
+}
+.mf-btn:disabled { opacity: .5; cursor: default; }
+.mf-select { position: relative; min-inline-size: 0; }
+.mf-select select { padding-inline-end: 30px; appearance: none; cursor: pointer; }
+.mf-select .mf-icon { position: absolute; inset-inline-end: 8px; inset-block-start: 50%; transform: translateY(-50%); pointer-events: none; }
+.mf-field { display: grid; min-width: 0; gap: 3px; align-content: end; margin: 0; }
+.mf-field .mf-label { font-size: .83em; line-height: 1.5; }
+.mf-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: end; gap: 8px; }
+.mf-inset, .mf-event, .mf-banner, .mf-empty {
+  padding: 9px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg-2);
+}
+.mf-banner { font-size: .88em; line-height: 1.6; }
+.mf-search-results { display: grid; gap: 4px; max-block-size: 160px; overflow: auto; padding: 3px; }
+.mf-search-choice { justify-content: flex-start; text-align: start; }
+.mf-prayer, .mf-history { min-width: 0; border: 1px solid var(--border); border-radius: 10px; background: var(--bg-2); }
+.mf-prayer-summary {
+  display: grid; grid-template-columns: minmax(0,1fr) auto 17px; align-items: center; gap: 8px;
+  padding: 6px 10px; min-block-size: 34px; border-color: transparent; margin: -1px;
+  color: var(--text); list-style: none; cursor: pointer; font-size: .88em;
+}
+.mf-prayer-summary::-webkit-details-marker { display: none; }
+.mf-prayer[open] .mf-prayer-summary, .mf-history[open] .mf-prayer-summary { border-end-start-radius: 0; border-end-end-radius: 0; border-bottom-color: var(--border); }
+.mf-prayer[open] .mf-prayer-summary > .mf-icon, .mf-history[open] .mf-prayer-summary > .mf-icon { transform: rotate(180deg); }
+.mf-time { color: var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mf-prayer-body, .mf-history-body { display: grid; gap: 8px; padding: 9px; }
+.mf-prayer-body .mf-offset { text-align: center; }
+.mf-sound .mf-check { flex: 1 1 145px; }
+.mf-sound .mf-btn { flex: 0 0 auto; }
+#reminderCenterButton { position: relative; }
+#reminderCenterBadge {
+  position: absolute; inset-block-start: -4px; inset-inline-end: -4px;
+  background: var(--accent); color: var(--bg); border: 1px solid var(--bg);
+  font-size: 10px; line-height: 15px; min-inline-size: 16px; border-radius: 10px; padding: 0 3px;
+}
+.mf-dialog {
+  margin: auto; padding: 0; width: min(420px,calc(100% - 24px)); max-width: none; max-height: calc(100% - 24px);
+  color: var(--text); background: var(--bg); border: 1px solid var(--border);
+  border-radius: 14px; overflow: auto; overscroll-behavior: contain; box-shadow: 0 16px 42px rgb(0 0 0 / .28);
+}
+.mf-dialog::backdrop { background: rgb(4 12 20 / .6); }
+.mf-dialog-head { padding: 8px 12px; border-bottom: 1px solid var(--border); background: var(--bg-2); position: sticky; top: 0; z-index: 1; }
+.mf-dialog h2 { font-size: 1.06em; line-height: 1.55; }
+.mf-dialog-body { padding: 11px 12px 13px; }
+.mf-close { flex: 0 0 35px; inline-size: 35px; block-size: 35px; padding: 0; }
+.mf-event { display: grid; gap: 6px; }
+.mf-excerpt { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; line-height: 1.65; }
+.mf-history-row { flex-wrap: wrap; justify-content: space-between; border-block-end: 1px solid var(--border); padding-block: 5px; gap: 3px 8px; font-size: .88em; }
+.mf-history-row:last-child { border-block-end: 0; }
+.mf-history-row .mf-note { flex-basis: 100%; }
+.mf-pill { border-radius: 12px; border: 1px solid var(--border); padding: 2px 6px; color: var(--muted); }
+.mf-reading { font-size: 1.15em; line-height: 1.9; padding-block: 4px; }
+.mf-reference { padding: 9px; }
+#prayerMethodRow {
+  display: grid; grid-template-columns: minmax(0,1fr); align-items: start; gap: 4px;
+}
+#prayerMethodRow[hidden] { display: none; }
+#prayerMethodRow .select-num { inline-size: 100%; max-inline-size: none; min-block-size: 35px; }
+
+</style>
+<style>
+/* Tint the clickable surface and use its existing border where it owns the edge. */
+html[data-style="watercolor"][data-theme="light"] { --hover-amount: 10%; --hover-row-amount: 15%; }
+html[data-style="classic"] { --hover-amount: 11%; --hover-row-amount: 17%; }
+html[data-style="telegram"] { --hover-pigment: var(--letter-ink); --hover-amount: 9%; --hover-row-amount: 13%; }
+
+:is(.mf-prayer,.mf-history) { overflow: clip; }
+.mf-prayer-summary { border: 0; border-radius: inherit; margin: 0; }
+:is(.mf-prayer,.mf-history)[open] > .mf-prayer-summary { box-shadow: inset 0 -1px var(--border); }
+
+:is(.check,.personal-float):has(> input:focus-visible),
+.personal-count-control:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: -2px; }
+:is(.check,.personal-float) > input:focus-visible { outline: none; }
+.reader-primary:focus-visible { outline-color: var(--on-accent); }
+.reader-actions .reader-primary:focus-visible { outline-color: var(--accent); }
+html[data-style="telegram"] #shareDownload:focus-visible { outline-color: var(--text); }
+
+@media (hover: hover) {
+  :where(button,select,input:not([type="checkbox"],[type="radio"],[type="range"],[type="file"]),textarea,
+      a.quiet-btn,a.reader-primary):not(:disabled,[aria-disabled="true"]):not(:where(
+      .home-control > button, #homePrayerSetup, .daily-session, .catalog-open, .catalog-bookmark,
+      .saved-del, .personal-count-control :is(button,input), .search-field input)):hover:not(:focus-visible,:active),
+  .personal-float:has(input:enabled):hover:not(:focus-within),
+  .mf-check:has(input:enabled):hover:not(:focus-within),
+  .search-field:has(input:enabled):hover:not(:focus-within),
+  .daily-front:has(.daily-session:hover:not(:focus-visible,:active)),
+  :is(.setting-sheet,.reader-meaning,.mf-prayer,.mf-history):not([open]):has(> summary:hover:not(:focus-visible)) {
+    background-color: var(--hover-surface);
+    border-color: var(--hover-edge);
+  }
+
+  :is(input:not([type="checkbox"],[type="radio"],[type="range"],[type="file"]),textarea):enabled:not(
+      :where(.search-field input,.personal-count-control input)):hover:not(:focus-visible,:active),
+  .search-field:has(input:enabled):hover:not(:focus-within) {
+    background-color: var(--hover-field);
+  }
+
+  :is(.home-control > button, #homePrayerSetup, .catalog-open, .catalog-bookmark, .saved-del,
+      .personal-count-control button):enabled:hover:not(:focus-visible,:active),
+  :is(.home-switch,.check):has(input:enabled):hover:not(:focus-within),
+  :is(.setting-sheet,.reader-meaning,.mf-prayer,.mf-history)[open] > summary:hover:not(:focus-visible),
+  :is(.notification-help,.bead-history) > summary:hover:not(:focus-visible) {
+    background-color: var(--hover-wash);
+  }
+  html[data-style] #openMushaf:enabled:hover:not(:focus-visible,:active) {
+    background-color: var(--hover-wash);
+  }
+  :is(.switch:not(.home-switch .switch),.master-toggle):has(input:enabled):hover:not(:focus-within) > :is(.track,.sw-track) {
+    background-color: var(--hover-surface);
+    border-color: var(--hover-edge);
+  }
+  .reader-primary:enabled:hover:not(:focus-visible,:active),
+  a.reader-primary:hover:not(:focus-visible,:active) { background-color: var(--hover-solid); }
+  html[data-style="telegram"] #shareDownload:hover:not(:focus-visible,:active) { background-color: var(--hover-surface); }
+  .reader-actions :is(#readerNext,#readerMarkRead,#readerCount):enabled:hover:not(:focus-visible,:active) {
+    background-color: var(--hover-surface);
+    color: var(--text);
+  }
+  #readerCount:enabled:hover:not(:focus-visible,:active) #readerCountTarget { color: inherit; }
+  .tab.active:hover:not(:focus-visible,:active), .done-badge.is-done:hover:not(:focus-visible,:active),
+  input[aria-invalid="true"]:hover:not(:focus-visible,:active) { border-color: var(--accent); }
+  .calendar-day[aria-current="date"]:hover:not(:focus-visible,:active) { border-color: var(--calendar-today-ring); }
+  .calendar-day.is-occasion:hover:not(:focus-visible,:active) {
+    --occasion-strong: color-mix(in srgb, var(--accent) 38%, var(--panel));
+    --occasion-soft: color-mix(in srgb, var(--accent) 19%, var(--bg-2));
+  }
+}
+
+@media (forced-colors: active) and (hover: hover) {
+  :is(button,select,textarea,a[href]):not(:disabled,[aria-disabled="true"]):hover:not(:focus-visible) { border-color: Highlight; }
+  :is(.daily-front,.setting-sheet,.reader-meaning,.mf-prayer,.mf-history):has(> summary:hover,.daily-session:hover) { border-color: Highlight; }
+}
+</style>
+<style>
+#aiWaitOptions, #prayerCueOptions { display:grid; gap:2px; }
+:is(#aiWaitOptions,#prayerCueOptions) .row { display:grid; grid-template-columns:minmax(0,1fr) minmax(100px,44%); gap:7px; align-items:center; }
+#aiWaitOptions .select-field { inline-size:100%; min-width:0; }
+#aiWaitOptions .select-num, .reminder-number { inline-size:100%; max-width:none; min-block-size:35px; }
+.reminder-number { text-align:center; }
+</style>
+<style>
+/* Settings use the same target size, rhythm and feedback for every preference. */
+.settings-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:stretch; gap:6px; }
+.settings-actions:has(> :only-child), .settings-actions:has(> :nth-child(2):last-child[hidden]) { grid-template-columns:minmax(0,1fr); }
+.settings-actions > * { min-inline-size:0; }
+.setting-toggle {
+  display:flex; align-items:center; justify-content:flex-start; gap:7px; inline-size:100%; min-block-size:44px;
+  padding:6px 8px; border:1px solid var(--control-border); border-radius:var(--paint-radius);
+  color:var(--text); background:var(--panel); text-align:start; cursor:pointer;
+  font:620 var(--sub-label-size)/1.5 var(--font-ui);
+}
+.setting-toggle > span { min-inline-size:0; overflow-wrap:break-word; }
+.setting-toggle > [data-icon] { flex:none; color:var(--accent); display:grid; place-items:center; }
+.setting-toggle > [data-icon] .azk-icon { inline-size:14px; block-size:14px; }
+.setting-toggle::after {
+  content:""; display:block; inline-size:8px; block-size:8px; flex:none; margin-inline-start:auto;
+  border:1px solid currentColor; border-radius:50%; opacity:.65;
+}
+.setting-toggle[aria-pressed="true"] { color:var(--text); border-color:var(--accent); background:var(--accent-wash); }
+.setting-toggle[aria-pressed="true"]::after { color:var(--accent); background:currentColor; opacity:1; }
+.setting-toggle:focus-visible { outline:2px solid var(--accent); outline-offset:-2px; }
+#panel-settings .settings-nested { margin:0; background:var(--bg-2); }
+#panel-settings .settings-nested > summary { min-block-size:40px; font-size:var(--sub-label-size); }
+#panel-settings .settings-nested > summary > [data-icon]:not(.sheet-chevron) .azk-icon { inline-size:15px; block-size:15px; }
+#panel-settings .setting-sheet > summary { column-gap:7px; align-items:center; }
+#panel-settings .setting-sheet > summary > :is([data-i18n],[data-mf-en]) { min-inline-size:0; overflow-wrap:break-word; }
+#panel-settings .setting-sheet > summary > .setting-summary-value {
+  display:block; flex:0 1 auto; min-inline-size:0; max-inline-size:42%; flex-shrink:0; margin-inline-start:auto;
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap; text-align:end;
+}
+#panel-settings .setting-sheet > summary > .setting-summary-value + .sheet-chevron { margin-inline-start:0; }
+#panel-settings [id^="settings-"] .sheet-body { padding-block-start:8px; }
+#panel-settings .sheet-body > .setting-toggle, #panel-settings .mf-stack > .setting-toggle { margin-block:3px; }
+.settings-stack, #featurePlace { display:grid; gap:7px; }
+#featurePlace .mf-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+#featurePlace .mf-btn, #featureReminderSetup .mf-btn, #featureBackupSetup .mf-btn, #editShortcut { min-block-size:44px; }
+#featurePlace .mf-search-choice { min-block-size:38px; }
+#prayerDisplaySetup { margin-block-start:7px !important; }
+#prayerSystemSetup .mf-sound { padding-block-start:7px; }
+#prayerSystemSetup .mf-prayer-summary { min-block-size:39px; }
+#prayerSetup .mf-location { margin:0; line-height:1.45; }
+#prayerSetup .mf-status:empty { display:none; }
+#prayerSetup .mf-prayer-list { gap:4px; }
+#systemNoticeSetup .settings-nested .row + .row { margin-block-start:3px; }
+#settings-reminders :is(.settings-nested,#quickSetup,#aiWaitSetup) .num { text-align:center; }
+#settings-reminders .select-field select { padding-inline-end:28px; }
+#panel-settings .setting-sheet .notification-help { order:3; }
+#shortcutSetup .setting-summary-value bdi { font-variant-numeric:tabular-nums; }
+@media (max-width:345px) {
+  #aiWaitSetup .setting-toggle > [data-icon] { display:none; }
+  .setting-toggle { gap:5px; }
+}
+</style>
+<style>
+.mueen-guide-launch[aria-expanded="true"] { border-color: var(--accent); }
+.mueen-guide { position: fixed; inset: 0; z-index: 60; pointer-events: none; }
+.mueen-guide-shade { position: absolute; inset: 0; background: rgb(4 12 22 / .65); pointer-events: auto; }
+:is(html,#azkar-root)[data-style="telegram"] .mueen-guide-shade { background: rgb(40 28 14 / .42); }
+:is(html,#azkar-root)[data-style="watercolor"][data-theme="light"] .mueen-guide-shade { background: rgb(25 39 52 / .42); }
+.mueen-guide-spot {
+  position: absolute; box-sizing: border-box;
+  border: 1.5px solid var(--accent);
+}
+.mueen-guide-card {
+  position: absolute; box-sizing: border-box; pointer-events: auto;
+  inline-size: min(365px, calc(100% - 20px)); max-block-size: calc(100% - 20px);
+  display: grid; gap: 8px;
+  padding: 10px 11px;
+  overflow-y: auto;
+  background: var(--bg-2); color: var(--text); border-radius: var(--paint-corner, 9px);
+  border: 1px solid color-mix(in srgb, var(--accent) 60%, var(--border));
+  box-shadow: 0 5px 22px rgb(12 10 6 / .24);
+  font: 500 15px/1.55 var(--font-ui);
+}
+.mueen-guide-card[data-guide-menu] { grid-template-rows: auto minmax(0,1fr); overflow: hidden; }
+.mueen-guide-card[data-guide-menu] .guide-instruction { display:none; }
+.mueen-guide-card :is(header,footer,.mueen-guide-nav) { display: flex; align-items: center; gap: 5px; }
+.mueen-guide-card :is(header,footer) { justify-content: space-between; }
+.mueen-guide-card h2 { margin: 0; font: 750 18px/1.3 var(--font-heading); overflow-wrap: anywhere; }
+.mueen-guide-card p { margin: 0; }
+.mueen-guide-card :is(button.quiet-btn,button.reader-primary,.guide-chapter) { min-block-size: 36px; font-size:14px; }
+.mueen-guide-card [data-guide-icon] { display: grid; place-items: center; }
+.mueen-guide-card .icon-only { inline-size: 34px; }
+/* Two short columns fit every chapter and the optional resume action in the popup. */
+.mueen-guide-list {
+  min-block-size:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+  align-content:start; gap:5px; overflow-y:auto;
+}
+.mueen-guide-list .guide-chapter {
+  display:grid; grid-template-columns:18px minmax(0,1fr); align-items:center;
+  justify-content:normal; min-block-size:42px; min-inline-size:0; padding:4px 7px; gap:5px;
+  font-size:14px; line-height:1.25; text-align:start; white-space:normal; overflow-wrap:anywhere;
+}
+.mueen-guide-list .guide-chapter > :first-child { display:grid; place-items:center; }
+.guide-chapter .azk-icon { color:var(--accent); }
+.mueen-guide-list .guide-chapter:last-child:nth-child(odd of :not([data-resume])) { grid-column:1 / -1; }
+.mueen-guide-list .guide-chapter[data-resume] { grid-column:1 / -1; grid-template-columns:18px minmax(0,1fr) minmax(0,42%); }
+.guide-chapter-end { color:var(--muted); font-size:12px; text-align:end; }
+@media (max-height:410px) {
+  .mueen-guide-card[data-guide-menu] { gap:6px; padding-block:7px; }
+  .mueen-guide-list { gap:4px; }
+  .mueen-guide-list .guide-chapter { min-block-size:38px; padding-block:3px; }
+}
+.mueen-guide-progress { color: var(--muted); font: 650 13px/1.4 var(--font-numeral,var(--font-ui)); white-space: nowrap; }
+html:has(.reader-heading) .mueen-guide-card button { font-family: var(--font-ui); }
+html:has(.reader-heading) .mueen-guide-card .reader-primary { border-color: var(--accent); background: var(--accent-wash-strong); }
+@media(max-width: 310px) {
+  .mueen-guide-card { padding-inline: 8px; }
+  .mueen-guide-card :is(button.quiet-btn,button.reader-primary) { padding-inline: 6px; }
+}
+@media(forced-colors: active) {
+  .mueen-guide-card, .mueen-guide-spot { border-color: Highlight; }
+}
+:is(.mueen-guide-card, #azkar-root .mueen-guide-card) #guideTitle:focus { outline: none; }
+.mueen-guide-card:not([data-guide-menu]) { grid-template-rows: auto minmax(0,1fr) auto; }
+.mueen-guide-card:not([data-guide-menu]) .guide-instruction { overflow: auto; overflow-wrap: anywhere; min-block-size: 0; padding-block-end:5px; }
+
+.guide-instruction > :is(button,p[role="status"]) { margin-block-start: 6px; }
+.guide-instruction > button { max-inline-size:100%; white-space:normal; }
+.mueen-guide-card [hidden] { display:none !important; }
+#azkar-root .mueen-guide-card :is(.quiet-btn,.reader-primary) {
+  font: 650 14px/1.35 var(--font-ui);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--paint-corner, 8px);
+  background: var(--panel);
+  padding: 4px 8px;
+  cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+#azkar-root .mueen-guide-card .reader-primary { border-color: var(--accent); }
+#azkar-root .mueen-guide-card button:hover { background: var(--panel-2); }
+#azkar-root .mueen-guide-card button:focus-visible { outline:2px solid var(--accent); outline-offset:-2px; }
+#azkar-root .mueen-guide-card button:disabled { opacity:.48; cursor:default; }
+#azkar-root [data-guide-menu] .guide-chapter { display:grid; }
+@media(max-width:350px) {
+  .mueen-guide-card { font-size:14px; }
+  .mueen-guide-card h2 { font-size:17px; }
+  .guide-chapter-end { font-size:11px; }
+}
+
+/* A consistent primary action across the popup, Mushaf, and the floating card. */
+:is(html,#azkar-root) #guideNext.reader-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+  border-radius: var(--paint-radius, 9px);
+}
+@media (hover: hover) {
+  :is(html,#azkar-root) #guideNext.reader-primary:enabled:hover:not(:focus-visible,:active) {
+    background: color-mix(in srgb, var(--accent) 76%, var(--text));
+    border-color: color-mix(in srgb, var(--accent) 60%, var(--text));
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 45%, var(--text));
+  }
+}
+:is(html,#azkar-root) #guideNext.reader-primary:focus-visible {
+  outline: 2px solid var(--on-accent);
+  outline-offset: -4px;
+}
+:is(html,#azkar-root) #guideNext.reader-primary:active {
+  background: color-mix(in srgb, var(--accent) 88%, var(--bg-2));
+}
+
+.guide-play {
+  inline-size: var(--guide-icon-size, 21px);
+  block-size: var(--guide-icon-size, 21px);
+  display: inline-block;
+  flex: none;
+  background: currentColor;
+  mask: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAABICAYAAABV7bNHAAAJcElEQVR42u2cW6wdVRnH/9/s3Za2FopC2hJbiRfoBVDDRRQIYqImKt6qkfSFS4LxQYli1BAe9IH4QOQBQnxoUiBa5QEiije8IZgoWlsV0hZB0JQIVVrElmvbPfPz4XwrfC5m9uWc2fscyFnJZM/svWfWWv/13b9vjTTf5tt8m2+z12w2OwcKH8OgcSCpMjNe1QABCYzCzHrTuL/rp+WkwLIJAlOYWZl9/wZJJ0vaKGlRdlslqZD0F0k7JP3ezI5kYFVmVr1iAQI6kkiTAF4n6URJH5f0EUlrJC0b8nGPSPqBpAck/dLMnohUOW6gWpctPvB0/Xrgu8C/eHnrAUf6HD2gzO55Gvgc8JZMns15YCzICQGXAz8CnskmeMQnXfl11edIrQyApfaCA786k1FzEpxOOF/vwOSUEidcBerp13o1VFRl9z0OrK+j3rlCNR0/X+kruj9QSgQmUUFVA8J/Gw5qqK+qAWo/cMWcYrk4COCTmYzpZezRq5EjdwCXAKcCxwDH+mc6lgOfcND/nN1fNpz/DFgy6yAFqlkFbB1ihQH+BnwDOA84YRqUegZwDfCsP+9wA9v9elZBCuCsAHbWAJNT0HbgqlyIAh2gm+RGw9GJ8s3vOxm4u0G2JdDuAZYGU2Di4KwEdtWsZBlIfo9rsqXRwPNJ2zQoqAAW+vVS4OsNbBYpaZn3aROTOc5Wu7PB5FRzsxuGalsFZ7LvncATNf0f8s9b/H8LJqGtCl+RnTXgpPOHgY0ZxdiYxrPAzzcEBVFm7FYBV+amyDhZ68YatkortxNYEeSLTYCqFwTb6581NlM6Hx9IabKuRXLKSQPYDayaDYs2gPTuAZr0grGAlCYM3Jp1mNyFPcDKQZ1nsqMY0xivbFjECnjEhbu1Rt1B9hwPPBlWheBQXjgdyml7JYMY+GImBqrgshzbquoPK/PVbGXS552DwAnabz3wJ+BB4Py4AG07y8FOetEPgF8Bi1qj3oQycIJTTxm87J67Cx9OBl+fQZuT9p5A9s8Bl4UJteJk+nM6wBuBHaG/Hf6dtQlQGvz5mbZKgvn+ZAkPAfJydxHKGiv7rDbZLlDsEuBiP9p3PXw1usBdTjVlBtQlw8geX9ECuC1zD3pBRtwMHNcW29VRY6tmRxB4H8pA6QWv2YZZ8UCJW/poGIC9WchiRrZUkkkzMVaLIeLVKz3tQkjBSNIfPbMwSsfdhjGYpNL7uh64D7jAzEozY7psZ2aYWc8PmuTjdAFKJPl8BoI5SD/NABtqUfv81kn5L0lnS7oLuBZYZmals2jRZszcAaSfgujXIY76+zNgTNJzkp6ZBkDDZFkKp6aFkr4k6QFgk5lVZlbN1LcDCn8WrjiWh+tiFN41D2nsrwms7wtuhY0gg26pkUGD4tEEG+a0mUQHgnbb4HbSf/y4I3gCxSgPWtcw4D+MohVmAFAeXzoIXA8si9pxRHDWhfBIbLvc3vs/Vh708CpjoZSc+7GDMwmntAhst0zSFZK2AZe6EK+GBCqFRzZLWiXpcFA+hyStl3StJyBtWIBebNBSnVkoJEhCvCdpraSbgO8BZwWgrElkeNp7qaS3+XMWhMKJBb7473LtVw4CKHV0un+W2fePT1NAWwtCvOuTKSV9TNJ9wO3AuhEsZYb9vhig/s/IWCtN8MA0J3ioRbbrOEhoqvhhs4NndfaQ21LPSLrH7z/s86r8vJD0k1wBDEL7hRoyl6RtGXCDbKkSWOz2zTD9jgJU5cCfKWmp20zWIE8rSZ+WtEtT1SRJvh0l6V5JVzsFlsMC1PT7wlEtWh/Qm1usKimD/Fgk6VZJB4Fa+ZisfjPbK+m9kr4l6SFJD0u6QdIHzOxgsP8aTf+ZWsT97jkkafEMgUmU0HWWuVPSdklbMpeobqEqNxT3Srq4QZgzyDfSHK5H6vmYC0m/kPQZM/v7iNRc5QVdLp9qS/y6r5DaxlRt1pX0mKTrzOyGIFBHqmH0/5XhuhzFux6GlQ5PKmHhR+HU821JXzCzA0mdT6fWsa1wRx2ACbDVE6CkXnBet0k628wuc3C6yXmdhBnfrz0dPPg0aEl6T+LjMbETvjhPSbrUwdmRAmjjpppRHLu1Dc7q3SN48ikmfUwoiKpqnMUq897vANa0nfloOxd2NPBQFhotgeeBk4Yx7bOgfRNAEZjdwPvGlTtrhcWCUXVQ0s4gf1LQbLGkU0aUQ4dqhH6yaTqSDkr6sqS3m9nPAzuV0twsyuw6JW0KtYUx7721Xz6sIUj1XJZXS+07wIltp6VjKLX14s7w4OOziSX22JeylP06DsGyz/p9zwew/wFsGgc7NYHcNkgFsNAThHnqpwK+Nkza2Snx9FBbCHBdiAwWbQrhjGrvBf4K3AS8tu28fOroHF/5MgjZ0qu4zhwhN3+eh12/MsYChkSxF2Y1TKlucUmrtUuhw62ZLErUtA1YPEgV5wNqtQSlvn5yT6jwKENJ3qZRgv6jBLxvy/6fAlZnaipHtih5y02aMaSyuykn1WYRlceCVki6W1MbZUoPh8QxLR1XhVkXuLNPbeKWUHa7cJKGXaDyFWGMh2vG+BiwehwaLQnaNZ4/71d2e/S4CzgbCjk3eqF60wLuDPKyGKf7sa6h7PZIqI2+BjhlprXRw+wP8euL+myByOsnO5Molrwoq1OsK+Y+5KVwr2koqSmGJfXg+nSzfWjHAd8MWrWXAVV6/dG5ifUnWVH6UeCprB6ZTNMBPOrZ0AtSiXCDjGs8av6/3GXegczZzataI+VMztkN6nS979Wq2xNW1ezw2e85rKuBU4CTYjV+n/4W+v6MK4HfDOgzta2+07GYCVvNpEqi42p1taTPS7pcL+0/7bkZYMEhLRrMin9L2h2u90jap5dyctJUqnitXp7VKLJYVVfSs5JuNLOrmgLxs7Vf7E3A991vy7dGVSPuMmxqRxqoNMm+A8CnRi1smMQG3qhRznXBeWDA5KipYe4FAHt9tmPWgfzDEGDrSHNzQ28E6jQPYzzZUNJyxIV7L5S4xDLj+F0vbASO7QCwGXjHuHw7G9frJkLO6RiXHx+UdI6nn5doZhnV30q6XdIOM/tdZPe2A/k27vdy1LxtYY2kt0raoKmc+EmSTtVUOnuRH6k2Mr1p4UEX5Nsl3W9mj+ZycFwZDpvUaylSuLZfCBU4ykErJB1syl44KMWg570i3/5S88aXgfmtCEh81YVe7a/HGRQzmjX7Zb7Nt/k23+ZI+x9TZ1jJBq4tMgAAAABJRU5ErkJggg==") center / contain no-repeat;
+}
+[data-guide-icons="clean"] .guide-play { mask-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAABICAYAAABV7bNHAAAI3klEQVR42u2cf+iddRXH3+feuzk3dU7b3CY4N1gOc1qyoc3ALKSopoFGUUQlIdhypUJoFs1BCWsEQpQhYUHsjzQdliDipogrGBlmli5qOSu2Ebbfbt/v99776o/OB46fnufe536/98d38f3Aw/313Oc5n3PO+5zzOed8HmlmzIyZMTNmxrQdNoqbAjVJNUltM2tXPLdlZvxfMggwn6ScKUzyOvXwsT0MhtkQGGO5lgCrJa2XdKWk1ZIooCVN/hVJT0jaYWb/LNAuM7PWacUgZ0zdzJr+eYGkdZI+LukySVdP4rKHJL0kaa+kxyT9xswO+fUbo4LgZO1Let8AHgEO8b9jAmj2cOTjTeBJ4KYSCE5L5jT89TzgJmBXmFCrhCndxkTB/1rZOd8C3pG0Nwpp2mhNkh6wEnghEN8E2mGi+Tjc4TjVQfNa4doA+4GNubCmlQ0CbpW0WdIFkprh+rXsXi9JetVtyTPBIEe6kLRI0jWSVrhRf3d2XiuFAJISQ56WtNHM9gC1bmHEoDWn7trzLuCXGZzaQboAP3AorJnC/dYAm4CngKMFWpogezxpk9Noo2DOLH/9cgFjIpR2ANeXMLfuNqPsqLmhrxf8/2Jga2BUK8Auja2J1qEyKRlB4H3AG07MeJAmwD7g05lHa/ikbTKhQ2BY9JQrgAcLhDSWMak+NFj56wcCUe1gQAF+BiyNmjIgx9AInz/mQiF4uSSsO4KQbBhu/BbghGtNDqsvDTMucUYljT4H2JkJK73e30/vVqbiBpwN/COTVBobovEekU1cAryVwS0J8to8mB2E9vwk2Jy23/gosH6kXuPt8L822MZ2oPMEcEXfg8lw4/UZnNLrzVGKFeHQGDCTLvFgcyKjeXvf4R+058Vs2QCwzX+bXWEBW8qwPjNptr9udBpPAScHwqAgkc9l8UYbOOiY7zjR5NqBS4HHgD3A7VlMZH22l3U32n8MNvJ4XyGWiAaWAv8OzEnG+RPdpBGM+zzg9cyoPwisGITXC7Sf79H3j4BLyrR5KkuJWcCvQlyRwvodVWxJIPTcbFWeIHoMuC3Aom/aVAJr67cEzvJJkBm79a4ZjR7WbPdmAVxcFvwBWNfv1XiiMY/A+7mceKdjN9qevzq+rYpEgh27qoAx+drt58CiaZvbKfBcPw0uPcU+367i1gsY9MECBuVrKNz435Ot40YSW3WSTsrRLAs5mnQcmiTB7S60mOd2Fkn6jmckLzOzppnRZyNemzT0gudZ4rnfuKzYDyyuCq9Mg67roEFksEvnjHku6ax+xU5F/y+7ZtmNal4hWCbpPJd80qiXzexAOGdQ1Za6a9NsSbdJ+j1wq5m1zaw9WdilLCOwFvgx8H1glX9X6zU43F6QT/5KVe81BQ0q0yY8m3jNZOxTcDw/zO4xBnyz51gM+Fu2tGgDn+zVDU+RQdGIp/+dAL4HLO4GkQLmrM3mNB6YtDz3nN1U6lQw2A1JxyTtDAnzYTuUBLu5ku6Q9DzwRWCuQ8QqOKQNPp+U6J8ladyh/Fk3G/WqDKoVeLaxEUcgdaejKWmlpIckvQrc6Z6u25xOVlCIytDYk0HiMDC/15C9TxArg10MMj9SZkcCxFaFeGs8QOwYcEHunadnlNob7CxoxYVl9b7kpczsNUmbJB11eM2SdFDSXWZ2MPfOjdOYOe0QDpwp6TlJv3BNKbSPgUmbgYclfd6Z+7CZvem/tXqB2GsFEDt3GkAs/v8Z4EZgblW6SiBY6N67aVCjwEiPj1hrkjd7XdK9ZrYtrgCqBK9m1gqda/LWmVblSDpI4VBG3BxJq0Zgvwh1+DFJ35V0uZltS40TVZkT4eZrvGan/9W6aM5TTlw7MOjrQ15ZN4OteVrSe8zsa2Z2DKj7RAfWPNXospI/kK3iJWmhxxvDMsINSW9I+qqZPR7sRXuQrXdV6+DzPTkW8zXHgSt6KcD1aKTj2qvtHSHnjyqBVivBJ94ceUTS34NWNSXNk3RD6kPscz9ShNOLkq42s/vcBdfNjGH3+3SSRoooX3DmxE7URc7EXnHW6vB92+F0RNItzpzdabU+MjhVWP0u9KJbO+SlDwMXVlX5ALGPZhDL89EPABdVXaFPByalasQTYWJpQg9ULfuEutifQ6082qFnY5NVP8vSoXRVG2Sd+0ov306EyY2lxFW3wmGoi5E1W+0D7sqSX7V+Fw8HqpGhurEpVDdSfvpPwJndsnqh3e7OUGPbFZqsav3uJQom4kNO+6V9LRwWuPyF3uaSQ2RLxc6OpEnLgesGAacCzb8/S6veMJDGrnDDDUGL2qGU/N6K9qg2kDJwpvEu0GWhzJ06O/YCcyfbJ1mVSTuDwU5ebU8qG3eTziDgVHKf+zJhNr2Edc6goFbzY4W7+fGs0+MksLaXimu/W/CcvquA57Pm0tTxumnQfYqNDGqtzCvtBuYMlIgOdPn757Lut0TbK8CCXgqeU8G4AVtcMhNZ8LcrwM0GWVfP9ohc5N3+rcCU8eBtlwwt+AxE3R1UOHq2t4DNmWQb/TCOwata+O4LDnuyhHwqNC4e+nap0Ha7NRDWylqDX/a61RmdtiH00GFfz35b6y19ZXs2doRUbH0UKZGkSVuCxCYCs2Jz1D2+6eXsEtgWHgXnLvGepZ0dGJO6/eeMfE0XmPR+4LdZmbho09xe4CHfOrCgYofaam8ifTxAiSzcSPc5EHonp5w/6lcvYN0T4fMkfUPS3VlmkpDOiOOIZwt/F/aI5XvGVklaU5B7IqRK0nUfkXS7mR0MWUemzco/vF8HPFqyrbKVreeqjnyn4UQG4c9M+72r0S75508B/ypJq+Ydr52OZglTB9YhO+ht4bVQyZwv6XpJl6t4W2VZpjFBrF5w7q8dTk+a2d5k6NM29NPpwQJv2zPqjFsp6WJJN0r6sKSlks7ocJmjkvZL2i1pu/7b4faXDE4DszU2xMdSWC5hj4+WS1pS8PSFVEXda2b7Jvvsj9Pq4SbpURXpvr0k4tNjKCQNtbIxkt7jMoaVnTbSrd0zY2bMjJkxwvEfgBbztFtL1XsAAAAASUVORK5CYII="); }
+.mueen-guide-launch { color: var(--accent); }
+.hd-info-btn.mueen-guide-launch { background: color-mix(in srgb, var(--surface) 84%, var(--accent)); }
+.guided-launch-text { display: none !important; line-height: 1.25; }
+@media (min-width:410px) {
+  .hd-info-btn.mueen-guide-launch { inline-size: auto; padding-inline: 6px; grid-auto-flow:column; gap:3px; }
+  .hd-info-btn .guided-launch-text { display: inline !important; font: 700 12px/1.25 var(--font-ui); }
+}
+</style>
+<style>
+.hd-actions .master-toggle { min-block-size: 36px; min-inline-size: 40px; justify-content: center; }
+.home-control:first-child { border-start-start-radius: var(--row-edge-radius); border-start-end-radius: var(--row-edge-radius); }
+.personal-dialog label.personal-float { min-block-size: 42px; align-items:center; padding-block: 6px; cursor:pointer; }
+.personal-dialog label.personal-float:has(input:focus-visible) { outline:2px solid var(--accent); outline-offset:-2px; }
+.mf-dialog-head [data-local-guide] { flex:none; }
+.mf-dialog-head h2 { flex:1; min-inline-size:0; overflow-wrap:anywhere; }
+@media(max-width:350px) { html[lang="en"] .hd-actions { gap:4px; } }
+/* Toolbar popup: round only the document surface; Chrome owns the host window.
+   Keep the side panel and detached reader unchanged. */
+html.azkar-popup:is(:not([data-surface]),[data-surface="preview"]),
+html.azkar-popup:is(:not([data-surface]),[data-surface="preview"]) body {
+  background: transparent;
+}
+/* The native popup's canvas fill should follow the OS, not the selected
+   Mueen theme. Controls retain their explicit, theme-specific color scheme. */
+html.azkar-popup:is(:not([data-surface]),[data-surface="preview"]) {
+  color-scheme: light dark;
+}
+
+html.azkar-popup:is(:not([data-surface]),[data-surface="preview"]) #app {
+  background: var(--bg);
+  border-radius: 0 0 12px 12px;
+  overflow: clip;
+}
+html.azkar-popup:is(:not([data-surface]),[data-surface="preview"]) .hd {
+  padding-block: 7px;
+}
+html.azkar-popup:is(:not([data-surface]),[data-surface="preview"]) #panel-home {
+  padding-block: 5px 6px;
+}
+html.azkar-popup:is(:not([data-surface]),[data-surface="preview"]) #panel-home.active {
+  gap: 4px;
+}
+html.azkar-popup:is(:not([data-surface]),[data-surface="preview"]) .prayer-top .prayer-hero {
+  padding-block: 4px;
+}
+html.azkar-popup:is(:not([data-surface]),[data-surface="preview"]) .pt-row {
+  min-block-size: 52px;
+  padding-block: 4px;
+  font-size: clamp(12px, 3.2vw, 14px);
+}
+html.azkar-popup:is(:not([data-surface]),[data-surface="preview"]) .pt-row time {
+  font-size: clamp(11px, 3.2vw, 14px);
+}
+html.azkar-popup:is(:not([data-surface]),[data-surface="preview"])[lang="en"] .pt-row time {
+  font-size: clamp(11px, 2.9vw, 13px);
+}
+/* English places the countdown and clock on two lines. Keep that summary
+   compact while leaving the individual prayer times larger. */
+html.azkar-popup:is(:not([data-surface]),[data-surface="preview"])[lang="en"] .ph-time {
+  font-size: clamp(23px, 6.35vw, 29px);
+}
+
+@media (max-width: 365px) {
+  /* A two-column next-prayer summary avoids a tall, four-line stack. */
+  html.azkar-popup:is(:not([data-surface]),[data-surface="preview"]) .prayer-top .prayer-hero {
+    grid-template-columns: minmax(0,1fr) auto;
+    gap: 5px;
+  }
+  html.azkar-popup:is(:not([data-surface]),[data-surface="preview"]) .prayer-top .ph-clock {
+    display: grid; justify-items: end; gap: 2px; padding-block: 0;
+  }
+  html.azkar-popup:is(:not([data-surface]),[data-surface="preview"]) .ph-time {
+    font-size: 23px; grid-row: 1; line-height: 1.15;
+  }
+  html.azkar-popup:is(:not([data-surface]),[data-surface="preview"]) .ph-remain {
+    font-size: 12px; min-block-size: 22px;
+  }
+}
+</style>
+</head>
+<body>
+  <div id="app">
+    <!-- ============ الرأس ============ -->
+    <header class="hd">
+      <div class="hd-brand">
+        <h1 class="logo" id="logo"><img src="../assets/icons/wordmark.png" width="136" height="34" alt="" /><span class="sr-only" data-i18n="appName">معين</span></h1>
+      </div>
+      <div class="hd-actions">
+        <button type="button" class="hd-info-btn" id="reminderCenterButton" title="مركز التذكيرات" aria-label="مركز التذكيرات" aria-haspopup="dialog">
+          <span data-icon="bell"></span><span id="reminderCenterBadge" aria-hidden="true" hidden></span>
+        </button>
+        <button type="button" class="hd-info-btn" id="openSidePanel" title="فتح اللوحة الجانبية" aria-label="فتح اللوحة الجانبية"><span data-icon="panel"></span></button>
+        <button type="button" class="hd-info-btn mueen-guide-launch" id="guidedTourButton" title="دليل مُعين" aria-label="دليل مُعين"
+                aria-haspopup="dialog" aria-expanded="false" aria-controls="mueenGuide">
+          <span class="guide-play" aria-hidden="true"></span><span class="guided-launch-text" data-i18n="guideLabel" aria-hidden="true">الدليل</span>
+        </button>
+        <label class="master-toggle" title="تفعيل / إيقاف">
+          <input type="checkbox" id="masterEnabled" aria-label="تفعيل معين" />
+          <span class="track"><span class="thumb"></span></span>
+        </label>
+      </div>
+        </header>
+    <!-- ============ التبويبات ============ -->
+
+    <nav class="tabs" aria-label="أقسام معين">
+      <button class="tab active" aria-current="page" data-tab="home" aria-controls="panel-home"><span data-icon="home"></span><span data-i18n="tabHome">الرئيسية</span></button>
+      <button class="tab" data-tab="library" aria-controls="panel-library"><span data-icon="library"></span><span data-i18n="tabLibrary">المكتبة</span></button>
+      <button class="tab" data-tab="settings" aria-controls="panel-settings"><span data-icon="settings"></span><span data-i18n="tabSettings">الإعدادات</span></button>
+    </nav>
+
+    <main id="panelScroll">
+    <section class="panel active" id="panel-home">
+      <button type="button" class="date-strip" id="openCalendar" aria-haspopup="dialog">
+        <span data-icon="calendar" aria-hidden="true"></span>
+        <span class="date-pair"><span id="homeHijriDate"></span><span id="homeGregorianDate"></span></span>
+        <span class="date-action"><span class="date-action-label" data-i18n="calendarOpen">التقويم</span><span data-icon="next" aria-hidden="true"></span></span>
+      </button>
+      <section class="home-prayers" aria-labelledby="homePrayerTitle">
+        <h2 class="sr-only" id="homePrayerTitle" data-i18n="tabPrayer">مواقيت الصلاة</h2>
+        <div class="prayer-top">
+          <div class="prayer-hero" id="prayerHero" hidden>
+            <div class="ph-about">
+              <div class="ph-label" data-i18n="prayerNextLabel">الصلاة القادمة</div>
+              <div class="ph-name" id="phName">—</div>
+            </div>
+            <div class="ph-clock">
+              <span class="ph-remain" id="phRemain">—</span>
+              <time class="ph-time" id="phTime" dir="ltr">—</time>
+            </div>
+          </div>
+          <div class="prayer-empty" id="prayerEmpty" hidden>
+            <div class="pe-title" id="prayerEmptyTitle" data-i18n="prayerEmptyTitle">فعّل مواقيت الصلاة</div>
+            <div class="pe-hint" id="prayerEmptyHint" data-i18n="prayerEmptyHint">لرؤية أوقات صلوات يومك لموقعك مباشرةً هنا.</div>
+            <button type="button" class="mini-btn" id="prayerRetry" data-i18n="prayerRetry" hidden>إعادة المحاولة</button>
+          </div>
+          <button type="button" class="home-setup" id="homePrayerSetup" data-setup-label="prayerSetup" data-setup-view="reminders" aria-controls="prayerSetup" aria-label="ضبط مواقيت الصلاة"><span data-icon="settings"></span><span data-i18n="adjust">ضبط</span></button>
+        </div>
+        <div class="prayer-times" id="prayerTimesView" role="list" hidden></div>
+        <p class="prayer-estimate" id="prayerEstimate" data-i18n="prayerEstimate" hidden>مواقيت تقريبية عند تعذّر حساب الشروق أو الغروب.</p>
+      </section>
+
+      <section class="home-controls" aria-label="عناصر التحكّم السريعة">
+        <div class="home-control">
+          <label class="home-switch">
+            <span class="home-control-icon" data-icon="tasbih"></span>
+            <span data-i18n="beadTitle">المسبحة</span>
+            <span class="switch"><input type="checkbox" id="homeBeadsEnabled" role="switch" /><span class="sw-track"><span class="sw-thumb"></span></span></span>
+          </label>
+          <button type="button" class="home-setup" data-setup-view="control" data-setup-label="beadSetupLabel" aria-controls="beadSetup" aria-label="ضبط المسبحة"><span data-icon="settings"></span><span data-i18n="adjust">ضبط</span></button>
+        </div>
+        <div class="home-control">
+          <label class="home-switch">
+            <span class="home-control-icon" data-icon="quickDhikr"></span>
+            <span data-i18n="quickTitle">الذكر السريع</span>
+            <span class="switch"><input type="checkbox" id="homeQuickEnabled" role="switch" /><span class="sw-track"><span class="sw-thumb"></span></span></span>
+          </label>
+          <button type="button" class="home-setup" data-setup-view="reminders" data-setup-label="quickSetupLabel" aria-controls="quickSetup" aria-label="ضبط الذكر السريع"><span data-icon="settings"></span><span data-i18n="adjust">ضبط</span></button>
+        </div>
+        <div class="home-control">
+          <button type="button" class="home-switch home-card" id="showCard" aria-describedby="libraryStatus">
+            <span class="home-control-icon" data-icon="dhikrCard"></span>
+            <span data-i18n="showCard">فتح البطاقة</span>
+            <span class="home-action-state" id="cardAvailability" hidden></span>
+          </button>
+          <button type="button" class="home-setup" data-setup-view="card" data-setup-label="cardSetupLabel" aria-controls="cardSchedule" aria-label="ضبط مواعيد البطاقة"><span data-icon="settings"></span><span data-i18n="adjust">ضبط</span></button>
+          <p class="library-status" role="status" id="libraryStatus" hidden></p>
+        </div>
+        <div class="home-control home-control-mushaf">
+          <button type="button" class="home-switch home-card" id="openMushaf">
+            <span class="home-control-icon" data-icon="mushaf" aria-hidden="true"></span>
+            <span data-i18n="openMushaf">فتح المصحف</span>
+            <span class="home-action-state" id="mushafLastPage" hidden></span>
+            <span class="home-mushaf-arrow" data-icon="next" aria-hidden="true"></span>
+          </button>
+        </div>
+        <p id="mushafOpenStatus" class="library-status" role="status" hidden></p>
+      </section>
+
+      <section class="daily-front" aria-labelledby="dailyReadingLabel">
+        <h2 class="sr-only" id="dailyReadingLabel" data-i18n="dailyReading">ورد اليوم</h2>
+        <div id="dailySessions" class="daily-sessions"></div>
+      </section>
+      <div class="home-secondary">
+        <details class="setting-sheet reading-history" name="home-details">
+          <summary><span data-icon="history"></span><span data-i18n="readingHistory">سجل آخر ٧ أيام</span><span id="historySummary"></span><span class="sheet-chevron" data-icon="down"></span></summary>
+          <div id="readingWeek" class="reading-week"></div>
+          <section id="historyDay" class="history-day" aria-labelledby="historyDate" hidden>
+            <h3 id="historyDate"></h3>
+            <div id="historyEntries" class="catalog-list"></div>
+          </section>
+        </details>
+        <details class="setting-sheet home-focus" id="focusSetup" name="home-details">
+          <summary><span data-icon="pauseReminders"></span><span data-i18n="focus">إيقاف مؤقّت</span><span id="homeFocusActive" class="home-focus-active" hidden></span><span class="sheet-chevron" data-icon="down"></span></summary>
+          <div class="settings-body">
+            <div class="focus-status" id="focusStatus" role="status" hidden></div>
+            <div class="seg seg-wrap" id="focusSeg">
+              <button type="button" data-mins="60" data-i18n="focus1h">ساعة</button>
+              <button type="button" data-mins="120" data-i18n="focus2h">ساعتان</button>
+              <button type="button" data-mins="180" data-i18n="focus3h">٣ ساعات</button>
+              <button type="button" data-mins="tomorrow" data-i18n="focusTomorrow">حتى الغد</button>
+              <button type="button" data-mins="0" data-i18n="focusOff">إلغاء الكتم</button>
+            </div>
+            <form class="timing-form" id="focusCustom" novalidate>
+              <div class="timing-form-row">
+                <label class="timing-field" for="focusMinutes">
+                  <span data-i18n="focusCustomLabel">مدة مخصّصة بالدقائق</span>
+                  <input type="text" inputmode="numeric" dir="ltr" id="focusMinutes" maxlength="4" autocomplete="off" class="num" aria-describedby="focusMinutesError" />
+                </label>
+                <button type="submit" class="quiet-btn" data-i18n="focusApply">إيقاف مؤقّت</button>
+              </div>
+              <p class="timing-error" id="focusMinutesError" role="status" hidden></p>
+            </form>
+            <div class="hint-text" data-i18n="focusHint">يوقف ظهور البطاقة والتنبيهات مؤقّتًا لتتفرّغ لعملك، ثم يعود تلقائيًّا.</div>
+          </div>
+        </details>
+      </div>
+      <section class="home-site" id="siteControls" aria-label="هذا الموقع" hidden>
+        <div class="site-identity">
+          <span data-icon="globe"></span>
+          <bdi id="siteName"></bdi>
+        </div>
+        <div class="site-actions">
+          <div class="site-picker">
+            <select id="siteMode" aria-label="وضع التذكيرات على هذا الموقع">
+              <button type="button"><selectedcontent></selectedcontent></button>
+              <option value="normal" data-i18n="siteNormal">حسب الإعدادات</option>
+              <option value="quick" data-i18n="siteQuick">الذكر السريع فقط</option>
+              <option value="muted" data-i18n="siteMuted">مستبعَد</option>
+            </select>
+            <span class="select-chevron" data-icon="down"></span>
+          </div>
+          <button class="site-toggle" type="button" id="excludeSite"></button>
+        </div>
+      </section>
+    </section>
+
+    <section class="panel" id="panel-library">
+      <div class="library-nav" role="group" aria-label="أقسام المكتبة">
+        <button type="button" data-library-view="browse" aria-controls="libraryBrowse" aria-pressed="true"><span data-icon="categories"></span><span data-i18n="browseAzkar">الأذكار</span></button>
+        <button type="button" data-library-view="saved" aria-controls="librarySaved" aria-pressed="false"><span data-icon="bookmark"></span><span data-i18n="tabSaved">المحفوظات</span><span id="savedCount" class="saved-count" hidden></span></button>
+        <button type="button" data-library-view="personal" aria-controls="libraryPersonal" aria-pressed="false"><span data-icon="plus"></span><span data-i18n="personalTab">أذكاري</span></button>
+      </div>
+      <div id="libraryBrowse">
+        <div id="libraryOverview">
+          <div class="catalog-toolbar">
+            <button type="button" class="quiet-btn icon-only" id="catalogBack" aria-label="الرجوع إلى الفئات" hidden><span data-icon="prev"></span></button>
+            <label class="search-field"><span data-icon="search"></span><input type="search" id="catalogSearch" autocomplete="off" aria-label="ابحث في الأذكار" placeholder="ابحث في الأذكار" /></label>
+          </div>
+          <div id="catalogList" class="catalog-list"></div>
+          <nav class="library-pagination" id="catalogPagination" aria-label="صفحات الأذكار" hidden>
+            <button type="button" class="quiet-btn" id="catalogPrevious"><span data-icon="prev"></span><span data-i18n="previousPage">السابق</span></button>
+            <span id="catalogPage" dir="auto" aria-live="polite"></span>
+            <button type="button" class="quiet-btn" id="catalogNext"><span data-i18n="nextPage">التالي</span><span data-icon="next"></span></button>
+          </nav>
+        </div>
+        <article id="libraryReader" class="library-reader" hidden>
+          <div class="reader-head">
+            <button type="button" id="readerBack" class="quiet-btn"><span data-icon="prev"></span><span id="readerBackLabel">المكتبة</span></button>
+            <span id="readerProgress" class="reader-progress" dir="auto" aria-live="polite"></span>
+            <div class="reader-tools">
+              <button type="button" id="readerRestart" class="quiet-btn icon-only" hidden><span data-icon="refresh" aria-hidden="true"></span></button>
+              <button type="button" class="quiet-btn" id="readerShare"><span data-icon="download"></span><span data-i18n="shareCard">احفظ كصورة</span></button>
+              <button type="button" id="readerBookmark" class="quiet-btn icon-only"></button>
+            </div>
+          </div>
+          <p class="reader-category" id="readerCategory"></p>
+          <h2 id="readerTitle" lang="ar" dir="rtl"></h2>
+          <p id="readerText" class="reader-text" lang="ar" dir="rtl" aria-live="polite" aria-atomic="true"></p>
+          <div id="readerActions" class="reader-actions" hidden>
+            <button type="button" id="readerPrevious" class="quiet-btn" data-i18n="previousPage">السابق</button>
+            <button type="button" id="readerCount" class="reader-primary" hidden>
+              <span class="reader-counter-plus" data-icon="plus" aria-hidden="true"></span>
+              <span class="reader-count-numbers" dir="ltr" aria-hidden="true"><span id="readerCountCurrent"></span> / <span id="readerCountTarget"></span></span>
+            </button>
+            <button type="button" id="readerMarkRead" class="reader-primary" hidden></button>
+            <button type="button" id="readerNext" class="reader-primary" hidden></button>
+          </div>
+          <span id="readerCountAnnouncement" class="sr-only" role="status" aria-atomic="true"></span>
+          <p id="readerStatus" class="reader-status" role="status" hidden></p>
+          <details id="readerMeaning" class="reader-meaning" hidden>
+            <summary>
+              <span data-icon="dhikrAbout" aria-hidden="true"></span>
+              <span data-i18n="readingAbout">عن هذا الذكر</span>
+              <span class="sheet-chevron" data-icon="down" aria-hidden="true"></span>
+            </summary>
+            <div id="readerMeaningBody" class="reader-meaning-body"></div>
+          </details>
+        </article>
+      </div>
+      <section id="librarySaved" hidden>
+        <label class="search-field" id="savedFilter" hidden><span data-icon="search"></span><input type="search" id="savedSearch" autocomplete="off" aria-label="ابحث في المحفوظات" placeholder="ابحث في المحفوظات" /></label>
+        <div id="savedList" class="saved-list"></div>
+        <nav class="library-pagination" id="savedPagination" aria-label="صفحات المحفوظات" hidden>
+          <button type="button" class="quiet-btn" id="savedPrevious"><span data-icon="prev"></span><span data-i18n="previousPage">السابق</span></button>
+          <span id="savedPage" dir="auto" aria-live="polite"></span>
+          <button type="button" class="quiet-btn" id="savedNext"><span data-i18n="nextPage">التالي</span><span data-icon="next"></span></button>
+        </nav>
+        <div class="empty" id="savedEmpty"><span data-icon="bookmark"></span><p data-i18n="noSaved">لا توجد أذكار محفوظة بعد.</p></div>
+        <p class="empty" id="savedNoResults" data-i18n="noResults" hidden>لا توجد نتائج مطابقة.</p>
+      </section>
+      <section id="libraryPersonal" hidden>
+        <div class="personal-head">
+          <p class="hint-text" data-i18n="personalHint">أذكارك الشخصية محفوظة على هذا الجهاز.</p>
+          <button type="button" class="quiet-btn" id="personalCreate"><span data-icon="plus"></span><span data-i18n="personalCreate">أضف ذكرًا</span></button>
+        </div>
+        <div id="personalList" class="catalog-list"></div>
+        <p id="personalEmpty" class="empty" data-i18n="personalEmpty">لم تضف أذكارًا شخصية بعد.</p>
+        <p id="personalStatus" role="status" class="reader-status" hidden></p>
+        <dialog id="personalDialog" class="share-dialog personal-dialog" aria-labelledby="personalHeading">
+          <header><h2 id="personalHeading"></h2><button id="personalClose" type="button" class="quiet-btn" data-i18n="dialogClose">إغلاق</button></header>
+          <form id="personalForm">
+            <div class="personal-fields">
+            <label><span data-i18n="personalText">نص الذكر</span><textarea id="personalText" rows="4" maxlength="2400" required dir="auto"></textarea></label>
+            <label><span data-i18n="personalTitle">العنوان (اختياري)</span><input id="personalTitle" type="text" maxlength="90" dir="auto" /></label>
+            <label><span data-i18n="personalNote">وصف أو ملاحظة (اختياري)</span><textarea id="personalNote" rows="2" maxlength="500" dir="auto"></textarea></label>
+            <label><span data-i18n="personalSource">المصدر الذي تضيفه (اختياري)</span><input id="personalSource" type="text" maxlength="200" dir="auto" /></label>
+            <div class="personal-form-row">
+              <label><span data-i18n="personalType">النوع</span><span class="personal-select"><select id="personalCategory"><option value="general" data-i18n="personalGeneral">ذكر عام</option><option value="duas" data-i18n="personalDua">دعاء</option><option value="tasbih" data-i18n="personalTasbih">تسبيح</option></select><span class="personal-select-arrow" data-icon="down" aria-hidden="true"></span></span></label>
+              <div class="personal-count-field">
+                <label for="personalCount" data-i18n="personalCount">التكرار</label>
+                <div class="personal-count-control" dir="ltr">
+                  <button type="button" id="personalCountUp" aria-label="زيادة التكرار"><span data-icon="plus" aria-hidden="true"></span></button>
+                  <input id="personalCount" type="text" inputmode="numeric" dir="ltr" value="1" maxlength="3" required />
+                  <button type="button" id="personalCountDown" aria-label="تقليل التكرار"><span data-icon="minus" aria-hidden="true"></span></button>
+                </div>
+              </div>
+            </div>
+            </div>
+            <p id="personalFormStatus" role="status" class="reader-status" hidden></p>
+            <footer>
+              <label class="personal-float"><span class="switch"><input id="personalFloating" type="checkbox" role="switch" /><span class="sw-track"><span class="sw-thumb"></span></span></span><span data-i18n="personalFloating">أظهره أيضًا في البطاقة العائمة</span></label>
+              <div class="personal-actions">
+                <button id="personalDelete" type="button" class="quiet-btn" data-i18n="personalDelete" hidden>حذف</button>
+                <button id="personalSubmit" type="submit" class="reader-primary" data-i18n="personalSave">حفظ الذكر</button>
+                <div class="personal-delete-actions" id="personalDeleteActions" hidden>
+                  <button id="personalCancelDelete" type="button" class="quiet-btn" data-i18n="personalCancelDelete">إلغاء</button>
+                  <button id="personalConfirmDelete" type="button" class="quiet-btn" data-i18n="personalConfirmDelete">تأكيد الحذف</button>
+                </div>
+              </div>
+            </footer>
+          </form>
+        </dialog>
+      </section>
+    </section>
+
+    <!-- ============ الإعدادات ============ -->
+    <section class="panel" id="panel-settings">
+      <div class="settings-nav" role="group" aria-label="أقسام الإعدادات">
+        <button type="button" data-settings-view="appearance" aria-controls="settings-appearance" aria-pressed="true"><span data-icon="brush"></span><span data-i18n="tabDisplay">المظهر</span></button>
+        <button type="button" data-settings-view="card" aria-controls="settings-card" aria-pressed="false"><span data-icon="dhikrCard"></span><span data-i18n="settingsCard">بطاقة الأذكار</span></button>
+        <button type="button" data-settings-view="reminders" aria-controls="settings-reminders" aria-pressed="false"><span data-icon="bell"></span><span data-i18n="settingsReminders">التذكيرات</span></button>
+        <button type="button" data-settings-view="control" aria-controls="settings-control" aria-pressed="false"><span data-icon="tools"></span><span data-i18n="settingsControl">عام</span></button>
+      </div>
+      <div class="settings-view" id="settings-appearance">
+        <details class="setting-sheet" name="appearance-settings">
+          <summary><span data-icon="palette"></span><span data-i18n="identity">الألوان والخلفية</span><span class="sheet-chevron" data-icon="down"></span></summary>
+          <div class="sheet-body">
+            <div class="style-options seg" id="styleSeg">
+              <button type="button" data-val="watercolor"><span class="style-swatch" aria-hidden="true"></span><span data-i18n="styleWatercolor">اليان</span></button>
+              <button type="button" data-val="classic"><span class="style-swatch onyx" aria-hidden="true"></span><span data-i18n="styleClassic">أسود وذهبي</span></button>
+              <button type="button" data-val="telegram"><span class="style-swatch telegram" aria-hidden="true"></span><span data-i18n="styleTelegram">ورق البرقية</span></button>
+            </div>
+            <div class="row" data-watercolor-only>
+              <span class="row-label" data-i18n="theme">فاتح أو داكن</span>
+              <div class="seg" id="themeSeg">
+                <button data-val="dark" data-i18n="darkTheme">داكن</button>
+                <button data-val="light" data-i18n="lightTheme">فاتح</button>
+                <button data-val="auto" data-i18n="auto" title="تلقائي">تلقائي</button>
+              </div>
+            </div>
+            <div class="paper-setting" data-watercolor-only>
+              <div class="row-label" data-i18n="paperArt">خلفية الورق</div>
+              <div class="paper-options seg" id="paperSeg">
+                <button type="button" data-val="linen"><span class="paper-thumb paper-linen" aria-hidden="true"></span><span data-i18n="paperLinen">فرشاة زيتية</span></button>
+                <button type="button" data-val="margin"><span class="paper-thumb paper-margin" aria-hidden="true"></span><span data-i18n="paperMargin">خامة هادئة</span></button>
+              </div>
+            </div>
+          </div>
+        </details>
+        <details class="setting-sheet" name="appearance-settings">
+          <summary><span data-icon="textStyle"></span><span data-i18n="reading">الخط والقراءة</span><span class="sheet-chevron" data-icon="down"></span></summary>
+          <div class="sheet-body">
+            <div class="font-setting">
+              <span class="row-label" id="fontFaceLabel" data-i18n="fontFace">خط الإضافة</span>
+              <div class="seg font-options" id="fontFaceSeg" role="group" aria-labelledby="fontFaceLabel">
+                <button data-val="naskh"><span class="font-option-sample" lang="ar">أذكار اليوم</span><span data-i18n="fontNaskh">النسخ الهادئ</span></button>
+                <button data-val="ruqaa"><span class="font-option-sample" lang="ar">أذكار اليوم</span><span data-i18n="fontRuqaa">عارف رقعة</span></button>
+              </div>
+            </div>
+            <p class="font-sample" lang="ar" dir="rtl">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</p>
+            <div class="row">
+              <span class="row-label" data-i18n="fontSize">حجم الخط</span>
+              <div class="seg" id="fontSeg">
+                <button data-val="xs" data-i18n="xsmall">دقيق</button>
+                <button data-val="sm" data-i18n="small">صغير</button>
+                <button data-val="md" data-i18n="medium">وسط</button>
+                <button data-val="lg" data-i18n="large">كبير</button>
+              </div>
+            </div>
+            <button type="button" class="setting-toggle" id="comfortMode" aria-pressed="false"><span data-icon="textStyle" aria-hidden="true"></span><span data-i18n="comfort">وضع مريح للعين</span></button>
+            <p class="hint-text" data-i18n="readingHint">الخط المختار يطبَّق على العناوين ونصوص الذكر.</p>
+          </div>
+        </details>
+        <details class="setting-sheet" name="appearance-settings">
+          <summary><span data-icon="iconStyle"></span><span data-i18n="iconStyle">الأيقونات</span><span class="sheet-chevron" data-icon="down"></span></summary>
+          <div class="sheet-body">
+            <div class="seg icon-options" id="iconStyleSeg" role="group" aria-label="نمط الأيقونات">
+              <button type="button" data-val="painted"><span class="icon-preview" aria-hidden="true"><span data-icon="tasbih"></span><span data-icon="calendar"></span><span data-icon="bookmark"></span></span><span data-i18n="iconsPainted">رسم يدوي</span></button>
+              <button type="button" data-val="clean"><span class="icon-preview" aria-hidden="true"><span data-icon="tasbih"></span><span data-icon="calendar"></span><span data-icon="bookmark"></span></span><span data-i18n="iconsClean">خطوط نظيفة</span></button>
+            </div>
+          </div>
+        </details>
+        <details class="setting-sheet" name="appearance-settings">
+          <summary><span data-icon="resize"></span><span data-i18n="sizeMotion">عرض النافذة والحركة</span><span class="sheet-chevron" data-icon="down"></span></summary>
+          <div class="sheet-body">
+            <div class="row popup-width-row">
+              <span class="row-label" data-i18n="popupSize">عرض نافذة الإضافة</span>
+              <div class="seg" id="popupSizeSeg">
+                <button data-val="compact" data-i18n="compact">مدمج</button>
+                <button data-val="standard" data-i18n="standard">عادي</button>
+                <button data-val="wide" data-i18n="wide">واسع</button>
+              </div>
+            </div>
+            <div class="row">
+              <span class="row-label" data-i18n="motion">الحركة</span>
+              <div class="seg" id="motionSeg">
+                <button data-val="system" data-i18n="followSystem">حسب الجهاز</button>
+                <button data-val="off" data-i18n="noMotion">بدون حركة</button>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+      <div class="settings-view" id="settings-card" hidden>
+        <details class="setting-sheet" name="card-settings" id="cardSchedule">
+          <summary><span data-icon="clock"></span><span data-i18n="when">متى تظهر البطاقة؟</span><span class="sheet-chevron" data-icon="down"></span></summary>
+          <div class="sheet-body">
+            <div class="timing-title"><span class="row-label" id="paceLabel" data-i18n="paceTitle">وتيرة التذكير</span></div>
+            <div class="seg" id="paceSeg" role="group" aria-labelledby="paceLabel" aria-describedby="paceHint">
+              <button data-val="calm" data-i18n="paceCalm">هادئ</button>
+              <button data-val="balanced" data-i18n="paceBalanced">متوازن</button>
+              <button data-val="frequent" data-i18n="paceFrequent">مكثّف</button>
+            </div>
+            <div class="hint-text" id="paceHint" data-i18n="paceHint">اختيار سريع يضبط عدة خيارات معًا. يمكنك تعديل التفاصيل أدناه.</div>
+            <div class="seg seg-wrap" id="freqSeg">
+              <button data-val="smart"  data-i18n="smart">ذكي (حسب الوقت)</button>
+              <button data-val="every"  data-i18n="everyPage">كل صفحة</button>
+              <button data-val="pages"  data-i18n="everyN">كل عدة صفحات</button>
+              <button data-val="first"  data-i18n="firstVisit">أول زيارة</button>
+              <button data-val="timer"  data-i18n="onTimer">كل مدة زمنية</button>
+            </div>
+            <div class="row sub" id="pagesRow" hidden>
+              <label class="row-label" for="pagesEvery" data-i18n="everyHowMany">كل كم صفحة؟</label>
+              <input type="text" inputmode="numeric" dir="ltr" id="pagesEvery" data-min="1" data-max="100" maxlength="4" class="num" />
+            </div>
+            <div class="row sub" id="cardIntervalRow">
+              <label class="row-label" for="cardIntervalMinutes" data-i18n="cardInterval">بين البطاقات (دقيقة)</label>
+              <input type="text" inputmode="numeric" dir="ltr" id="cardIntervalMinutes" data-min="1" data-max="600" maxlength="3" class="num" />
+            </div>
+          </div>
+        </details>
+        <details class="setting-sheet" name="card-settings">
+          <summary><span data-icon="focus"></span><span data-i18n="cardBehavior">سلوك البطاقة</span><span class="sheet-chevron" data-icon="down"></span></summary>
+          <div class="sheet-body">
+            <div class="row sub" id="reappearRow">
+              <label class="row-label" for="reappearMinutes" data-i18n="reappearAfter">إعادة الظهور بعد (دقيقة)</label>
+              <input type="text" inputmode="numeric" dir="ltr" id="reappearMinutes" aria-describedby="reappearHint" data-min="0" data-max="600" maxlength="4" class="num" />
+            </div>
+            <div class="hint-text" id="reappearHint" data-i18n="reappearHint">تعود البطاقة بذكرٍ آخر في التبويب النشط بعد التصغير التلقائي أو الإغلاق. ٠ يوقف الرجوع.</div>
+            <div class="row sub">
+              <label class="row-label" for="autoCollapseSeconds" data-i18n="autoCollapse">التصغير التلقائي بعد (ثانية)</label>
+              <input type="text" inputmode="numeric" dir="ltr" id="autoCollapseSeconds" aria-describedby="autoCollapseHint" data-min="0" data-max="300" maxlength="4" class="num" />
+            </div>
+            <div class="hint-text" id="autoCollapseHint" data-i18n="autoCollapseHint">تتصغّر عند الخمول. ٠ يبقي البطاقة مفتوحة.</div>
+            <button type="button" class="setting-toggle" id="loadingDhikr" aria-pressed="false" aria-describedby="loadingDhikrHint"><span data-icon="quickDhikr" aria-hidden="true"></span><span data-i18n="loadingDhikr">ذكر أثناء تحميل الصفحات</span></button>
+            <p class="hint-text" id="loadingDhikrHint" data-i18n="loadingDhikrHint">يظهر لفترة قصيرة عند بطء التحميل أو ظهور صفحة خطأ من الموقع.</p>
+            <button type="button" class="setting-toggle" id="orderedMode" aria-pressed="false" aria-describedby="orderedHint"><span data-icon="folderTags" aria-hidden="true"></span><span data-i18n="ordered">قراءة بالترتيب</span></button>
+            <div class="hint-text" id="orderedHint" data-i18n="orderedHint">يعرض الأذكار بترتيبها في المصدر.</div>
+          </div>
+        </details>
+            <details class="setting-sheet" name="card-settings" id="cardLayout">
+              <summary><span data-icon="resize" aria-hidden="true"></span><span data-i18n="cardLayout">حجم البطاقة ومكانها</span><span class="sheet-chevron" data-icon="down" aria-hidden="true"></span></summary>
+              <div class="sheet-body">
+            <div class="row">
+              <span class="row-label" data-i18n="cardSize">حجم البطاقة</span>
+              <div class="seg" id="cardSizeSeg">
+                <button data-val="sm" data-i18n="small">صغير</button>
+                <button data-val="md" data-i18n="medium">وسط</button>
+                <button data-val="lg" data-i18n="large">كبير</button>
+                <button data-val="xl" data-i18n="xlarge">ضخم</button>
+              </div>
+            </div>
+            <p class="hint-text" data-i18n="cardSizeHint">يُحفظ المقاس عند إغلاق البطاقة.</p>
+            <div class="row">
+              <span class="row-label" data-i18n="position">مكان الظهور</span>
+              <div class="seg seg-pos" id="posSeg">
+                <button data-val="top-left"     title="أعلى يسار"><span data-icon="cornerTL"></span></button>
+                <button data-val="top-right"    title="أعلى يمين"><span data-icon="cornerTR"></span></button>
+                <button data-val="bottom-left"  title="أسفل يسار"><span data-icon="cornerBL"></span></button>
+                <button data-val="bottom-right" title="أسفل يمين"><span data-icon="cornerBR"></span></button>
+              </div>
+            </div>
+            <div id="prayerCardRow" hidden><button type="button" class="setting-toggle" id="prayerCard" aria-pressed="false"><span data-icon="prayerSetup" aria-hidden="true"></span><span data-i18n="prayerCard">إظهار الصلاة القادمة في البطاقة</span></button></div>
+              </div>
+            </details>
+        <details class="setting-sheet settings-categories" name="card-settings">
+          <summary><span data-icon="folderTags"></span><span data-i18n="categories">فئات الأذكار في البطاقة</span><span class="sheet-chevron" data-icon="down"></span></summary>
+          <div class="sheet-body">
+              <div id="categorySettings"></div>
+          </div>
+        </details>
+      </div>
+      <div class="settings-view" id="settings-reminders" hidden>
+        <details class="setting-sheet prayer-sheet" name="reminder-settings" id="prayerSetup">
+          <summary><span data-icon="prayerSetup"></span><span data-i18n="prayerSettingsTitle">مواقيت الصلاة</span><span class="sheet-chevron" data-icon="down"></span></summary>
+          <div class="sheet-body">
+            <button type="button" class="setting-toggle" id="prayerEnabled" aria-pressed="true"><span data-icon="prayerSetup" aria-hidden="true"></span><span data-i18n="prayerEnable">تفعيل مواقيت الصلاة</span></button>
+            <section id="featurePlace" class="mf-stack" aria-labelledby="featurePlaceTitle" hidden>
+              <h3 class="mf-heading" id="featurePlaceTitle" data-mf-en="Location and time zone">المدينة والتوقيت</h3>
+              <p id="featurePrayerZone" class="mf-note mf-location"></p>
+              <div class="mf-actions">
+                <button type="button" id="featureChooseCity" class="mf-btn" aria-controls="featurePlaceForm" aria-expanded="false" data-mf-en="Choose city">اختيار مدينة</button>
+                <button type="button" class="mf-btn" id="prayerDetect" data-i18n="prayerDetect">تحديد موقعي</button>
+              </div>
+              <span id="prayerCity" class="mf-note mf-status" role="status"></span>
+              <div id="featurePlaceForm" class="mf-stack mf-inset" hidden>
+                <label class="mf-field" for="featureCitySearch"><span class="mf-label" data-mf-en="Search without using your location">ابحث بدون استخدام موقعك</span>
+                  <input class="mf-input" id="featureCitySearch" type="search" autocomplete="off" />
+                </label>
+                <div id="featureCityResults" class="mf-search-results"></div>
+                <details class="mf-history">
+                  <summary class="mf-prayer-summary"><span class="mf-label" data-mf-en="Enter coordinates manually">إحداثيات يدوية</span><span></span><span class="mf-icon" data-icon="down"></span></summary>
+                  <form class="mf-stack mf-history-body" id="featureCoordinates">
+                    <div class="mf-fields">
+                      <label class="mf-field" for="featureLat"><span class="mf-label" data-mf-en="Latitude">خط العرض</span><input class="mf-input" id="featureLat" type="text" inputmode="decimal" dir="ltr" maxlength="12" required /></label>
+                      <label class="mf-field" for="featureLng"><span class="mf-label" data-mf-en="Longitude">خط الطول</span><input class="mf-input" id="featureLng" type="text" inputmode="decimal" dir="ltr" maxlength="12" required /></label>
+                    </div>
+                    <label class="mf-field" for="featureZone"><span class="mf-label" data-mf-en="Time zone">المنطقة الزمنية</span><input class="mf-input" id="featureZone" type="text" dir="ltr" maxlength="80" required /></label>
+                    <button type="submit" class="mf-btn" data-mf-en="Save coordinates">حفظ الإحداثيات</button>
+                  </form>
+                </details>
+              </div>
+            <div class="row sub" id="prayerMethodRow" hidden>
+              <label class="row-label" for="prayerMethod" data-i18n="prayerMethod">طريقة الحساب</label>
+              <div class="select-field">
+                <select id="prayerMethod" class="select-num"></select>
+                <span class="select-chevron" data-icon="down"></span>
+              </div>
+            </div>
+            <details class="setting-sheet settings-nested" id="prayerCueSetup" name="prayer-sections">
+              <summary><span data-icon="bell" aria-hidden="true"></span><span data-i18n="prayerCueTitle">التذكير قبل الصلاة</span><span class="sheet-chevron" data-icon="down" aria-hidden="true"></span></summary>
+              <div class="sheet-body">
+            <div class="settings-actions">
+              <button type="button" class="setting-toggle" id="prayerCueEnabled" aria-pressed="true" aria-describedby="prayerCueHint">
+                <span data-icon="bell" aria-hidden="true"></span><span data-i18n="prayerCueEnable">ذكّرني قبل الصلاة</span>
+              </button>
+            </div>
+            <p class="hint-text" id="prayerCueHint" data-i18n="prayerCueHint">يظهر تذكير قصير مرة واحدة قبل كل صلاة، عند ضبط مواقيت الصلاة.</p>
+            <div id="prayerCueOptions">
+              <div class="row">
+                <label class="row-label" for="prayerCueLead" data-i18n="prayerCueLead">قبل الصلاة (دقائق)</label>
+                <input class="num reminder-number" id="prayerCueLead" type="text" inputmode="numeric" maxlength="2"/>
+              </div>
+            </div>
+
+              </div>
+            </details>
+            <details class="setting-sheet settings-nested" id="prayerSystemSetup" name="prayer-sections">
+              <summary><span data-icon="systemNotice" aria-hidden="true"></span><span data-i18n="prayerSystem">إشعارات الصلاة وتوقيت المسجد</span><span class="sheet-chevron" data-icon="down" aria-hidden="true"></span></summary>
+              <div class="sheet-body">
+              <div id="featurePrayerList" class="mf-stack mf-prayer-list"></div>
+              <div class="settings-actions mf-sound">
+                <button type="button" id="featureSound" class="setting-toggle" aria-pressed="false"><span data-icon="bell" aria-hidden="true"></span><span data-mf-en="Short prayer sound">صوت قصير للصلاة</span></button>
+                <button type="button" class="mf-btn" id="featureSoundTest">تجربة الصوت</button>
+              </div>
+              <p class="mf-note mf-status" id="featurePrayerStatus" role="status"></p>
+
+              </div>
+            </details>
+            </section>
+            <details class="setting-sheet settings-nested" id="prayerDisplaySetup">
+              <summary><span data-icon="clock" aria-hidden="true"></span><span data-i18n="prayerDisplay">عرض المواقيت</span><span class="sheet-chevron" data-icon="down" aria-hidden="true"></span></summary>
+              <div class="sheet-body">
+            <div class="row sub">
+              <span class="row-label" id="prayerClockLabel" data-i18n="prayerClock">نظام عرض الساعة</span>
+              <div class="seg" id="prayerClockSeg" role="group" aria-labelledby="prayerClockLabel">
+                <button type="button" data-val="12" data-i18n="clock12">١٢ ساعة</button>
+                <button type="button" data-val="24" data-i18n="clock24">٢٤ ساعة</button>
+              </div>
+            </div>
+              <div id="prayerBadgeRow" hidden><button type="button" class="setting-toggle" id="prayerBadge" aria-pressed="false"><span data-icon="clock" aria-hidden="true"></span><span data-i18n="prayerBadge">عدّاد الصلاة على الأيقونة</span></button></div>
+
+              </div>
+            </details>
+            <div class="hint-text" data-i18n="prayerHint">تُحسب المواقيت على جهازك حسب الموقع وطريقة الحساب. قد تختلف عن مواقيت مسجدك المحلي.</div>
+          </div>
+        </details>
+        <details class="setting-sheet" name="reminder-settings" id="quickSetup">
+          <summary><span data-icon="quickDhikr"></span><span data-i18n="quickTitle">الذكر السريع</span><span class="sheet-chevron" data-icon="down"></span></summary>
+          <div class="sheet-body">
+            <button type="button" class="setting-toggle" id="quickEnabled" aria-pressed="false"><span data-icon="quickDhikr" aria-hidden="true"></span><span data-i18n="quickEnable">ذكّرني بالأذكار القصيرة</span></button>
+            <div>
+              <div class="timing-title">
+                <span class="row-label" id="quickIntervalLabel" data-i18n="quickInterval">يتكرر كل</span>
+                <span class="timing-default" data-i18n="quickDefault">الافتراضي ٢٠ دقيقة</span>
+              </div>
+              <div class="seg quick-presets" id="quickIntervalPresets" role="group" aria-labelledby="quickIntervalLabel">
+                <button type="button" data-val="120" data-i18n="quick2m">دقيقتان</button>
+                <button type="button" data-val="300" data-i18n="quick5m">٥ دقائق</button>
+                <button type="button" data-val="600" data-i18n="quick10m">١٠ دقائق</button>
+                <button type="button" data-val="1200" data-i18n="quick20m">٢٠ دقيقة</button>
+                <button type="button" data-val="1800" data-i18n="quick30m">٣٠ دقيقة</button>
+              </div>
+              <form class="timing-form" id="quickIntervalCustom" aria-label="فاصل التذكير المخصّص" novalidate>
+                <div class="timing-form-row">
+                  <label class="timing-field" for="quickIntervalMinutes">
+                    <span data-i18n="intervalMinutes">دقيقة</span>
+                    <input type="text" inputmode="numeric" dir="ltr" id="quickIntervalMinutes" maxlength="2" autocomplete="off" class="num" aria-describedby="quickIntervalError" />
+                  </label>
+                  <label class="timing-field" for="quickIntervalSeconds">
+                    <span data-i18n="intervalSeconds">ثانية</span>
+                    <input type="text" inputmode="numeric" dir="ltr" id="quickIntervalSeconds" maxlength="2" autocomplete="off" class="num" aria-describedby="quickIntervalError" />
+                  </label>
+                  <button type="submit" class="quiet-btn" data-i18n="applyInterval">ضبط الفاصل</button>
+                </div>
+                <p class="timing-error" id="quickIntervalError" role="status" hidden></p>
+              </form>
+              <div class="row sub">
+                <label class="row-label" for="quickDuration" data-i18n="quickDuration">مدة الظهور (ثانية)</label>
+                <input type="text" inputmode="numeric" dir="ltr" id="quickDuration" data-min="1" data-max="30" maxlength="2" class="num" />
+              </div>
+              <div class="row sub">
+                <label class="row-label" for="quickPosition" data-i18n="quickPosition">زاوية التذكير</label>
+                <div class="select-field">
+                  <select id="quickPosition" class="select-num">
+                    <option value="top-left" data-i18n="topLeft">أعلى يسار</option>
+                    <option value="top-right" data-i18n="topRight">أعلى يمين</option>
+                    <option value="bottom-left" data-i18n="bottomLeft">أسفل يسار</option>
+                    <option value="bottom-right" data-i18n="bottomRight">أسفل يمين</option>
+                  </select>
+                  <span class="select-chevron" data-icon="down"></span>
+                </div>
+              </div>
+              <p class="hint-text" data-i18n="quickHint">اضغط على الذكر لإخفائه فورًا.</p>
+            </div>
+          </div>
+        </details>
+        <details class="setting-sheet" name="reminder-settings" id="aiWaitSetup">
+          <summary><span data-icon="clock" aria-hidden="true"></span><span data-i18n="aiWaitTitle">الذِّكر أثناء انتظار الرد</span><span class="sheet-chevron" data-icon="down" aria-hidden="true"></span></summary>
+          <div class="sheet-body">
+            <div class="settings-actions">
+              <button type="button" class="setting-toggle" id="aiWaitEnabled" aria-pressed="true" aria-describedby="aiWaitHint">
+                <span data-icon="clock" aria-hidden="true"></span><span data-i18n="aiWaitEnable">ذكّرني أثناء انتظار الرد</span>
+              </button>
+              <button type="button" class="setting-toggle" id="aiWaitReady" aria-pressed="false" hidden>
+                <span data-icon="bell" aria-hidden="true"></span><span data-i18n="aiWaitReady">نبّهني عند اكتمال الرد</span>
+              </button>
+            </div>
+            <p class="hint-text" id="aiWaitHint" data-i18n="aiWaitHint">يظهر التذكير عند استمرار انتظار ردّ الذكاء الاصطناعي على صفحة محادثة مدعومة.</p>
+            <div id="aiWaitOptions">
+              <div class="row">
+                <label class="row-label" for="aiWaitMode" data-i18n="aiWaitType">نوع التذكير</label>
+                <div class="select-field">
+                  <select id="aiWaitMode" class="select-num">
+                    <option value="varied" data-i18n="aiWaitVaried">متنوّع</option>
+                    <option value="dhikr" data-i18n="aiWaitDhikr">ذكر سريع</option>
+                    <option value="quran" data-i18n="aiWaitQuran">قراءة القرآن</option>
+                    <option value="tasbih" data-i18n="aiWaitTasbih">تسبيح</option>
+                    <option value="card" data-i18n="aiWaitCard">بطاقة الأذكار</option>
+                  </select>
+                  <span class="select-chevron" data-icon="down" aria-hidden="true"></span>
+                </div>
+              </div>
+              <div class="row">
+                <label class="row-label" for="aiWaitDelay" data-i18n="aiWaitDelay">يظهر بعد (ثوانٍ)</label>
+                <input class="num reminder-number" id="aiWaitDelay" type="text" inputmode="numeric" maxlength="3" />
+              </div>
+              <div class="row">
+                <label class="row-label" for="aiWaitRepeat" data-i18n="aiWaitRepeat">التكرار (ثوانٍ)</label>
+                <input class="num reminder-number" id="aiWaitRepeat" type="text" inputmode="numeric" maxlength="3" aria-describedby="aiWaitRepeatHint" />
+              </div>
+              <p class="hint-text" id="aiWaitRepeatHint" data-i18n="aiWaitRepeatHint">أدخل ٠ لتذكير واحد فقط.</p>
+            </div>
+          </div>
+        </details>
+        <details class="setting-sheet" name="reminder-settings" id="systemNoticeSetup">
+          <summary><span data-icon="calendar"></span><span data-i18n="scheduledTitle">التذكيرات المجدولة</span><span class="sheet-chevron" data-icon="down"></span></summary>
+          <div class="sheet-body settings-stack">
+            <button type="button" class="setting-toggle" id="sysNotif" aria-pressed="false"><span data-icon="bell" aria-hidden="true"></span><span data-i18n="sysNotif">تفعيل التذكيرات المجدولة</span></button>
+
+            <p class="hint-text" id="scheduleHint" data-i18n="scheduleHint">تصل التذكيرات المجدولة عبر إشعارات النظام.</p>
+            <details class="setting-sheet settings-nested" id="dailyNoticeSetup" name="schedule-sections">
+              <summary><span data-icon="sun" aria-hidden="true"></span><span data-i18n="dailyNotice">أذكار الصباح والمساء</span><span class="sheet-chevron" data-icon="down" aria-hidden="true"></span></summary>
+              <div class="sheet-body">
+            <div class="row sub">
+              <label class="row-label" for="morningTime" data-i18n="morningTime">وقت تذكير الصباح</label>
+              <input type="text" inputmode="numeric" dir="ltr" data-reminder-time maxlength="5" id="morningTime" class="num" />
+            </div>
+            <div class="row sub">
+              <label class="row-label" for="eveningTime" data-i18n="eveningTime">وقت تذكير المساء</label>
+              <input type="text" inputmode="numeric" dir="ltr" data-reminder-time maxlength="5" id="eveningTime" class="num" />
+            </div>
+
+
+              </div>
+            </details>
+            <details class="setting-sheet settings-nested" id="fastingSetup" name="schedule-sections">
+              <summary><span data-icon="fasting" aria-hidden="true"></span><span data-i18n="fasting">تذكير الصيام</span><span class="sheet-chevron" data-icon="down" aria-hidden="true"></span></summary>
+              <div class="sheet-body">
+            <div class="settings-actions">
+              <button type="button" class="setting-toggle" id="fastMonThu" aria-pressed="false"><span data-i18n="monThu">الاثنين والخميس</span></button>
+              <button type="button" class="setting-toggle" id="fastWhite" aria-pressed="false"><span data-i18n="whiteDays">الأيام البيض (١٣–١٥)</span></button>
+            </div>
+            <div class="row sub">
+              <label class="row-label" for="fastTime" data-i18n="fastTime">وقت التذكير (مساءً)</label>
+              <input type="text" inputmode="numeric" dir="ltr" data-reminder-time maxlength="5" id="fastTime" class="num" />
+            </div>
+
+              </div>
+            </details>
+            <details class="setting-sheet settings-nested" id="fridaySetup" name="schedule-sections">
+              <summary><span data-icon="friday" aria-hidden="true"></span><span data-i18n="weekly">تذكير سورة الكهف</span><span class="sheet-chevron" data-icon="down" aria-hidden="true"></span></summary>
+              <div class="sheet-body">
+            <button type="button" class="setting-toggle" id="fridayKahf" aria-pressed="false"><span data-icon="friday" aria-hidden="true"></span><span data-i18n="fridayKahf">سورة الكهف يوم الجمعة</span></button>
+            <div class="row sub">
+              <label class="row-label" for="kahfTime" data-i18n="kahfTime">وقت تذكير الجمعة</label>
+              <input type="text" inputmode="numeric" dir="ltr" data-reminder-time maxlength="5" id="kahfTime" class="num" />
+            </div>
+
+              </div>
+            </details>
+            <details class="setting-sheet settings-nested" id="occasionSetup" name="schedule-sections">
+              <summary><span data-icon="calendar" aria-hidden="true"></span><span data-i18n="occasionOnly">المناسبات الهجرية</span><span class="sheet-chevron" data-icon="down" aria-hidden="true"></span></summary>
+              <div class="sheet-body">
+            <button type="button" class="setting-toggle" id="occasionNotifications" aria-pressed="false"><span data-icon="calendar" aria-hidden="true"></span><span data-i18n="occasionNotifications">تنبيه في يوم المناسبة</span></button>
+            <div class="row sub">
+              <label class="row-label" for="occasionTime" data-i18n="occasionTime">وقت التنبيه</label>
+              <input type="text" inputmode="numeric" dir="ltr" data-reminder-time maxlength="5" id="occasionTime" class="num" />
+            </div>
+
+              </div>
+            </details>
+          </div>
+        </details>
+        <details class="setting-sheet" name="reminder-settings" id="featureReminderSetup">
+          <summary><span data-icon="bell"></span><span data-i18n="centerTitle">مركز التذكيرات</span><span class="sheet-chevron" data-icon="down"></span></summary>
+          <div class="sheet-body mf-stack">
+            <p class="mf-note" data-mf-en="Read cards that could not appear and check recent notification activity.">راجع البطاقات التي تعذّر عرضها وآخر التذكيرات.</p>
+            <div class="mf-actions">
+              <button type="button" class="mf-btn mf-primary" id="featureGoCenter" data-mf-en="Open center">فتح المركز</button>
+              <button type="button" class="mf-btn" id="featureNotificationTest" data-mf-en="Test system notification">اختبار إشعار النظام</button>
+            </div>
+            <details class="notification-help">
+              <summary><span data-i18n="notificationHelp">لم يظهر التنبيه؟</span><span class="sheet-chevron" data-icon="down"></span></summary>
+              <p class="hint-text" data-i18n="osNotifHint">اسمح بإشعارات كروم في إعدادات النظام، ثم أرسل تنبيهًا تجريبيًا مرة أخرى.</p>
+            </details>
+            <p class="mf-note mf-status" id="featureTestStatus" role="status"></p>
+          </div>
+        </details>
+      </div>
+      <div class="settings-view" id="settings-control" hidden>
+        <section class="setting-block settings-language">
+          <div class="row">
+            <span id="languageHeading"><span data-icon="language"></span><span data-i18n="language">اللغة</span></span>
+            <div class="seg" id="langSeg" role="group" aria-labelledby="languageHeading">
+              <button type="button" data-val="ar" lang="ar">العربية</button>
+              <button type="button" data-val="en" lang="en">English</button>
+            </div>
+          </div>
+        </section>
+        <details class="setting-sheet" name="general-settings" id="shortcutSetup">
+          <summary><span data-icon="keyboard"></span><span data-i18n="shortcut">اختصار فتح معين</span><span class="sheet-chevron" data-icon="down"></span></summary>
+          <div class="sheet-body">
+            <div class="shortcut-row">
+              <span data-i18n="currentShortcut">على جهازك</span>
+              <kbd id="shortcutKey" dir="ltr"></kbd>
+              <button type="button" id="editShortcut" class="mini-btn" data-i18n="editShortcut">تعديل في كروم</button>
+            </div>
+            <dl class="shortcut-defaults">
+              <div><dt data-i18n="shortcutWindows">ويندوز</dt><dd><kbd id="shortcutWindows" dir="ltr"></kbd></dd></div>
+              <div><dt data-i18n="shortcutMac">ماك</dt><dd><kbd id="shortcutMac" dir="ltr"></kbd></dd></div>
+            </dl>
+          </div>
+        </details>
+        <details class="setting-sheet" name="general-settings" id="beadSetup">
+          <summary><span data-icon="tasbih"></span><span data-i18n="beadTitle">المسبحة</span><span class="sheet-chevron" data-icon="down"></span></summary>
+          <div class="sheet-body">
+            <button type="button" class="setting-toggle" id="beadsEnabled" aria-pressed="false"><span data-icon="tasbih" aria-hidden="true"></span><span data-i18n="beadEnable">إظهار المسبحة أثناء التصفّح</span></button>
+            <div>
+              <div class="row sub">
+                <label class="row-label" for="beadPhrase" data-i18n="beadPhrase">الذكر</label>
+                <div class="select-field" dir="rtl">
+                  <select id="beadPhrase" class="select-num" lang="ar"></select>
+                  <span class="select-chevron" data-icon="down"></span>
+                </div>
+              </div>
+              <div class="row sub">
+                <label class="row-label" for="beadMode" data-i18n="beadMode">العدد المعروض</label>
+                <div class="select-field">
+                  <select id="beadMode" class="select-num">
+                    <option value="session" data-i18n="beadSession">الجلسة الحالية</option>
+                    <option value="today" data-i18n="beadToday">اليوم</option>
+                    <option value="week" data-i18n="beadWeek">آخر ٧ أيام</option>
+                    <option value="total" data-i18n="beadTotal">الإجمالي الكلي</option>
+                  </select>
+                  <span class="select-chevron" data-icon="down"></span>
+                </div>
+              </div>
+              <div class="bead-session">
+                <div class="bead-session-head">
+                  <span id="beadExactLabel" data-i18n="beadExact">العدد الكامل</span>
+                  <bdi id="beadExactValue" class="bead-session-value" dir="ltr" aria-labelledby="beadExactLabel">—</bdi>
+                </div>
+                <div class="bead-session-actions">
+                  <button id="beadResetSession" type="button" class="quiet-btn" aria-disabled="true" aria-describedby="beadResetHint">
+                    <span data-icon="refresh" aria-hidden="true"></span><span data-i18n="beadResetSession">حفظ وتصفير</span>
+                  </button>
+                  <span id="beadResetStatus" class="bead-session-status" role="status"></span>
+                </div>
+                <p id="beadResetHint" class="hint-text" data-i18n="beadResetHint">ابدأ جلسة جديدة لهذا الذكر. العدّ السابق محفوظ في السجل.</p>
+              </div>
+              <div class="row sub">
+                <label class="row-label" for="beadPosition" data-i18n="beadCorner">زاوية البداية</label>
+                <div class="select-field">
+                  <select id="beadPosition" class="select-num">
+                    <option value="top-left" data-i18n="topLeft">أعلى يسار</option>
+                    <option value="top-right" data-i18n="topRight">أعلى يمين</option>
+                    <option value="bottom-left" data-i18n="bottomLeft">أسفل يسار</option>
+                    <option value="bottom-right" data-i18n="bottomRight">أسفل يمين</option>
+                  </select>
+                  <span class="select-chevron" data-icon="down"></span>
+                </div>
+              </div>
+              <div class="bead-placement">
+                <p class="hint-text" data-i18n="beadMove">اضغط مطوّلًا واسحب المسبحة، أو حرّكها بالأسهم بعد تحديدها.</p>
+                <button id="beadReset" class="quiet-btn" type="button" data-i18n="beadReset" hidden>الرجوع للزاوية</button>
+              </div>
+            </div>
+            <details class="bead-history" id="beadHistory" hidden>
+              <summary><span data-i18n="beadHistory">سجل المسبحة · آخر ٧ أيام</span><span class="sheet-chevron" data-icon="down"></span></summary>
+              <div id="beadHistoryDays"></div>
+            </details>
+          </div>
+        </details>
+        <details class="setting-sheet" name="general-settings" id="calendarSetup">
+          <summary><span data-icon="calendar"></span><span data-i18n="calendarTitle">التقويم</span><span class="sheet-chevron" data-icon="down"></span></summary>
+          <div class="sheet-body">
+            <div class="row sub">
+              <label class="row-label" for="hijriOffset" data-i18n="hijriOffset">تعديل التاريخ الهجري</label>
+              <div class="select-field">
+                <select id="hijriOffset" class="select-num">
+                  <option value="-2">−٢</option><option value="-1">−١</option><option value="0">٠</option>
+                  <option value="1">+١</option><option value="2">+٢</option>
+                </select>
+                <span class="select-chevron" data-icon="down" aria-hidden="true"></span>
+              </div>
+            </div>
+            <button type="button" class="setting-toggle" id="egyptHijri" aria-pressed="false" aria-describedby="egyptHijriHint"><span data-icon="calendar" aria-hidden="true"></span><span data-i18n="egyptHijri">مطابقة تاريخ دار الإفتاء المصرية</span></button>
+            <p class="hint-text" id="egyptHijriHint" data-i18n="egyptHijriHint">يحاول مطابقة تاريخ اليوم عندما يكون الجهاز على توقيت القاهرة والضبط اليدوي على صفر.</p>
+          </div>
+        </details>
+        <details class="setting-sheet" name="general-settings" id="featureBackupSetup">
+          <summary><span data-icon="download"></span><span data-mf-en="Backup and restore">النسخ الاحتياطي والاسترجاع</span><span class="sheet-chevron" data-icon="down"></span></summary>
+          <div class="sheet-body mf-stack">
+            <p class="mf-note" data-mf-en="Keep a JSON copy on your device. Precise location and website rules are excluded.">احفظ نسخة JSON على جهازك. الموقع الدقيق واستثناءات المواقع خارج النسخة.</p>
+            <div class="settings-actions" id="featureBackupChoices" role="group" data-mf-label-ar="بيانات النسخة الاحتياطية" data-mf-label-en="Backup data"></div>
+            <div class="mf-actions">
+              <button type="button" class="mf-btn mf-primary" id="featureBackupExport"><span class="mf-icon" data-icon="download"></span><span data-mf-en="Export backup">تصدير النسخة</span></button>
+              <button type="button" class="mf-btn" id="featureBackupImport"><span data-mf-en="Import file">استيراد ملف</span></button>
+              <input id="featureBackupFile" type="file" accept=".json,application/json" hidden />
+            </div>
+            <p class="mf-note mf-status" id="featureBackupStatus" role="status"></p>
+          </div>
+        </details>
+        <details class="setting-sheet" name="general-settings" id="restoreAppearanceSetup">
+          <summary><span data-icon="refresh" aria-hidden="true"></span><span data-i18n="restoreDefaults">استعادة الإعدادات الافتراضية</span><span class="sheet-chevron" data-icon="down" aria-hidden="true"></span></summary>
+          <div class="sheet-body mf-stack">
+            <p class="mf-note" data-i18n="restoreDefaultsHint">اختر قسمًا لاستعادة إعداداته الأصلية.</p>
+            <div class="mf-actions" id="restoreDefaultGroups">
+              <button class="mf-btn" type="button" data-restore-group="appearance" aria-haspopup="dialog" aria-controls="restoreAppearanceDialog" data-i18n="restore_appearance">المظهر</button>
+              <button class="mf-btn" type="button" data-restore-group="reminders" aria-haspopup="dialog" aria-controls="restoreAppearanceDialog" data-i18n="restore_reminders">التذكيرات</button>
+              <button class="mf-btn" type="button" data-restore-group="prayer" aria-haspopup="dialog" aria-controls="restoreAppearanceDialog" data-i18n="restore_prayer">مواقيت الصلاة</button>
+              <button class="mf-btn" type="button" data-restore-group="dhikr" aria-haspopup="dialog" aria-controls="restoreAppearanceDialog" data-i18n="restore_dhikr">الأذكار والمسبحة</button>
+              <button class="mf-btn" type="button" data-restore-group="general" aria-haspopup="dialog" aria-controls="restoreAppearanceDialog" data-i18n="restore_general">اللغة والتقويم</button>
+            </div>
+            <p class="mf-note mf-status" id="restoreAppearanceStatus" role="status"></p>
+          </div>
+        </details>
+        <details class="setting-sheet" name="general-settings" id="aboutSetup">
+          <summary><span data-icon="info" aria-hidden="true"></span><span data-i18n="about">عن مُعين</span><span class="sheet-chevron" data-icon="down" aria-hidden="true"></span></summary>
+          <div class="sheet-body about-body">
+            <article class="info-card" aria-labelledby="infoHeading">
+              <h2 class="info-sadaqah" lang="ar" dir="rtl" id="infoHeading">هذا العمل صدقةٌ جاريةٌ لجميع موتى المسلمين</h2>
+              <p class="info-dua" lang="ar" dir="rtl">اللَّهُمَّ اغفِر لهم وارحَمهم، وعافِهم واعفُ عنهم، ووسِّع مَدخَلهم، واغسِلهم بالماءِ والثَّلجِ والبَرَد، ونقِّهم من الخطايا كما يُنقَّى الثوبُ الأبيضُ من الدَّنَس، واجعَل قبورَهم روضةً من رياضِ الجنَّة، ولا تجعَلها حُفرةً من حُفَرِ النِّيران. اللَّهُمَّ آنِس وحشتَهم، وارحَم غُربتَهم، وأسكِنهم الفردوسَ الأعلى برحمتِك يا أرحمَ الراحمين.</p>
+              <p class="info-note" lang="ar" dir="rtl">أهدِ ثوابَ ما تقرأ لمن تُحبّ ولموتى المسلمين أجمعين</p>
+              <p class="info-note" lang="ar" dir="rtl">صُنع لكل جميل يذكر الله.<span class="about-heart" data-icon="heart" aria-hidden="true"></span></p>
+              <p class="info-slogan" lang="ar" dir="rtl">مُعينٌ على ما يُعينك</p>
+              <p class="info-version" id="versionBadge"></p>
+            </article>
+          </div>
+        </details>
+      </div>
+    </section>
+    </main>
+    <div class="bookmark-undo" id="bookmarkUndo" hidden>
+      <span id="bookmarkUndoMessage" role="status"></span>
+      <button type="button" class="quiet-btn" id="bookmarkUndoButton" data-i18n="undoBookmark">تراجع</button>
+    </div>
+    <p class="app-notice" id="appNotice" role="status" hidden></p>
+  </div>
+
+  <dialog class="mf-dialog" id="restoreAppearanceDialog" aria-labelledby="restoreAppearanceTitle" aria-describedby="restoreAppearanceDescription">
+    <header class="mf-dialog-head">
+      <h2 id="restoreAppearanceTitle"></h2>
+    </header>
+    <form id="restoreAppearanceForm" class="mf-stack mf-dialog-body">
+      <p id="restoreAppearanceDescription" class="mf-note"></p>
+      <p class="mf-note" data-i18n="restorePreserved">تبقى المحفوظات وسجلات القراءة والتذكير وقواعد المواقع كما هي.</p>
+      <div class="mf-actions">
+        <button type="button" class="mf-btn" id="cancelRestoreAppearance" data-i18n="cancelRestoreAppearance" autofocus>إلغاء</button>
+        <button type="submit" class="mf-btn mf-primary" id="confirmRestoreAppearance" data-i18n="confirmRestoreAppearance">استعادة الإعدادات</button>
+      </div>
+      <p class="mf-note mf-status" id="restoreAppearanceError" role="status"></p>
+    </form>
+  </dialog>
+
+  <dialog id="calendarDialog" class="calendar-dialog" aria-labelledby="calendarHeading">
+    <header class="calendar-header">
+      <h2 id="calendarHeading" data-i18n="calendarTitle">التقويم</h2>
+      <div class="calendar-header-actions">
+        <button type="button" id="calendarInfo" class="quiet-btn" data-icon="info" data-calendar-label="calendarInfo" aria-expanded="false" aria-controls="calendarInfoPanel"></button>
+          <button type="button" class="quiet-btn mueen-guide-launch" data-local-guide="calendar" aria-label="دليل التقويم" title="دليل التقويم"><span class="guide-play" aria-hidden="true"></span></button>
+        <button type="button" id="calendarClose" class="quiet-btn" data-icon="close" data-calendar-label="calendarClose" autofocus></button>
+      </div>
+    </header>
+    <div class="calendar-body">
+      <div class="calendar-info" id="calendarInfoPanel" hidden>
+        <div class="calendar-key">
+          <span class="calendar-gregorian-text" data-i18n="calendarGregorian">ميلادي · الرقم العلوي</span>
+          <span class="calendar-hijri-text" data-i18n="calendarHijri">هجري · الرقم السفلي</span>
+        </div>
+        <p class="hint-text calendar-occasion-key" data-i18n="calendarLegend">التدرّج ليوم المناسبة، والإطار لليوم الحالي.</p>
+        <p class="hint-text" id="calendarSource"></p>
+        <a id="calendarAuthority" class="quiet-btn" target="_blank" rel="noopener noreferrer" data-i18n="calendarAuthority">دار الإفتاء المصرية</a>
+      </div>
+      <div class="calendar-navigation">
+        <button type="button" id="calendarPrevious" class="quiet-btn" data-icon="prev" data-calendar-label="calendarPrevious"></button>
+        <strong id="calendarMonth" aria-live="polite"></strong>
+        <button type="button" id="calendarNext" class="quiet-btn" data-icon="next" data-calendar-label="calendarNext"></button>
+      </div>
+      <div class="calendar-grid" id="calendarGrid"></div>
+      <div class="calendar-selection" id="calendarSelected" aria-live="polite"></div>
+      <div class="calendar-upcoming">
+        <h3 data-i18n="calendarUpcoming">المناسبات القادمة</h3>
+        <ol id="calendarUpcomingList"></ol>
+      </div>
+      <footer class="calendar-actions">
+        <button type="button" id="calendarSettings" class="quiet-btn" data-i18n="calendarTitle" data-setup-view="control" aria-controls="calendarSetup">التقويم</button>
+      </footer>
+    </div>
+  </dialog>
+  <dialog id="savedReaderDialog" class="share-dialog saved-reader-dialog" aria-labelledby="savedReaderTitle">
+    <header><h2 id="savedReaderTitle"></h2><button id="savedReaderClose" class="quiet-btn" type="button" data-i18n="dialogClose">إغلاق</button></header>
+    <div id="savedReaderBody" class="share-preview">
+      <p id="savedReaderText" class="reader-text" dir="auto"></p>
+      <details id="savedReaderDetails" class="reader-meaning"><summary><span data-icon="dhikrAbout" aria-hidden="true"></span><span data-i18n="readingAbout">عن هذا الذكر</span><span class="sheet-chevron" data-icon="down" aria-hidden="true"></span></summary><div class="reader-meaning-body"><strong id="savedReaderEntryTitle" dir="auto"></strong><p id="savedReaderSource" dir="auto"></p><p id="savedReaderNote" dir="auto"></p><div id="savedReaderTraits" hidden></div></div></details>
+    </div>
+    <footer><button id="savedReaderShare" type="button" class="quiet-btn"><span data-icon="download"></span><span data-i18n="shareCard">احفظ كصورة</span></button></footer>
+  </dialog>
+  <dialog id="shareDialog" class="share-dialog" aria-labelledby="shareHeading">
+    <header>
+      <h2 id="shareHeading" data-i18n="shareHeading">بطاقة بألوان اليان</h2>
+      <form method="dialog"><button type="submit" class="quiet-btn icon-only" id="shareClose" aria-label="إغلاق معاينة الصورة"><span data-icon="close"></span></button></form>
+    </header>
+    <div class="share-preview">
+      <p id="shareStatus" role="status"></p>
+      <img id="shareImage" alt="" hidden />
+    </div>
+    <footer><a id="shareDownload" class="reader-primary" download="mueen-yan.png" hidden><span data-icon="download"></span><span data-i18n="shareDownload">حفظ الصورة</span></a></footer>
+  </dialog>
+
+  <div id="mueenGuide" class="mueen-guide" hidden>
+    <div class="mueen-guide-shade" aria-hidden="true"></div>
+    <div class="mueen-guide-spots" aria-hidden="true"></div>
+    <section class="mueen-guide-card" role="dialog" aria-labelledby="guideTitle" aria-describedby="guideNote">
+      <header>
+        <h2 id="guideTitle" tabindex="-1"></h2>
+        <button type="button" class="quiet-btn icon-only" id="guideExit"><span data-guide-icon="close"></span></button>
+      </header>
+      <div class="guide-instruction">
+        <p id="guideNote"></p>
+        <button type="button" class="quiet-btn" id="guideAction" hidden></button>
+        <p id="guideFeedback" role="status" hidden></p>
+      </div>
+      <div id="guideChapterList" class="mueen-guide-list"></div>
+      <footer id="guideFooter" hidden>
+        <button type="button" class="quiet-btn icon-only" id="guideChapters"><span data-guide-icon="categories"></span></button>
+        <span id="guideProgress" class="mueen-guide-progress"></span>
+        <div class="mueen-guide-nav">
+          <button type="button" class="quiet-btn" id="guideBack"></button>
+          <button type="button" class="reader-primary" id="guideNext"></button>
+        </div>
+      </footer>
+    </section>
+  </div>
+  <script src="page-01.js"></script>
+  <script src="page-02.js"></script>
+  <script src="page-03.js"></script>
+  <script src="page-04.js"></script>
+  <script src="page-05.js"></script>
+  <script src="page-06.js"></script>
+  <script src="page-07.js"></script>
+  <script src="page-08.js"></script>
+  <script src="page-09.js"></script>
+  <script src="page-10.js"></script>
+  <script src="page-11.js"></script>
+  <script src="page-12.js"></script>
+  <script src="page-13.js"></script>
+  <script src="page-14.js"></script>
+  <script src="page-15.js"></script>
+  <script src="page-16.js"></script>
+  <script src="page-17.js"></script>
+  <script src="page-18.js"></script>
+  <script src="page-19.js"></script>
+  <script src="page-20.js"></script>
+<script src="page-21.js"></script>
+    <dialog class="mf-dialog" id="featureDialog" aria-labelledby="featureDialogTitle">
+      <div class="mf-dialog-frame">
+        <header class="mf-dialog-head">
+          <h2 id="featureDialogTitle"></h2>
+          <button type="button" class="mf-btn mf-close mueen-guide-launch" data-local-guide="center" aria-label="دليل مركز التذكيرات" title="دليل مركز التذكيرات"><span class="guide-play" aria-hidden="true"></span></button>
+          <button type="button" class="mf-btn mf-close" id="featureDialogClose" aria-label="إغلاق" data-mf-label-ar="إغلاق" data-mf-label-en="Close"><span class="mf-icon" data-icon="close"></span></button>
+        </header>
+        <div id="featureDialogBody" class="mf-stack mf-dialog-body"></div>
+      </div>
+    </dialog>
+<script src="page-22.js"></script>
+<script src="page-23.js"></script>
+<script src="page-24.js"></script>
+  <script src="page-25.js"></script>
+</body>
+</html>
