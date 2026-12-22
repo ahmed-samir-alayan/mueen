@@ -1,0 +1,998 @@
+<!doctype html>
+<html class="azkar-popup" lang="ar" dir="rtl" data-theme="dark" data-style="watercolor">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>المصحف · معين</title>
+  <style>/* Components share these color roles across all three palettes. */
+html.azkar-popup, #azkar-root, #azkar-quick, #azkar-bead {
+  --onyx-bg: #111114;
+  --onyx-accent: #edc760;
+  --telegram-bg: #ddc091;
+  --telegram-rule: #8c745a;
+  --bg: #0b1b30;
+  --bg-2: #13263d;
+  --panel: #20354e;
+  --panel-2: #294560;
+  --border: #49647d;
+  --control-border: #91a9be;
+  --text: #f3e4d0;
+  --muted: #b8cddd;
+  --accent: #f4bc89;
+  --on-accent: #0b1b30;
+  --paint-opacity: .54;
+  --shadow: 0 16px 42px #020a16a8;
+}
+:is(html.azkar-popup, #azkar-root, #azkar-quick, #azkar-bead)[data-theme="light"] {
+  --bg: #edf2f5;
+  --bg-2: #f8fafb;
+  --panel: #e5ecf1;
+  --panel-2: #d8e3eb;
+  --border: #9cabb8;
+  --control-border: #576c7c;
+  --text: #1f2933;
+  --muted: #405367;
+  --accent: #20272e;
+  --on-accent: #f8fafb;
+  --paint-opacity: .16;
+  --shadow: 0 16px 38px #15294250;
+}
+:is(html.azkar-popup, #azkar-root, #azkar-quick, #azkar-bead)[data-style="classic"] {
+  --bg: var(--onyx-bg);
+  --bg-2: #1a1a1d;
+  --panel: #252528;
+  --panel-2: #313135;
+  --border: #535354;
+  --control-border: #92918e;
+  --text: #f5f3ed;
+  --muted: #ccccc8;
+  --accent: var(--onyx-accent);
+  --on-accent: var(--onyx-bg);
+  --paint-opacity: .82;
+  --paint-size: 100% 100%;
+  --accent-wash: #f5f3ed17;
+  --accent-wash-strong: #f5f3ed2e;
+  --paint-glaze: linear-gradient(154deg, #f5f3ed14, transparent 55%);
+  --shadow: 0 16px 42px #0009;
+}
+:is(html.azkar-popup, #azkar-root, #azkar-quick, #azkar-bead)[data-style="telegram"] {
+  --bg: var(--telegram-bg);
+  --bg-2: #eddbb6;
+  --panel: #e6cca1;
+  --panel-2: #d8bc8b;
+  --border: var(--telegram-rule);
+  --control-border: #775329;
+  --letter-ink: #332318;
+  --ui-icon-ink: #282521;
+  --letter-impression: 0 0 .28px #33271d40;
+  --paint-glaze: none;
+  --ink-atlas: url("../assets/icons/paper-ink-mask.png");
+  --text: var(--letter-ink);
+  --muted: #584128;
+  --accent: #653d19;
+  --on-accent: #fff3d8;
+  --paint-opacity: .76;
+  --shadow: 0 14px 35px #36240e68;
+}
+:is(html.azkar-popup, #azkar-root)[data-style="watercolor"][data-paper="linen"] { --paint-opacity: .74; }
+:is(html.azkar-popup, #azkar-root)[data-style="watercolor"][data-paper="margin"] { --paint-opacity: .23; }
+:is(html.azkar-popup, #azkar-root)[data-style="watercolor"][data-theme="light"][data-paper="linen"] { --paint-opacity: .20; }
+:is(html.azkar-popup, #azkar-root)[data-style="watercolor"][data-theme="light"][data-paper="margin"] { --paint-opacity: .055; }
+:is(html.azkar-popup, #azkar-root, #azkar-quick, #azkar-bead)[data-comfort="on"] { --paint-opacity: .12; }
+:is(html.azkar-popup, #azkar-root)[data-style="watercolor"][data-comfort="on"] { --paint-opacity: .12; }
+:is(html.azkar-popup, #azkar-root)[data-style="watercolor"][data-theme="light"][data-comfort="on"] { --paint-opacity: .055; }
+</style>
+  <style>/* Shared typography, motion and glyph roles for the Arabic surfaces. */
+html.azkar-popup, #azkar-root, #azkar-quick, #azkar-bead {
+  --bg-solid: var(--bg);
+  --azkar-accent: var(--accent);
+  --interface-icon-size: 20px;
+  --utility-icon-size: 15px;
+  --paint-image: none;
+  --paint-size: cover;
+  --accent-wash: color-mix(in srgb, var(--accent) 12%, transparent);
+  --accent-wash-strong: color-mix(in srgb, var(--accent) 21%, transparent);
+  --paint-corner: 12px 9px 13px 10px / 9px 13px 10px 12px;
+  --paint-radius: 8px 6px 9px 7px / 6px 9px 7px 8px;
+  --paint-glaze: linear-gradient(154deg, color-mix(in srgb, var(--accent) 10%, transparent), transparent 53%);
+  --ink-rim: inset 0 1px 0 color-mix(in srgb, var(--text) 10%, transparent);
+  --hover-pigment: var(--accent);
+  --hover-amount: 14%;
+  --hover-row-amount: 21%;
+  --hover-edge: color-mix(in srgb, var(--hover-pigment) 62%, var(--border));
+  --hover-surface: color-mix(in srgb, var(--hover-pigment) var(--hover-amount), var(--panel));
+  --hover-wash: color-mix(in srgb, var(--hover-pigment) var(--hover-row-amount), transparent);
+  --hover-field: color-mix(in srgb, var(--hover-pigment) var(--hover-amount), var(--bg));
+  --hover-solid: color-mix(in srgb, var(--accent) 87%, var(--text));
+  --font-sans: "Azkar Sans", system-ui, sans-serif;
+  --font-naskh: "Azkar Naskh", "Noto Naskh Arabic", "Geeza Pro", serif;
+  --font-arabic: var(--font-naskh);
+  --font-ui: var(--font-arabic);
+  --font-heading: var(--font-ui);
+  --font-reading: var(--font-arabic);
+  --font-numeral: var(--font-sans);
+  --curve: cubic-bezier(.22,.78,.25,1);
+}
+:is(html.azkar-popup, #azkar-root, #azkar-quick, #azkar-bead)[data-font="ruqaa"] {
+  --font-arabic: "Azkar Ruqaa", var(--font-naskh);
+  font-synthesis-weight: none;
+}
+
+:is(html.azkar-popup, #azkar-root) .azk-reference-number {
+  font: 550 1em/1.25 var(--font-numeral);
+  font-variant-numeric: tabular-nums;
+  unicode-bidi: isolate;
+  vertical-align: baseline;
+}
+:is(html.azkar-popup, #azkar-root) .azk-reference-colon {
+  padding-inline: .15em;
+}
+:is(html.azkar-popup, #azkar-root, #azkar-quick, #azkar-bead)[lang="en"] { --font-ui: var(--font-sans); --font-heading: var(--font-sans); }
+
+:where(html.azkar-popup) .azk-icon, #azkar-root .azk-icon, #azkar-bead .azk-icon {
+  display: inline-block; inline-size: var(--interface-icon-size); block-size: var(--interface-icon-size);
+  vertical-align: middle; flex: none; forced-color-adjust: none;
+  background: var(--ui-icon-ink, currentColor);
+  mask: var(--ink-atlas, url("../assets/icons/ink-mask.webp")) var(--ink-x) var(--ink-y) / var(--ink-grid) no-repeat;
+}
+@media (forced-colors: active) {
+  :is(html.azkar-popup, #azkar-root, #azkar-bead) .azk-icon { background: CanvasText; }
+}
+/* These glyphs are drawn for RTL. Mirror only logical reading/navigation directions. */
+.azk-icon:dir(ltr):is([data-glyph="next"],[data-glyph="prev"]) { scale: -1 1; }
+:where(html.azkar-popup,#azkar-root) [data-ink-transform="half-turn"] { transform: rotate(180deg); }
+:where(html.azkar-popup,#azkar-root) [data-ink-transform="flip-x"] { transform: scaleX(-1); }
+:where(html.azkar-popup,#azkar-root) [data-ink-transform="flip-y"] { transform: scaleY(-1); }
+
+:is(html.azkar-popup, #azkar-root, #azkar-quick, #azkar-bead) .azk-ayah-number {
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: 1.55em;
+  block-size: 1.55em;
+  padding-inline: .2em;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  color: var(--accent);
+  font: 650 .56em/1 var(--font-numeral);
+  direction: ltr;
+  unicode-bidi: isolate;
+  vertical-align: .25em;
+}
+
+:is(html.azkar-popup, #azkar-root) .azk-verse-end { white-space: nowrap; }
+:is(html.azkar-popup, #azkar-root) .azk-quran-stops { --font-reading: var(--font-naskh); }
+</style>
+  <style>@font-face { font-family: Mushaf Naskh; src: url("../assets/fonts/NotoNaskhArabic-Regular.ttf") format("truetype"); font-display: block; }
+@font-face { font-family: Azkar Sans; src: url("../assets/fonts/NotoSansArabic-VF.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html.azkar-popup {
+  color-scheme: dark; font-family: var(--font-sans);
+  --reader-control: 38px;
+  --reader-icon: var(--interface-icon-size);
+  --reader-label: 16px;
+}
+html[data-theme="light"] { color-scheme: light; }
+body { margin: 0; height: 100dvh; display: flex; flex-direction: column; color: var(--text); background: var(--bg); isolation: isolate; }
+body::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--reader-art) center / cover; opacity: min(.36, var(--paint-opacity)); pointer-events: none; }
+h1, h2, p { margin: 0; }
+button, input { font: inherit; }
+button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-block-size: 40px; padding: 4px 10px; border: 1px solid var(--border); border-radius: var(--paint-radius);
+  background: var(--panel); color: var(--text); cursor: pointer; white-space: nowrap;
+}
+button[aria-pressed="true"]:enabled { border-color: var(--accent); color: var(--accent); background: var(--panel-2); }
+button:disabled { opacity: .48; cursor: default; }
+button [data-icon] { display: grid; place-items: center; line-height: 0; color: var(--accent); }
+:where(button, input, summary, a, [tabindex]):focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+button:enabled:active { background: color-mix(in srgb, var(--accent) 26%, var(--panel)); }
+.icon-button { min-inline-size: 38px; padding-inline: 5px; }
+.reader-heading, .reader-footer {
+  --control-gap:clamp(1px,calc(.5vw - 1px),3px);
+  flex: none; background: var(--bg-2) var(--paint-glaze);
+}
+.reader-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px clamp(6px, 2vw, 16px); border-block-end: 1px solid var(--border); }
+.reader-footer { padding: 8px clamp(8px, 2vw, 16px); border-block-start: 1px solid var(--border); }
+.reader-context { display: flex; align-items: baseline; gap: 7px; min-inline-size: 0; }
+.reader-context h1 { font-size: clamp(19px, 3vw, 27px); font-weight: 650; line-height: 1.35; color: var(--accent); }
+#juzLabel { font-size: var(--reader-label); white-space: nowrap; color: var(--muted); }
+.reader-bar, .page-navigation, .page-turn, .reader-tools, .mode-group, .reading-controls, .zoom-group, .tajweed-group, .reader-utility {
+  display: flex; align-items: center; gap: 4px;
+}
+.reader-bar { max-inline-size: 980px; margin-inline: auto; justify-content: space-between; flex-wrap: wrap; gap: 7px 12px; }
+.page-navigation { flex-wrap: wrap; justify-content: center; max-inline-size: 100%; gap: 5px; }
+#returnReading { border-color: color-mix(in srgb, var(--accent) 35%, var(--border)); color: var(--accent); }
+.return-reading-slot { display:grid; inline-size:var(--reader-control); block-size:var(--reader-control); place-items:center; }
+.reader-tools { flex-wrap: wrap; justify-content: center; gap: 6px 9px; }
+.reading-controls { gap: 7px; }
+.page-turn { border-radius: var(--paint-radius); background: var(--surface); }
+.mode-group > button[aria-pressed="true"]:enabled { box-shadow: inset 0 -2px var(--accent); }
+:is(.reader-heading,.reader-footer) button { block-size: var(--reader-control); min-block-size: var(--reader-control); font-size: var(--reader-label); padding-inline: 7px; }
+:is(.reader-heading,.reader-footer) .icon-button { inline-size: var(--reader-control); min-inline-size: var(--reader-control); padding-inline: 0; }
+.page-turn { gap: var(--control-gap); padding: 2px; }
+.page-turn .page-prefix { unicode-bidi:isolate; }
+:is(.mode-group,.zoom-group,.tajweed-group) { gap:var(--control-gap); }
+:is(.reader-heading,.reader-footer) .azk-icon { inline-size: var(--reader-icon); block-size: var(--reader-icon); }
+.sr-only { position: absolute; clip-path: inset(50%); inline-size: 1px; block-size: 1px; overflow: hidden; white-space: nowrap; }
+.direct-page { display: flex; align-items: center; gap: 5px; padding-inline: 3px; color: var(--muted); font-size: var(--reader-label); white-space: nowrap; }
+#directPage {
+  inline-size: 3.15em; block-size: var(--reader-control); padding: 0 4px;
+  text-align: center; border: 1px solid var(--control-border); border-radius: var(--paint-radius);
+  color: var(--text); background: var(--bg); font-weight: 720; font-variant-numeric: tabular-nums;
+}
+#directPage[aria-invalid="true"] { border-color: var(--accent); }
+#pageTotal { font-weight: 600; unicode-bidi: isolate; }
+.tajweed-short { display: none; }
+#readingArea { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: clamp(7px,2vw,18px); scrollbar-width: thin; }
+.paper {
+  --quran-ink: var(--text);
+  width: min(100%, 980px); margin-inline: auto; min-height: 100%; padding: clamp(10px,3vw,28px);
+  border: 1px solid var(--border); border-radius: var(--paint-corner); background: var(--bg-2) var(--paint-glaze); box-shadow: var(--ink-rim);
+  color: var(--quran-ink);
+}
+#verses { font: var(--fit-size, calc(clamp(23px, 4.4vw, 34px) * var(--quran-scale,1)))/2.12 Mushaf Naskh, serif; text-align: center; }
+.surah-opening { margin-block: .42em .12em; }
+.surah-heading {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  margin: 0; color: var(--accent); font: 650 clamp(13px, 2.3vw, 17px)/1.45 var(--font-sans);
+}
+.surah-heading::before, .surah-heading::after {
+  content: ""; inline-size: min(13%, 84px); block-size: 1px;
+  background: color-mix(in srgb, var(--accent) 38%, var(--border));
+}
+.paper[data-fit] { padding-block: clamp(8px, 1.8vh, 18px); }
+.paper[data-fit] #verses { line-height: 1.85; }
+.paper[data-fit] .surah-opening { margin-block: .2em .07em; }
+.paper[data-fit] .surah-heading { font-size: clamp(12px, .69em, 16px); }
+.basmala { margin-block: .05em .14em; font-size: .87em; line-height: 1.65; text-align: center; }
+.ayah { overflow-wrap: break-word; }
+.ayah-number {
+  margin-inline: .18em; padding: .03em .29em; color: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border)); border-radius: 99px;
+  font: 650 .46em/1.4 var(--font-sans); vertical-align: .15em;
+  text-indent: 0; white-space: nowrap; font-variant-numeric: tabular-nums;
+}
+.sajdah { display: inline-block; font: 600 .36em/1.6 var(--font-sans); color: var(--accent); margin-inline-end: .3em; }
+#verses[data-mode="verse"] { text-align: start; }
+#verses[data-mode="verse"] .ayah { display: block; padding-block: 8px; border-block-end: 1px solid color-mix(in srgb, var(--border) 55%, transparent); }
+#verses[data-mode="verse"] :is(.surah-heading,.basmala) { text-align: center; }
+.message { margin: 10vh auto 0; max-width: 440px; padding: 18px; text-align: center; color: var(--muted); }
+.message button { margin-block-start: 10px; }
+.footer-message { padding: 0 4px 3px; color: var(--muted); text-align: center; font-size: 12px; }
+.legend ul { display: grid; gap: 7px; margin: 10px 0; padding: 0; list-style: none; }
+.legend p, .credits li span { color: var(--muted); font-size: 12px; }
+.legend li { display: flex; align-items: center; gap: 7px; }
+.legend li::before { content: ""; width: 9px; height: 9px; background: var(--rule-color); border-radius: 50%; }
+.tajweed-sample { inline-size: 16px; block-size: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--rule-madd) 0 16.67%, var(--rule-nasal) 16.67% 33.33%, var(--rule-qalqalah) 33.33% 50%, var(--rule-idgham) 50% 66.67%, var(--rule-iqlab) 66.67% 83.33%, var(--rule-ikhfa) 83.33%); }
+.tajweed-key-icon { display: grid; gap: 2px; inline-size: var(--reader-icon); }
+.tajweed-key-icon i { display: flex; align-items: center; gap: 3px; color: var(--rule-madd); }
+.tajweed-key-icon i:nth-child(2) { color: var(--rule-nasal); }
+.tajweed-key-icon i:last-child { color: var(--rule-qalqalah); }
+html[data-style="telegram"] .tajweed-key-icon i { color: var(--ui-icon-ink); }
+.tajweed-key-icon i::before { content: ""; flex: none; inline-size: 4px; block-size: 4px; border-radius: 50%; background: currentColor; }
+.tajweed-key-icon i::after { content: ""; flex: 1; border-block-start: 1px solid currentColor; }
+html { --rule-madd: #ffc075; --rule-nasal: #79dfad; --rule-qalqalah: #ffa9c4; --rule-idgham: #a8ccff; --rule-iqlab: #dec1ff; --rule-ikhfa: #ffe887; --rule-shafawi: #8eeef0; }
+/* Vivid light-surface inks: chroma and separation from ordinary Quran ink
+   matter as much as contrast against the page. Preserve each rule's hue family.
+   Use light, theme-tinted verse and word washes instead of muddy dark washes. */
+html[data-theme="light"] {
+  --rule-madd: #b43000; --rule-nasal: #007039; --rule-qalqalah: #c10058;
+  --rule-idgham: #0056df; --rule-iqlab: #9b00d0; --rule-ikhfa: #746000; --rule-shafawi: #006b85;
+  --reader-highlight-pigment: #c3d9ef;
+  --reader-word-pigment: #b8d2ef;
+  --reader-verse-wash: 45%;
+  --reader-word-wash: 37%;
+  --reader-held-word-wash: 24%;
+  --reader-hover-wash: 35%;
+}
+html[data-style="watercolor"][data-theme="light"] .paper {
+  --paint-glaze: linear-gradient(154deg, color-mix(in srgb, var(--accent) 2.5%, transparent), transparent 53%);
+}
+html[data-style="telegram"] {
+  --rule-madd: #ad3100; --rule-nasal: #006c3a; --rule-qalqalah: #b90056;
+  --rule-idgham: #004fdf; --rule-iqlab: #9300c7; --rule-ikhfa: #725e00; --rule-shafawi: #006680;
+  --reader-highlight-pigment: #ffe2a2;
+  --reader-word-pigment: #ffda89;
+  --reader-verse-wash: 58%;
+  --reader-word-wash: 59%;
+  --reader-held-word-wash: 36%;
+  --reader-hover-wash: 40%;
+}
+html:is([data-style="watercolor"][data-theme="light"],[data-style="telegram"]) .paper {
+  --accent-wash: color-mix(in srgb, var(--reader-highlight-pigment) var(--reader-verse-wash), transparent);
+  --hover-wash: color-mix(in srgb, var(--reader-highlight-pigment) var(--reader-hover-wash), transparent);
+}
+:is(.legend,.tajweed-marks) [data-rule="madd"] { --rule-color: var(--rule-madd); }
+:is(.legend,.tajweed-marks) [data-rule="nasal"] { --rule-color: var(--rule-nasal); }
+:is(.legend,.tajweed-marks) [data-rule="qalqalah"] { --rule-color: var(--rule-qalqalah); }
+:is(.legend,.tajweed-marks) [data-rule="idgham"] { --rule-color: var(--rule-idgham); }
+:is(.legend,.tajweed-marks) [data-rule="iqlab"] { --rule-color: var(--rule-iqlab); }
+:is(.legend,.tajweed-marks) [data-rule="ikhfa"] { --rule-color: var(--rule-ikhfa); }
+:is(.legend,.tajweed-marks) [data-rule="shafawi"] { --rule-color: var(--rule-shafawi); }
+/* Paint Tajweed marks in a separate layer so Arabic glyph shaping stays intact. */
+#verses { position: relative; isolation: isolate; }
+.tajweed-marks {
+  position: absolute; inset: 0; z-index: 1; overflow: clip;
+  pointer-events: none; user-select: none; -webkit-user-select: none;
+}
+/* The original text remains visible and selectable. Each overlay lays out a
+   complete copy of the text, then clips only the colour to annotated regions. */
+.tajweed-ink {
+  position: absolute; inset: 0; font: inherit; text-align: inherit;
+  direction: rtl; pointer-events: none;
+}
+#verses[data-mode="verse"] .tajweed-ink .ayah,
+.tajweed-ink[data-mode="verse"] .ayah {
+  display: block; padding-block: 8px;
+  border-block-end: 1px solid color-mix(in srgb, var(--border) 55%, transparent);
+}
+.tajweed-ink[data-mode="verse"] { text-align: start; }
+.tajweed-ink[data-mode="verse"] :is(.surah-heading,.basmala) { text-align: center; }
+dialog { box-sizing: border-box; width: min(94vw,460px); max-height: 89dvh; padding: 13px; background: var(--bg-2); color: var(--text); border: 1px solid var(--border); border-radius: var(--paint-corner); }
+dialog::backdrop { background: #071017c7; }
+.dialog-header { display: flex; align-items: center; justify-content: space-between; gap: 7px; }
+.dialog-header h2 { font-size: 18px; }
+.dialog-header .icon-button { min-inline-size: 44px; }
+.edition { color: var(--accent); font-size: 13px; margin-block: 4px 8px; }
+.credits { display: grid; margin: 0; padding: 0; list-style: none; font-size: 13px; }
+.credits li { display: grid; gap: 1px; padding-block: 7px; border-block-start: 1px solid var(--border); }
+.credits a { color: var(--text); width: fit-content; text-underline-offset: .2em; border-radius: 3px; }
+.bookmark-link { width: 100%; margin-block-start: 6px; font-size: 13px; }
+.bookmark-link bdi { margin-inline-start: auto; color: var(--muted); }
+.surah-search, .jump-form { display: grid; gap: 3px; margin-block-start: 8px; font-size: 13px; }
+dialog input { min-block-size: 39px; width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: var(--paint-radius); padding: 4px 9px; }
+.surah-results { list-style: none; max-height: min(34dvh,270px); overflow-y: auto; padding: 0; margin: 8px 0; }
+.surah-results button { width: 100%; justify-content: space-between; margin-block-end: 3px; }
+.surah-results bdi { color: var(--muted); font-size: 12px; }
+#noSurah, #jumpError { color: var(--accent); font-size: 12px; }
+@media (max-width: 880px) {
+  .tajweed-label { display: none; }
+  .tajweed-short { display: inline; }
+}
+@media (max-width: 735px) {
+  .reader-bar { justify-content: center; }
+}
+@media (max-width: 420px) {
+  html.azkar-popup { --reader-control: 33px; --reader-label: 14px; }
+  .reader-context { flex-wrap: wrap; gap: 0 6px; }
+  .reader-utility { flex: none; }
+  .reader-bar, .reader-tools { gap: 5px; }
+  .page-prefix { position: absolute; clip-path: inset(50%); }
+  .reader-footer button { padding-inline: 5px; }
+  #tajweed { gap: 4px; }
+  .tajweed-sample { inline-size: 12px; }
+}
+@media (max-height: 480px) {
+  .reader-footer { padding-block: 6px; }
+}
+@media (min-width: 640px) and (max-height: 480px) {
+  #readingArea:has(.paper[data-fit]) { padding: 6px; }
+  .paper[data-fit] { padding: 6px 12px; }
+  .paper[data-fit] #verses { line-height: 1.8; }
+}
+@media (forced-colors: active) {
+  .tajweed-sample, .legend li::before, .tajweed-key-icon i::before { border: 1px solid CanvasText; }
+  button[aria-pressed="true"] { outline: 2px solid Highlight; outline-offset: -2px; }
+}
+</style>
+<style>
+.reader-heading { display:grid; grid-template-columns:minmax(0,1fr) auto auto; }
+.reader-context { flex-wrap:nowrap; }
+.reader-context h1 { min-inline-size:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.reader-utility { justify-self:end; }
+.reading-heading-tools, .rec-header, .rec-controls, .rec-information, .rec-progress, .rec-preferences, .rec-volume, .rec-check {
+  display:flex; align-items:center; min-inline-size:0; gap:6px;
+}
+.reading-heading-tools .icon-button { flex:none; }
+#recPlayIcon svg { display:block; inline-size:17px; block-size:17px; fill:currentColor; }
+.rec-play { inline-size:96px; color:var(--accent); background:var(--panel-2); border-color:color-mix(in srgb, var(--accent) 35%, var(--border)); }
+#openRecitation[aria-expanded="true"] { border-color:var(--accent); background:var(--panel-2); }
+.rec-panel {
+  position:relative; max-inline-size:980px; margin:5px auto 0;
+  padding-block-start:4px; border-block-start:1px solid var(--border);
+}
+.rec-inner { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:8px; }
+.rec-panel button { --playback-control:32px; block-size:var(--playback-control); min-block-size:var(--playback-control); font-size:13px; }
+.rec-panel .icon-button { min-inline-size:32px; inline-size:32px; padding-inline:0; }
+.rec-panel .azk-icon { inline-size:15px; block-size:15px; }
+.rec-meta { min-inline-size:0; display:grid; grid-template-rows:16px 12px; gap:2px; }
+.rec-caption { flex:1; min-inline-size:0; }
+.rec-verse, .rec-status { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; line-height:16px; font-size:12px; }
+.rec-verse { color:var(--text); font-weight:650; }
+.rec-status { color:var(--muted); }
+.rec-status:empty, .rec-caption:has(.rec-status:not(:empty)) .rec-verse { display:none; }
+.rec-progress { color:var(--muted); font-size:11px; }
+#recClock { min-inline-size:5ch; text-align:end; font-variant-numeric:tabular-nums; }
+.rec-progress progress { flex:1; min-inline-size:0; block-size:4px; border:none; border-radius:4px; background:var(--border); accent-color:var(--accent); }
+.rec-progress progress::-webkit-progress-bar { background:var(--border); border-radius:4px; }
+.rec-progress progress::-webkit-progress-value { background:var(--accent); border-radius:4px; }
+.rec-panel:not([data-active]) .rec-progress progress { opacity:.56; }
+.rec-config {
+  position:absolute; z-index:3; inset-block-end:calc(100% + 4px); inset-inline-start:0;
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:end;
+  gap:6px 8px; inline-size:min(100%,30rem); max-block-size:min(55dvh,320px); overflow:auto; overscroll-behavior:contain;
+  padding:10px; border:1px solid var(--border); border-radius:var(--paint-corner);
+  background:var(--bg-2) var(--paint-glaze); box-shadow:var(--shadow);
+}
+.rec-config .rec-preferences { grid-column:1 / -1; }
+.rec-config > label, .rec-range > label { display:grid; min-inline-size:0; gap:2px; color:var(--muted); font-size:12px; }
+.rec-range { grid-column:1 / -1; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)) auto;
+  align-items:end; gap:6px; }
+.rec-preferences { flex-wrap:wrap; justify-content:space-between; gap:2px 8px; font-size:12px; }
+.rec-preferences input { accent-color:var(--accent); margin:0; }
+.rec-check { min-block-size:34px; cursor:pointer; }
+.rec-volume input { inline-size:68px; min-block-size:30px; }
+.rec-select { display:block; position:relative; min-inline-size:0; }
+.rec-select select { display:block; inline-size:100%; min-block-size:34px; appearance:none; font:inherit;
+  color:var(--text); background:var(--panel); border:1px solid var(--border);
+  border-radius:var(--paint-radius); padding:3px 7px; padding-inline-end:27px; cursor:pointer; }
+.rec-select > span { position:absolute; inset-inline-end:7px; inset-block-start:50%; transform:translateY(-50%);
+  display:grid; place-items:center; color:var(--accent); pointer-events:none; }
+.rec-select select:focus-visible { outline:2px solid var(--accent); outline-offset:-2px; }
+.ayah[data-ayah] { cursor:pointer; border-radius:5px; }
+.ayah.rec-selected { background:var(--accent-wash); }
+.ayah.rec-current > .ayah-number, .ayah.rec-selected > .ayah-number {
+  color:var(--accent); background:var(--accent-wash-strong); border-color:var(--accent);
+}
+.ayah.rec-current { background:var(--accent-wash); }
+/* Keep Uthmani ink and Tajweed colours intact while following the audio. */
+::highlight(mueen-spoken-word) {
+  background-color: color-mix(in srgb, var(--reader-word-pigment, var(--accent)) var(--reader-word-wash, 24%), transparent);
+}
+::highlight(mueen-held-word) {
+  background-color:color-mix(in srgb, var(--reader-word-pigment, var(--accent)) var(--reader-held-word-wash, 12%), transparent);
+  text-decoration:underline color-mix(in srgb,var(--accent) 75%,var(--text));
+}
+@media (max-width:580px) {
+  .reader-heading { grid-template-columns:minmax(0,1fr) auto; }
+  .reader-context { grid-column:1; grid-row:1; }
+  .reader-utility { grid-column:2; grid-row:1; }
+  .reading-heading-tools { grid-column:1 / -1; grid-row:2; justify-content:center; }
+  .reader-heading { row-gap:3px; }
+  .rec-inner { grid-template-columns:auto minmax(0,1fr) auto; gap:2px 6px; }
+  .rec-header { grid-column:1; grid-row:1; }
+  .rec-header .rec-play { inline-size:72px; padding-inline:5px; gap:3px; }
+  .rec-information { grid-column:2; grid-row:1; }
+  .rec-progress { grid-column:1 / -1; grid-row:2; block-size:12px; }
+  .rec-controls { grid-column:3; grid-row:1; }
+}
+@media (max-width:440px) {
+  html[lang="en"] .rec-config > label { grid-column:1 / -1; }
+  .rec-range { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .rec-range button { grid-column:1 / -1; justify-self:start; }
+}
+@media (forced-colors:active) {
+  .ayah.rec-current, .ayah.rec-selected { outline:1px solid Highlight; }
+  ::highlight(mueen-spoken-word) { background-color:transparent; text-decoration:underline Highlight; }
+  ::highlight(mueen-held-word) { background-color:transparent; text-decoration:underline dotted Highlight; }
+}
+
+</style>
+<style>
+html[data-style="watercolor"][data-theme="light"] { --hover-amount: 10%; --hover-row-amount: 15%; }
+html[data-style="classic"] { --hover-amount: 11%; --hover-row-amount: 17%; }
+html[data-style="telegram"] { --hover-pigment: var(--letter-ink); --hover-amount: 9%; --hover-row-amount: 13%; }
+
+.rec-check { border-radius: var(--paint-radius); }
+
+@media (hover: hover) {
+  :where(button,select,input:not([type="checkbox"],[type="range"])):enabled:not(:where(:is(.mode-group,.zoom-group) > button)):hover:not(:focus-visible,:active) {
+    background-color: var(--hover-surface);
+    border-color: var(--hover-edge);
+  }
+  input:not([type="checkbox"],[type="range"]):enabled:hover:not(:focus-visible,:active) { background-color: var(--hover-field); }
+  :is(.mode-group,.zoom-group) > button:enabled:hover:not(:focus-visible,:active) {
+    background-color: var(--hover-wash);
+  }
+  #directPage[aria-invalid="true"]:hover:not(:focus-visible,:active),
+  button[aria-pressed="true"]:enabled:hover:not(:focus-visible,:active),
+  #openRecitation[aria-expanded="true"]:hover:not(:focus-visible,:active) { border-color: var(--accent); }
+  .rec-check:has(input:enabled):hover:not(:focus-within) {
+    background-color: var(--hover-wash);
+  }
+  .credits a:hover:not(:focus-visible), .ayah[data-ayah]:not(.rec-selected,.rec-current):hover:not(:focus-visible) {
+    background-color: var(--hover-wash);
+  }
+}
+@media (forced-colors: active) and (hover: hover) {
+  :is(button,select,input):enabled:hover:not(:focus-visible) { border-color: Highlight; }
+}
+</style>
+<style>
+.mueen-guide-launch[aria-expanded="true"] { border-color: var(--accent); }
+.mueen-guide { position: fixed; inset: 0; z-index: 60; pointer-events: none; }
+.mueen-guide-shade { position: absolute; inset: 0; background: rgb(4 12 22 / .65); pointer-events: auto; }
+:is(html,#azkar-root)[data-style="telegram"] .mueen-guide-shade { background: rgb(40 28 14 / .42); }
+:is(html,#azkar-root)[data-style="watercolor"][data-theme="light"] .mueen-guide-shade { background: rgb(25 39 52 / .42); }
+.mueen-guide-spot {
+  position: absolute; box-sizing: border-box;
+  border: 1.5px solid var(--accent);
+}
+.mueen-guide-card {
+  position: absolute; box-sizing: border-box; pointer-events: auto;
+  inline-size: min(365px, calc(100% - 20px)); max-block-size: calc(100% - 20px);
+  display: grid; gap: 8px;
+  padding: 10px 11px;
+  overflow-y: auto;
+  background: var(--bg-2); color: var(--text); border-radius: var(--paint-corner, 9px);
+  border: 1px solid color-mix(in srgb, var(--accent) 60%, var(--border));
+  box-shadow: 0 5px 22px rgb(12 10 6 / .24);
+  font: 500 15px/1.55 var(--font-ui);
+}
+.mueen-guide-card[data-guide-menu] { grid-template-rows: auto minmax(0,1fr); overflow: hidden; }
+.mueen-guide-card[data-guide-menu] .guide-instruction { display:none; }
+.mueen-guide-card :is(header,footer,.mueen-guide-nav) { display: flex; align-items: center; gap: 5px; }
+.mueen-guide-card :is(header,footer) { justify-content: space-between; }
+.mueen-guide-card h2 { margin: 0; font: 750 18px/1.3 var(--font-heading); overflow-wrap: anywhere; }
+.mueen-guide-card p { margin: 0; }
+.mueen-guide-card :is(button.quiet-btn,button.reader-primary,.guide-chapter) { min-block-size: 36px; font-size:14px; }
+.mueen-guide-card [data-guide-icon] { display: grid; place-items: center; }
+.mueen-guide-card .icon-only { inline-size: 34px; }
+/* Two short columns fit every chapter and the optional resume action in the popup. */
+.mueen-guide-list {
+  min-block-size:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+  align-content:start; gap:5px; overflow-y:auto;
+}
+.mueen-guide-list .guide-chapter {
+  display:grid; grid-template-columns:18px minmax(0,1fr); align-items:center;
+  justify-content:normal; min-block-size:42px; min-inline-size:0; padding:4px 7px; gap:5px;
+  font-size:14px; line-height:1.25; text-align:start; white-space:normal; overflow-wrap:anywhere;
+}
+.mueen-guide-list .guide-chapter > :first-child { display:grid; place-items:center; }
+.guide-chapter .azk-icon { color:var(--accent); }
+.mueen-guide-list .guide-chapter:last-child:nth-child(odd of :not([data-resume])) { grid-column:1 / -1; }
+.mueen-guide-list .guide-chapter[data-resume] { grid-column:1 / -1; grid-template-columns:18px minmax(0,1fr) minmax(0,42%); }
+.guide-chapter-end { color:var(--muted); font-size:12px; text-align:end; }
+@media (max-height:410px) {
+  .mueen-guide-card[data-guide-menu] { gap:6px; padding-block:7px; }
+  .mueen-guide-list { gap:4px; }
+  .mueen-guide-list .guide-chapter { min-block-size:38px; padding-block:3px; }
+}
+.mueen-guide-progress { color: var(--muted); font: 650 13px/1.4 var(--font-numeral,var(--font-ui)); white-space: nowrap; }
+html:has(.reader-heading) .mueen-guide-card button { font-family: var(--font-ui); }
+html:has(.reader-heading) .mueen-guide-card .reader-primary { border-color: var(--accent); background: var(--accent-wash-strong); }
+@media(max-width: 310px) {
+  .mueen-guide-card { padding-inline: 8px; }
+  .mueen-guide-card :is(button.quiet-btn,button.reader-primary) { padding-inline: 6px; }
+}
+@media(forced-colors: active) {
+  .mueen-guide-card, .mueen-guide-spot { border-color: Highlight; }
+}
+:is(.mueen-guide-card, #azkar-root .mueen-guide-card) #guideTitle:focus { outline: none; }
+.mueen-guide-card:not([data-guide-menu]) { grid-template-rows: auto minmax(0,1fr) auto; }
+.mueen-guide-card:not([data-guide-menu]) .guide-instruction { overflow: auto; overflow-wrap: anywhere; min-block-size: 0; padding-block-end:5px; }
+
+.guide-instruction > :is(button,p[role="status"]) { margin-block-start: 6px; }
+.guide-instruction > button { max-inline-size:100%; white-space:normal; }
+.mueen-guide-card [hidden] { display:none !important; }
+#azkar-root .mueen-guide-card :is(.quiet-btn,.reader-primary) {
+  font: 650 14px/1.35 var(--font-ui);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--paint-corner, 8px);
+  background: var(--panel);
+  padding: 4px 8px;
+  cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+#azkar-root .mueen-guide-card .reader-primary { border-color: var(--accent); }
+#azkar-root .mueen-guide-card button:hover { background: var(--panel-2); }
+#azkar-root .mueen-guide-card button:focus-visible { outline:2px solid var(--accent); outline-offset:-2px; }
+#azkar-root .mueen-guide-card button:disabled { opacity:.48; cursor:default; }
+#azkar-root [data-guide-menu] .guide-chapter { display:grid; }
+@media(max-width:350px) {
+  .mueen-guide-card { font-size:14px; }
+  .mueen-guide-card h2 { font-size:17px; }
+  .guide-chapter-end { font-size:11px; }
+}
+
+/* A consistent primary action across the popup, Mushaf, and the floating card. */
+:is(html,#azkar-root) #guideNext.reader-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+  border-radius: var(--paint-radius, 9px);
+}
+@media (hover: hover) {
+  :is(html,#azkar-root) #guideNext.reader-primary:enabled:hover:not(:focus-visible,:active) {
+    background: color-mix(in srgb, var(--accent) 76%, var(--text));
+    border-color: color-mix(in srgb, var(--accent) 60%, var(--text));
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 45%, var(--text));
+  }
+}
+:is(html,#azkar-root) #guideNext.reader-primary:focus-visible {
+  outline: 2px solid var(--on-accent);
+  outline-offset: -4px;
+}
+:is(html,#azkar-root) #guideNext.reader-primary:active {
+  background: color-mix(in srgb, var(--accent) 88%, var(--bg-2));
+}
+
+.guide-play {
+  inline-size: var(--guide-icon-size, 21px);
+  block-size: var(--guide-icon-size, 21px);
+  display: inline-block;
+  flex: none;
+  background: currentColor;
+  mask: url("data:image/png;base64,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") center / contain no-repeat;
+}
+[data-guide-icons="clean"] .guide-play { mask-image: url("data:image/png;base64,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"); }
+.mueen-guide-launch { color: var(--accent); }
+.hd-info-btn.mueen-guide-launch { background: color-mix(in srgb, var(--surface) 84%, var(--accent)); }
+.guided-launch-text { display: none !important; line-height: 1.25; }
+@media (min-width:410px) {
+  .hd-info-btn.mueen-guide-launch { inline-size: auto; padding-inline: 6px; grid-auto-flow:column; gap:3px; }
+  .hd-info-btn .guided-launch-text { display: inline !important; font: 700 12px/1.25 var(--font-ui); }
+}
+</style>
+<style>
+#jumpInput:placeholder-shown { direction: inherit; text-align: start; }
+#jumpInput::placeholder { color: var(--muted); opacity: 1; }
+.rec-preferences { gap: 5px 9px; }
+#recFollow { min-block-size: 40px; gap: 7px; white-space: nowrap; }
+#recFollow[aria-pressed="true"] { background:var(--accent-wash-strong); border-color:var(--accent); }
+#recFollowState { opacity:.85; font-size:.85em; }
+.rec-volume { min-block-size:40px; gap:6px; flex:1 1 140px; }
+#recVolume {
+  appearance:none; background:transparent; inline-size:clamp(82px,17vw,155px);
+  min-block-size:36px; cursor:pointer; border-radius:var(--paint-radius);
+}
+#recVolume::-webkit-slider-runnable-track {
+  block-size:6px; border-radius:999px;
+  background:linear-gradient(to right,var(--accent) var(--volume-fill,80%),var(--border) var(--volume-fill,80%));
+}
+#recVolume::-webkit-slider-thumb {
+  appearance:none; inline-size:16px; block-size:16px; border-radius:50%;
+  background:var(--accent); border:1px solid var(--bg-2); margin-block-start:-5px;
+}
+#recVolume:focus-visible { outline:2px solid var(--accent); outline-offset:-2px; }
+#recVolumeValue { min-inline-size:3.5ch; font-variant-numeric:tabular-nums; color:var(--text); }
+.reader-utility .guide-play { --guide-icon-size:19px; }
+@media(max-width:360px) {
+  .rec-header .rec-play { inline-size:32px; }
+  #recPlayText { display:none; }
+  .return-reading-slot { inline-size:30px; }
+  .reader-heading .icon-button { min-inline-size:30px; inline-size:30px; }
+}
+</style>
+<style>
+.reader-heading {display:flex; flex-wrap:nowrap; justify-content:flex-start; gap:var(--control-gap);}
+.reader-context {margin-inline-end:auto;}
+.reading-heading-tools,.reader-utility,#readerExtras {display:flex; align-items:center; gap:var(--control-gap);}
+.reader-utility {position:relative;}
+#readerMore,.mode-brief {display:none;}
+.reader-footer {position:relative;}
+.reader-bar {
+  --rec-line-height:24px;
+  --rec-line-gap:6px;
+  --rec-line-space:calc(var(--rec-line-height) + var(--rec-line-gap));
+  display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+  gap:var(--control-gap); position:relative;
+}
+.page-navigation {grid-column:1; grid-row:1; justify-content:start;}
+#readerTools {grid-column:3; grid-row:1; justify-content:end;}
+.rec-panel {grid-column:2; grid-row:1; position:static; margin:0; padding:0; border:0;}
+.rec-inner {display:flex; align-items:center;}
+.rec-header {flex:none; gap:var(--control-gap);}
+.rec-meta,.rec-controls {display:none;}
+.rec-panel:not([data-active]):has(.rec-status:not(:empty)) .rec-meta {display:block; position:absolute; inset-block-end:calc(100% + 3px); inset-inline:0; width:max-content; max-inline-size:100%; margin-inline:auto; padding:4px 8px; border:1px solid var(--border); border-radius:var(--paint-radius); background:var(--bg-2);}
+.rec-panel:not([data-active]) .rec-progress {display:none;}
+.rec-progress {block-size:auto; grid-area:auto;}
+.rec-information {grid-area:auto;}
+.rec-status,.rec-verse {line-height:12px; font-size:11px;}
+.rec-config {inset-inline-start:50%; translate:-50% 0; direction:inherit;}
+html[dir="rtl"] .rec-config {translate:50% 0;}
+#paper[data-fit] #verses {font-size:var(--rec-fit,var(--fit-size, calc(clamp(23px, 4.4vw, 34px) * var(--quran-scale,1))));}
+@media(max-width:650px){
+ .reader-heading {flex-wrap:wrap; column-gap:var(--control-gap); row-gap:var(--control-gap);}
+ .reader-context {flex:1 0 100%;}
+ .reading-heading-tools {margin-inline-start:auto;}
+ .reader-utility {margin-inline-end:auto;}
+ #readerMore {display:inline-flex;}
+ #readerExtras {display:none; position:absolute; z-index:3; inset-inline-end:0; inset-block-start:calc(100% + 4px);
+  padding:4px; background:var(--bg-2); border:1px solid var(--border); border-radius:var(--paint-radius);}
+ #readerMore[aria-expanded="true"] + #readerExtras {display:flex;}
+ .reader-bar {display:flex; flex-wrap:wrap; justify-content:center;}
+ .reader-bar > :is(.page-navigation,.rec-panel,.reader-tools) {flex:none;}
+ .rec-panel {justify-self:center;}
+ .reader-tools,.page-navigation {flex-wrap:nowrap; gap:var(--control-gap);}
+ .reader-footer button {padding-inline:4px;}
+ .page-prefix,.tajweed-label,.tajweed-short,#recPlayText,.mode-full {display:none;}
+ .mode-brief {display:inline;}
+ #recPlay {inline-size:32px;}
+}
+@media(max-width:365px){
+ .reader-footer {padding-inline:5px;}
+ .reader-footer .icon-button,.rec-panel .icon-button {inline-size:28px; min-inline-size:28px;}
+ .page-turn {padding:1px;}
+ .direct-page {gap:2px; padding-inline:1px;}
+ #directPage {inline-size:2.4em;}
+}
+</style>
+<style>
+.reader-sizing {display:flex;align-items:center;flex:none;gap:var(--control-gap);}
+.reader-sizing .icon-button {flex:none;}
+.reading-heading-tools:not(:has(#readerSizing)) .return-reading-slot:has(button[hidden]) {display:none;}
+.reader-footer .rec-header button {
+  block-size:var(--reader-control);min-block-size:var(--reader-control);
+  border-radius:var(--paint-radius);
+}
+.reader-footer .rec-header .icon-button {inline-size:var(--reader-control);min-inline-size:var(--reader-control);}
+.reader-footer .rec-header .rec-play {min-inline-size:var(--reader-control);}
+.rec-panel[data-active] .rec-meta {
+  display:grid; grid-template: minmax(0,1fr) / 28px fit-content(45%) minmax(0,1fr) 28px;
+  align-items:center; position:absolute; inset-block-start:calc(0px - var(--rec-line-space)); inset-inline:0;
+  width:min(100%,344px); height:var(--rec-line-height); margin-inline:auto; gap:clamp(4px,1vw,8px);
+}
+#recPrevious,#recNext {block-size:24px; min-block-size:24px; inline-size:28px; min-inline-size:28px;}
+.rec-information,.rec-meter,.rec-progress {min-inline-size:0; width:100%;}
+.rec-information {gap:3px; justify-content:start;}
+.rec-information .rec-verse {min-inline-size:0;display:flex;align-items:center;gap:4px;}
+#recSurah {min-inline-size:0;overflow:hidden;text-overflow:ellipsis;}
+#recAyah {flex:none;}
+#recAyah:not(:empty)::before {content:"·";margin-inline-end:4px;color:var(--muted);}
+.rec-meter {display:grid; align-items:center;}
+.rec-meter:has(.rec-status:not(:empty)) {
+  grid-template-columns:minmax(0,1fr) minmax(0,.85fr);
+  column-gap:clamp(3px,1vw,8px);
+}
+.rec-meter > * {grid-row:1; min-inline-size:0;}
+.rec-meter .rec-progress {grid-column:1;}
+.rec-panel[data-active] .rec-status {grid-column:2;}
+.rec-panel:not([data-active]) .rec-meta > :is(button,.rec-information) {display:none;}
+.rec-panel #recJump {inline-size:21px;min-inline-size:21px;block-size:20px;min-block-size:20px; flex:none;}
+#recJump .azk-icon {inline-size:12px;block-size:12px;}
+.reader-bar:has(.rec-panel[data-active]) {margin-block-start:var(--rec-line-space);}
+.reader-bar:has(.rec-panel[data-active]) .rec-config {inset-block-end:calc(100% + var(--rec-line-space) + 4px);}
+@media(min-width:800px){
+  .reader-bar {display:flex;flex-wrap:wrap;justify-content:space-between;}
+  .reader-bar > :is(.page-navigation,.rec-panel,#readerTools) {flex:none;}
+  #readerTools {margin-inline-start:auto;}
+  #readerTools {flex-wrap:nowrap;}
+}
+@media(max-width:365px){
+  .reader-footer {padding-inline:4px;}
+}
+/* Joined controls: one shared outline, individual buttons and a logical divider. */
+:is(.mode-group,.zoom-group) {
+  flex:none; gap:0; border:1px solid var(--border); border-radius:var(--paint-radius);
+  background:var(--surface); overflow:hidden; block-size:var(--reader-control); box-sizing:border-box;
+}
+:is(.reader-heading,.reader-footer) :is(.mode-group,.zoom-group)>button {
+  border:0; border-radius:inherit; block-size:calc(var(--reader-control) - 2px);
+  min-block-size:calc(var(--reader-control) - 2px); background:transparent;
+}
+:is(.mode-group,.zoom-group)>button:first-child {border-start-end-radius:0;border-end-end-radius:0;}
+:is(.reader-heading,.reader-footer) :is(.mode-group,.zoom-group)>button:last-child {
+  border-inline-start:1px solid var(--border);border-start-start-radius:0;border-end-start-radius:0;
+}
+:is(.reader-heading,.reader-footer) .mode-group>button[aria-pressed="true"]:enabled {
+  background:var(--panel-2);color:var(--accent);box-shadow:inset 0 -2px var(--accent);
+}
+@media(hover:hover){
+  :is(.reader-heading,.reader-footer) :is(.mode-group,.zoom-group)>button:enabled:hover:not(:focus-visible,:active) {background:var(--hover-surface);}
+  :is(.reader-heading,.reader-footer) .mode-group>button[aria-pressed="true"]:enabled:hover:not(:focus-visible,:active) {background:color-mix(in srgb,var(--accent) 18%,var(--panel-2));}
+}
+:is(.reader-heading,.reader-footer) :is(.mode-group,.zoom-group)>button:enabled:active {background:color-mix(in srgb,var(--accent) 26%,var(--panel));}
+@media(forced-colors:active){
+  :is(.mode-group,.zoom-group) {border-color:ButtonText;}
+  :is(.reader-heading,.reader-footer) :is(.mode-group,.zoom-group)>button:last-child {border-inline-start-color:ButtonText;}
+  :is(.reader-heading,.reader-footer) .mode-group>button[aria-pressed="true"]:enabled {background:Highlight;color:HighlightText;forced-color-adjust:none;}
+}
+</style>
+<style>
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+  <style>
+    .surah-turn-row { display:flex; justify-content:flex-start; margin-top:clamp(8px,2vh,18px); }
+    .paper[data-fit] .surah-turn-row { margin-top:6px; }
+    #continueSurah {
+      display:inline-flex; align-items:center; gap:8px; min-height:34px; max-width:100%;
+      border:1px solid var(--border); border-radius:var(--paint-radius); padding:3px 10px;
+      background:var(--surface); color:var(--text); font:650 13px/1.35 var(--font-ui);
+    }
+    #continueSurah .surah-turn-arrow {
+      order:0; display:grid; place-items:center; flex:none; height:18px; width:18px; color:var(--accent);
+    }
+    #continueSurah[dir="rtl"] .surah-turn-arrow { order:1; }
+    #continueSurah svg { width:15px; height:15px; }
+    #continueSurah:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+    @media (hover:hover) { #continueSurah:hover { background:var(--accent-wash-strong); border-color:var(--accent); } }
+  </style>
+  <header class="reader-heading">
+    <div class="reader-context">
+      <h1 id="readingTitle" lang="ar" dir="rtl" tabindex="-1">المصحف</h1>
+      <span id="juzLabel" hidden></span>
+    </div>
+    <div class="reading-heading-tools" id="readingHeadingTools" hidden>
+      <div class="reader-sizing" id="readerSizing">
+          <div class="zoom-group" role="group" aria-label="حجم الخط" data-aria="textSize">
+            <button type="button" id="smaller" class="icon-button" aria-label="تصغير الخط"><span data-icon="minus" aria-hidden="true"></span></button>
+            <button type="button" id="larger" class="icon-button" aria-label="تكبير الخط" data-tip="largerText"><span data-icon="plus" aria-hidden="true"></span></button>
+          </div>
+          <button type="button" id="bookmark" class="icon-button" aria-pressed="false" aria-label="حفظ موضع القراءة"><span data-icon="bookmark" aria-hidden="true"></span></button>
+      </div>
+          <span class="return-reading-slot">
+          <button type="button" id="returnReading" class="icon-button" data-tip="returnReading" aria-label="العودة إلى موضع القراءة" hidden>
+            <span class="return-reading-icon" data-icon="prev" aria-hidden="true"></span>
+          </button>
+          </span>
+    </div>
+    <div class="reader-utility">
+      <button type="button" id="openIndex" aria-haspopup="dialog" aria-controls="indexDialog" hidden><span data-icon="search" aria-hidden="true"></span><span data-label="index">الفهرس</span></button>
+      <button type="button" id="readerMore" class="icon-button" aria-controls="readerExtras" aria-expanded="false" aria-label="المزيد" data-aria="more"><span aria-hidden="true">⋯</span></button>
+      <div id="readerExtras">
+      <button type="button" id="guidedTourButton" class="icon-button mueen-guide-launch" title="دليل المصحف"
+              aria-label="دليل المصحف" aria-haspopup="dialog" aria-expanded="false" aria-controls="mueenGuide">
+        <span class="guide-play" aria-hidden="true"></span>
+      </button>
+      <button type="button" id="openSources" class="icon-button" aria-haspopup="dialog" aria-controls="sourcesDialog" aria-label="عن المصحف ومصادره" data-tip="source"><span data-icon="readerInfo" aria-hidden="true"></span></button>
+      </div>
+      <button type="button" id="closeMushaf" class="icon-button" aria-label="إغلاق المصحف" data-tip="closeMushaf"><span data-icon="readerClose" aria-hidden="true"></span></button>
+    </div>
+  </header>
+  <main id="readingArea" tabindex="0" aria-label="منطقة القراءة" data-aria="readingArea">
+    <p id="loading" class="message" role="status" data-label="loading">جارٍ فتح المصحف…</p>
+    <div id="readFailure" class="message" role="alert" hidden>
+      <p data-label="readFailure">تعذّر تحميل ملفات المصحف.</p>
+      <button type="button" id="retryReader" data-label="retry">إعادة المحاولة</button>
+    </div>
+    <article id="paper" class="paper" hidden aria-labelledby="readingTitle">
+      <div id="verses" lang="ar" dir="rtl"></div>
+      <div id="surahTurnRow" class="surah-turn-row" dir="ltr" hidden>
+        <button type="button" id="continueSurah">
+          <span class="surah-turn-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 6v2a4 4 0 0 1-4 4H5m5-5-5 5 5 5"/>
+            </svg>
+          </span>
+          <span data-label="continueSurah">تابع السورة</span>
+        </button>
+      </div>
+    </article>
+  </main>
+  <footer id="readerFooter" class="reader-footer">
+    <p id="readerMessage" class="footer-message" role="status" hidden></p>
+    <div class="reader-bar">
+      <div id="pageNavigation" class="page-navigation" hidden>
+        <nav class="page-turn" dir="rtl" aria-label="التنقّل بين الصفحات" data-aria="pagination">
+          <button type="button" id="previous" class="icon-button" data-tip="previous" aria-label="الصفحة السابقة"><span data-icon="prev" aria-hidden="true"></span></button>
+          <form id="directPageForm" class="direct-page" novalidate>
+            <label class="page-prefix" for="directPage" data-label="page">صفحة</label>
+            <input id="directPage" type="text" inputmode="numeric" enterkeyhint="go" maxlength="3" autocomplete="off" dir="ltr" data-aria="goToPage" aria-label="اذهب إلى صفحة" aria-describedby="pageJumpHint" />
+            <span id="pageTotal" aria-hidden="true"></span>
+          </form>
+          <span id="pageJumpHint" class="sr-only" data-label="pageJumpHint">اكتب رقم الصفحة واضغط Enter.</span>
+          <span id="pageCount" class="sr-only" role="status" aria-atomic="true"></span>
+          <button type="button" id="next" class="icon-button" data-tip="next" aria-label="الصفحة التالية"><span data-icon="next" aria-hidden="true"></span></button>
+        </nav>
+      </div>
+      <section id="recitationPanel" class="rec-panel" aria-label="التلاوة" data-rec-aria="heading" hidden>
+      <div class="rec-inner">
+    <div id="recHeader" class="rec-header" hidden>
+      <button type="button" id="recPlay" class="rec-play" aria-label="تشغيل من الآية المحددة">
+        <span id="recPlayIcon" aria-hidden="true"></span>
+        <span id="recPlayText">تشغيل</span>
+      </button>
+      <button type="button" id="openRecitation" class="icon-button" aria-label="إعدادات التلاوة" aria-controls="recOptions" aria-expanded="false">
+        <span data-icon="settings" aria-hidden="true"></span>
+      </button>
+    </div>
+        <div class="rec-meta" id="recControls">
+          <button id="recPrevious" type="button" class="icon-button" data-rec-aria="previous"><span data-icon="prev" aria-hidden="true"></span></button>
+          <div class="rec-information">
+            <p id="recVerse" class="rec-verse"><bdi id="recSurah"></bdi><span id="recAyah"></span></p>
+            <button id="recJump" type="button" class="icon-button" data-rec-aria="jump" hidden><span data-icon="mushaf" aria-hidden="true"></span></button>
+          </div>
+          <div class="rec-meter">
+            <p class="rec-status" id="recStatus" role="status"></p>
+            <div class="rec-progress" id="recProgressRow" aria-hidden="true"><progress id="recProgress" value="0" max="1"></progress><bdi id="recClock">٠:٠٠</bdi></div>
+          </div>
+          <button id="recNext" type="button" class="icon-button" data-rec-aria="next"><span data-icon="next" aria-hidden="true"></span></button>
+        </div>
+      </div>
+      <form id="recOptions" class="rec-config" hidden>
+        <label class="rec-reciter"><span data-rec="reciter">القارئ</span><span class="rec-select"><select id="recReciter"></select><span data-icon="down" aria-hidden="true"></span></span></label>
+        <label class="rec-mode"><span data-rec="mode">طريقة التشغيل</span><span class="rec-select"><select id="recMode"></select><span data-icon="down" aria-hidden="true"></span></span></label>
+        <div id="recRange" class="rec-range" hidden>
+          <label for="recFrom"><span data-rec="from">من آية</span><span class="rec-select"><select id="recFrom"></select><span data-icon="down" aria-hidden="true"></span></span></label>
+          <label for="recTo"><span data-rec="to">إلى آية</span><span class="rec-select"><select id="recTo"></select><span data-icon="down" aria-hidden="true"></span></span></label>
+          <label for="recCount"><span data-rec="repeat">التكرار</span><span class="rec-select"><select id="recCount"></select><span data-icon="down" aria-hidden="true"></span></span></label>
+          <button id="recStartHere" type="submit" data-rec="startRange">شغّل النطاق</button>
+        </div>
+        <div class="rec-preferences">
+          <button id="recFollow" type="button" class="rec-check" aria-pressed="true"><span data-rec="follow">تابع الآيات</span><span id="recFollowState" aria-hidden="true"></span></button>
+          <label for="recVolume" class="rec-volume"><span data-rec="volume">الصوت</span><input id="recVolume" type="range" min="0" max="100" value="80" dir="ltr" /><output id="recVolumeValue" for="recVolume" aria-hidden="true"></output></label>
+        </div>
+      </form>
+    </section>
+      <div class="reader-tools" id="readerTools" hidden>
+        <div class="mode-group" role="group" aria-label="طريقة العرض" data-aria="display">
+          <button type="button" data-mode="page" aria-pressed="true" data-label="page">صفحة</button>
+          <button type="button" data-mode="verse" aria-pressed="false" aria-label="آية بآية" data-aria="verse"><span class="mode-full" data-label="verse">آية بآية</span><span class="mode-brief" data-label="verseBrief" aria-hidden="true">آية</span></button>
+        </div>
+        <div class="reading-controls">
+          <div class="tajweed-group">
+            <button type="button" id="tajweed" aria-pressed="false" aria-label="ألوان التجويد" data-tip="tajweed" hidden><span class="tajweed-sample" aria-hidden="true"></span><span class="tajweed-label" aria-hidden="true" data-label="tajweed">ألوان التجويد</span><span class="tajweed-short" aria-hidden="true" data-label="tajweedShort">التجويد</span></button>
+            <button type="button" id="legend" class="icon-button" aria-haspopup="dialog" aria-controls="legendDialog" aria-label="دليل ألوان التجويد" data-tip="legend" hidden><span class="tajweed-key-icon" aria-hidden="true"><i></i><i></i><i></i></span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <dialog id="indexDialog" aria-labelledby="indexHeading">
+    <div class="dialog-header">
+      <h2 id="indexHeading" data-label="index">الفهرس</h2>
+      <form method="dialog"><button type="submit" class="icon-button" aria-label="إغلاق الفهرس" data-aria="closeIndex"><span data-icon="close" aria-hidden="true"></span></button></form>
+    </div>
+    <button type="button" id="goToBookmark" class="bookmark-link" hidden><span data-icon="bookmark" aria-hidden="true"></span><span data-label="goToBookmark">العلامة المحفوظة</span><bdi id="bookmarkPage"></bdi></button>
+    <label class="surah-search"><span data-label="findSurah">ابحث عن سورة</span><input type="search" id="surahSearch" autocomplete="off" maxlength="60" autofocus /></label>
+    <ul id="surahResults" class="surah-results"></ul>
+    <p id="noSurah" role="status" data-label="noSurah" hidden>لا توجد سورة مطابقة.</p>
+    <form id="jumpForm" class="jump-form" novalidate>
+      <label for="jumpInput" data-label="goToPage">اذهب إلى صفحة</label>
+      <input type="text" id="jumpInput" inputmode="numeric" enterkeyhint="go" maxlength="10" autocomplete="off" dir="ltr" aria-describedby="jumpError" data-placeholder="pageJumpHint" placeholder="اكتب رقم الصفحة واضغط Enter" />
+      <p id="jumpError" role="alert" data-label="invalidPage" hidden>أدخل رقم صفحة من ١ إلى ٦٠٤.</p>
+    </form>
+  </dialog>
+  <dialog id="legendDialog" class="reader-dialog legend" aria-labelledby="legendHeading">
+    <div class="dialog-header">
+      <h2 id="legendHeading" data-label="legend">دليل ألوان التجويد</h2>
+      <form method="dialog"><button type="submit" class="icon-button" data-tip="closeLegend" aria-label="إغلاق دليل التجويد"><span data-icon="close" aria-hidden="true"></span></button></form>
+    </div>
+    <ul id="ruleLegend"></ul>
+    <p data-label="partialColors">توضح الألوان مواضع محددة من الأحكام الأساسية. أحكام الوقف وسائر المواضع قد تظهر بلا تلوين.</p>
+  </dialog>
+  <dialog id="sourcesDialog" class="reader-dialog" aria-labelledby="sourcesHeading">
+    <div class="dialog-header">
+      <h2 id="sourcesHeading" data-label="source">عن المصحف ومصادره</h2>
+      <form method="dialog"><button type="submit" class="icon-button" data-tip="closeSources" aria-label="إغلاق المصادر"><span data-icon="close" aria-hidden="true"></span></button></form>
+    </div>
+    <p class="edition" data-label="edition">حفص عن عاصم · الرسم العثماني</p>
+    <ul class="credits">
+      <li><a href="https://tanzil.net/docs/text_license" target="_blank" rel="noopener noreferrer">Tanzil Quran Text 1.1</a><span><span data-label="textCredit">نص عثماني من مشروع تنزيل</span> · <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer">CC BY 3.0</a></span></li>
+      <li><a href="https://tanzil.net/docs/quran_metadata" target="_blank" rel="noopener noreferrer" data-label="metadataCredit">فهرس الصفحات والسور · تنزيل</a></li>
+      <li><a href="https://qurancomplex.gov.sa/fonts/hafs" target="_blank" rel="noopener noreferrer" data-label="reference">مرجع مقابلة النص · مجمع الملك فهد</a></li>
+      <li><a href="https://github.com/notofonts/arabic" target="_blank" rel="noopener noreferrer" data-label="typeface">خط نوتو نسخ عربي</a><span><a href="https://github.com/notofonts/arabic/blob/main/OFL.txt" target="_blank" rel="noopener noreferrer">SIL OFL 1.1</a></span></li>
+      <li><a href="https://drive.uqu.edu.sa/_/mmshikdar/files/%D8%B2%D8%A8%D8%AF%D8%A9%20%D8%A7%D9%84%D8%AA%D8%AC%D9%88%D9%8A%D8%AF%201437%D9%87%D9%80%20%D9%85%D8%B9%20%D9%85%D8%AA%D9%86%20%D8%A7%D9%84%D8%AC%D8%B2%D8%B1%D9%8A%D8%A9.pdf" target="_blank" rel="noopener noreferrer" data-label="tajweedSource">زبدة التجويد ومتنه</a><span><span data-label="tajweedCredit">مواءمة عرض الألوان في معين</span> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></span></li>
+      <li><a href="https://api-docs.quran.foundation/docs/content_apis_versioned/4.0.0/quran-verses-uthmani-tajweed/" target="_blank" rel="noopener noreferrer">Quran Foundation</a><span> · <span data-label="tajweedCheck">مقارنة مواضع التلوين</span></span></li>
+      <li><a href="https://api-docs.quran.com/docs/tutorials/faq/#audio-and-recitations" target="_blank" rel="noopener noreferrer">Quran Foundation</a><span> · <span data-label="audioCredit">بث تسجيلات التلاوة</span></span></li>
+      <li><a href="https://github.com/cpfair/quran-align/releases/tag/release-2016-11-24" target="_blank" rel="noopener noreferrer">Collin Fair · quran-align</a><span> · <span data-label="timingCredit">توقيت الكلمات، إصدار ٢٠١٦، مفلتر ومضغوط</span> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></span></li>
+    </ul>
+  </dialog>
+  <script src="page-01.js"></script>
+  <script src="page-02.js"></script>
+  <script src="page-03.js"></script>
+<script src="page-04.js"></script>
+<script src="page-05.js"></script>
+  <div id="mueenGuide" class="mueen-guide" hidden>
+    <div class="mueen-guide-shade" aria-hidden="true"></div>
+    <div class="mueen-guide-spots" aria-hidden="true"></div>
+    <section class="mueen-guide-card" role="dialog" aria-labelledby="guideTitle" aria-describedby="guideNote">
+      <header>
+        <h2 id="guideTitle" tabindex="-1"></h2>
+        <button type="button" class="quiet-btn icon-only" id="guideExit"><span data-guide-icon="close"></span></button>
+      </header>
+      <div class="guide-instruction">
+        <p id="guideNote"></p>
+        <button type="button" class="quiet-btn" id="guideAction" hidden></button>
+        <p id="guideFeedback" role="status" hidden></p>
+      </div>
+      <div id="guideChapterList" class="mueen-guide-list"></div>
+      <footer id="guideFooter" hidden>
+        <button type="button" class="quiet-btn icon-only" id="guideChapters"><span data-guide-icon="categories"></span></button>
+        <span id="guideProgress" class="mueen-guide-progress"></span>
+        <div class="mueen-guide-nav">
+          <button type="button" class="quiet-btn" id="guideBack"></button>
+          <button type="button" class="reader-primary" id="guideNext"></button>
+        </div>
+      </footer>
+    </section>
+  </div>
+  <script src="page-06.js"></script>
+  <script src="page-07.js"></script>
+</body>
+</html>
