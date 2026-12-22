@@ -1,0 +1,23 @@
+{
+  "extName": {
+    "message": "Mueen — Dhikr, Quran & Prayer Times"
+  },
+  "extShort": {
+    "message": "Mueen"
+  },
+  "extDescription": {
+    "message": "Daily dhikr, a Mushaf, a tasbih and prayer times in your browser."
+  },
+  "cmdOpen": {
+    "message": "Open Mueen"
+  },
+  "cmdNext": {
+    "message": "Next dhikr on the card"
+  },
+  "cmdHide": {
+    "message": "Hide the card"
+  },
+  "cmdMushaf": {
+    "message": "Open the Mushaf"
+  }
+}
