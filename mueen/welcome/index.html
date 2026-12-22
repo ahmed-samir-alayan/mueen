@@ -1,0 +1,269 @@
+<!doctype html>
+<html class="azkar-popup" lang="ar" dir="rtl" data-theme="dark" data-style="watercolor">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>معين</title>
+  <style>/* Components share these color roles across all three palettes. */
+html.azkar-popup, #azkar-root, #azkar-quick, #azkar-bead {
+  --onyx-bg: #111114;
+  --onyx-accent: #edc760;
+  --telegram-bg: #ddc091;
+  --telegram-rule: #8c745a;
+  --bg: #0b1b30;
+  --bg-2: #13263d;
+  --panel: #20354e;
+  --panel-2: #294560;
+  --border: #49647d;
+  --control-border: #91a9be;
+  --text: #f3e4d0;
+  --muted: #b8cddd;
+  --accent: #f4bc89;
+  --on-accent: #0b1b30;
+  --paint-opacity: .54;
+  --shadow: 0 16px 42px #020a16a8;
+}
+:is(html.azkar-popup, #azkar-root, #azkar-quick, #azkar-bead)[data-theme="light"] {
+  --bg: #edf2f5;
+  --bg-2: #f8fafb;
+  --panel: #e5ecf1;
+  --panel-2: #d8e3eb;
+  --border: #9cabb8;
+  --control-border: #576c7c;
+  --text: #1f2933;
+  --muted: #405367;
+  --accent: #20272e;
+  --on-accent: #f8fafb;
+  --paint-opacity: .16;
+  --shadow: 0 16px 38px #15294250;
+}
+:is(html.azkar-popup, #azkar-root, #azkar-quick, #azkar-bead)[data-style="classic"] {
+  --bg: var(--onyx-bg);
+  --bg-2: #1a1a1d;
+  --panel: #252528;
+  --panel-2: #313135;
+  --border: #535354;
+  --control-border: #92918e;
+  --text: #f5f3ed;
+  --muted: #ccccc8;
+  --accent: var(--onyx-accent);
+  --on-accent: var(--onyx-bg);
+  --paint-opacity: .82;
+  --paint-size: 100% 100%;
+  --accent-wash: #f5f3ed17;
+  --accent-wash-strong: #f5f3ed2e;
+  --paint-glaze: linear-gradient(154deg, #f5f3ed14, transparent 55%);
+  --shadow: 0 16px 42px #0009;
+}
+:is(html.azkar-popup, #azkar-root, #azkar-quick, #azkar-bead)[data-style="telegram"] {
+  --bg: var(--telegram-bg);
+  --bg-2: #eddbb6;
+  --panel: #e6cca1;
+  --panel-2: #d8bc8b;
+  --border: var(--telegram-rule);
+  --control-border: #775329;
+  --letter-ink: #332318;
+  --ui-icon-ink: #282521;
+  --letter-impression: 0 0 .28px #33271d40;
+  --paint-glaze: none;
+  --ink-atlas: url("../assets/icons/paper-ink-mask.png");
+  --text: var(--letter-ink);
+  --muted: #584128;
+  --accent: #653d19;
+  --on-accent: #fff3d8;
+  --paint-opacity: .76;
+  --shadow: 0 14px 35px #36240e68;
+}
+:is(html.azkar-popup, #azkar-root)[data-style="watercolor"][data-paper="linen"] { --paint-opacity: .74; }
+:is(html.azkar-popup, #azkar-root)[data-style="watercolor"][data-paper="margin"] { --paint-opacity: .23; }
+:is(html.azkar-popup, #azkar-root)[data-style="watercolor"][data-theme="light"][data-paper="linen"] { --paint-opacity: .20; }
+:is(html.azkar-popup, #azkar-root)[data-style="watercolor"][data-theme="light"][data-paper="margin"] { --paint-opacity: .055; }
+:is(html.azkar-popup, #azkar-root, #azkar-quick, #azkar-bead)[data-comfort="on"] { --paint-opacity: .12; }
+:is(html.azkar-popup, #azkar-root)[data-style="watercolor"][data-comfort="on"] { --paint-opacity: .12; }
+:is(html.azkar-popup, #azkar-root)[data-style="watercolor"][data-theme="light"][data-comfort="on"] { --paint-opacity: .055; }
+</style>
+  <style>/* Shared typography, motion and glyph roles for the Arabic surfaces. */
+html.azkar-popup, #azkar-root, #azkar-quick, #azkar-bead {
+  --bg-solid: var(--bg);
+  --azkar-accent: var(--accent);
+  --paint-image: none;
+  --paint-size: cover;
+  --accent-wash: color-mix(in srgb, var(--accent) 12%, transparent);
+  --accent-wash-strong: color-mix(in srgb, var(--accent) 21%, transparent);
+  --paint-corner: 12px 9px 13px 10px / 9px 13px 10px 12px;
+  --paint-radius: 8px 6px 9px 7px / 6px 9px 7px 8px;
+  --paint-glaze: linear-gradient(154deg, color-mix(in srgb, var(--accent) 10%, transparent), transparent 53%);
+  --ink-rim: inset 0 1px 0 color-mix(in srgb, var(--text) 10%, transparent);
+  --hover-pigment: var(--accent);
+  --hover-amount: 14%;
+  --hover-row-amount: 21%;
+  --hover-edge: color-mix(in srgb, var(--hover-pigment) 62%, var(--border));
+  --hover-surface: color-mix(in srgb, var(--hover-pigment) var(--hover-amount), var(--panel));
+  --hover-wash: color-mix(in srgb, var(--hover-pigment) var(--hover-row-amount), transparent);
+  --hover-field: color-mix(in srgb, var(--hover-pigment) var(--hover-amount), var(--bg));
+  --hover-solid: color-mix(in srgb, var(--accent) 87%, var(--text));
+  --font-sans: "Azkar Sans", system-ui, sans-serif;
+  --font-naskh: "Azkar Naskh", "Noto Naskh Arabic", "Geeza Pro", serif;
+  --font-arabic: var(--font-naskh);
+  --font-ui: var(--font-arabic);
+  --font-heading: var(--font-ui);
+  --font-reading: var(--font-arabic);
+  --font-numeral: var(--font-sans);
+  --curve: cubic-bezier(.22,.78,.25,1);
+}
+:is(html.azkar-popup, #azkar-root, #azkar-quick, #azkar-bead)[data-font="ruqaa"] {
+  --font-arabic: "Azkar Ruqaa", var(--font-naskh);
+  font-synthesis-weight: none;
+}
+
+:is(html.azkar-popup, #azkar-root) .azk-reference-number {
+  font: 550 1em/1.25 var(--font-numeral);
+  font-variant-numeric: tabular-nums;
+  unicode-bidi: isolate;
+  vertical-align: baseline;
+}
+:is(html.azkar-popup, #azkar-root) .azk-reference-colon {
+  padding-inline: .15em;
+}
+:is(html.azkar-popup, #azkar-root, #azkar-quick, #azkar-bead)[lang="en"] { --font-ui: var(--font-sans); --font-heading: var(--font-sans); }
+
+:where(html.azkar-popup) .azk-icon, #azkar-root .azk-icon, #azkar-bead .azk-icon {
+  display: inline-block; width: 1.4em; height: 1.4em;
+  vertical-align: middle; flex: none; forced-color-adjust: none;
+  background: var(--ui-icon-ink, currentColor);
+  mask: var(--ink-atlas, url("../assets/icons/ink-mask.webp")) var(--ink-x) var(--ink-y) / var(--ink-grid) no-repeat;
+}
+@media (forced-colors: active) {
+  :is(html.azkar-popup, #azkar-root, #azkar-bead) .azk-icon { background: CanvasText; }
+}
+:where(html.azkar-popup,#azkar-root) [data-ink-transform="half-turn"] { transform: rotate(180deg); }
+:where(html.azkar-popup,#azkar-root) [data-ink-transform="flip-x"] { transform: scaleX(-1); }
+:where(html.azkar-popup,#azkar-root) [data-ink-transform="flip-y"] { transform: scaleY(-1); }
+
+:is(html.azkar-popup, #azkar-root, #azkar-quick, #azkar-bead) .azk-ayah-number {
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: 1.55em;
+  block-size: 1.55em;
+  padding-inline: .2em;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  color: var(--accent);
+  font: 650 .56em/1 var(--font-numeral);
+  direction: ltr;
+  unicode-bidi: isolate;
+  vertical-align: .25em;
+}
+
+:is(html.azkar-popup, #azkar-root) .azk-verse-end { white-space: nowrap; }
+:is(html.azkar-popup, #azkar-root) .azk-quran-stops { --font-reading: var(--font-naskh); }
+</style>
+  <style>
+    :root { color-scheme: dark; font: 17px/1.75 var(--font-ui); color: var(--text); background: var(--bg); }
+    @font-face { font-family: "Azkar Naskh"; src: url("../assets/fonts/NotoNaskhArabic-Regular.ttf") format("truetype"); font-display: swap; }
+    @font-face { font-family: "Azkar Ruqaa"; src: url("../assets/fonts/ArefRuqaa-Regular.ttf") format("truetype"); font-display: swap; }
+    @font-face { font-family: "Azkar Sans"; src: url("../assets/fonts/NotoSansArabic-VF.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
+    :root[data-theme="light"] { color-scheme: light; }
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    h1, h2, p, a { overflow-wrap: anywhere; }
+    body { margin: 0; min-height: 100vh; background: radial-gradient(ellipse at 85% 0%, var(--panel), transparent 64%); }
+    main { width: min(720px, 100%); margin-inline: auto; padding: clamp(1.2rem, 5vw, 4rem); }
+    header, article, .feedback { border: 1px solid var(--border); border-radius: 16px; padding: clamp(.9rem, 4vw, 1.5rem); background: var(--bg-2); }
+    header { border-block-start: 3px solid var(--accent); }
+    h1 { font-size: clamp(1.75rem, 5vw, 2.65rem); line-height: 1.25; margin: 0 0 .55rem; }
+    h2 { font-size: 1.03rem; margin: 0 0 .25rem; color: var(--accent); }
+    p { margin: .35rem 0 0; color: var(--muted); }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: .65rem; margin-block: .85rem; }
+    a { color: var(--accent); text-underline-offset: .2em; }
+    select, textarea, button { font: inherit; }
+    select, textarea { width: 100%; padding: .5rem .65rem; border-radius: 8px; border: 1px solid var(--control-border); color: inherit; background: var(--bg); }
+    textarea { display: block; resize: vertical; }
+    button { border: 1px solid transparent; border-radius: 9px; padding: calc(.35rem - 1px) calc(.8rem - 1px); background: var(--accent); color: var(--on-accent); cursor: pointer; font-weight: 700; }
+    label { display: block; margin-block: .7rem .2rem; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-block-start: 1rem; }
+    .feedback { display: none; }
+    :is(#feedback:target, [data-preview-feedback] #feedback) { display: block; }
+    body:has(#feedback:target) #welcome, [data-preview-feedback] #welcome { display: none; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+    html[data-style="watercolor"][data-theme="light"] { --hover-amount: 10%; --hover-row-amount: 15%; }
+    html[data-style="classic"] { --hover-amount: 11%; --hover-row-amount: 17%; }
+    html[data-style="telegram"] { --hover-pigment: var(--letter-ink); --hover-amount: 9%; --hover-row-amount: 13%; }
+    button:focus-visible { outline-color: var(--on-accent); }
+    @media (hover: hover) {
+      button:enabled:hover:not(:focus-visible,:active) { background-color: var(--hover-solid); border-color: var(--hover-edge); }
+      :is(select,textarea):enabled:hover:not(:focus-visible,:active) {
+        background-color: var(--hover-field); border-color: var(--hover-edge);
+      }
+      a:hover:not(:focus-visible) { background-color: var(--hover-wash); text-decoration-thickness: .13em; }
+    }
+    #whatsnew, #pace { margin-block: .85rem; border: 1px solid var(--border); border-radius: 16px; padding: clamp(.9rem, 4vw, 1.5rem); background: var(--bg-2); }
+    #whatsnew ul { margin: .45rem 0 0; padding-inline-start: 1.2rem; color: var(--muted); }
+    .pace { display: grid; grid-template-columns: repeat(3, 1fr); gap: .65rem; margin-block: .75rem .25rem; }
+    .pace button { display: grid; gap: .2rem; align-content: start; text-align: start; padding: .75rem .85rem; border: 1px solid var(--border); border-radius: 14px; background: var(--bg); color: var(--text); font-weight: 400; }
+    .pace button strong { color: var(--accent); font-size: 1.03rem; }
+    .pace button span { color: var(--muted); font-size: .92rem; line-height: 1.6; }
+    .pace button[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+    @media (hover: hover) { .pace button:enabled:hover:not(:focus-visible,:active) { background-color: var(--hover-surface); border-color: var(--hover-edge); } }
+    .pace button:focus-visible { outline-color: var(--accent); outline-offset: 2px; }
+    @media (max-width: 590px) { .steps, .pace { grid-template-columns: 1fr; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body>
+  <main>
+    <section id="welcome" aria-labelledby="welcomeTitle">
+      <header>
+        <h1 id="welcomeTitle" data-copy="0">أهلًا بك في معين</h1>
+        <p data-copy="1">اقرأ وردك، وتابع مواقيت الصلاة، وافتح المصحف أثناء التصفّح.</p>
+      </header>
+      <section id="whatsnew" aria-labelledby="whatsnewTitle" hidden>
+        <h2 id="whatsnewTitle" data-copy="28">تحديث كبير: أذكار أصبحت مُعين</h2>
+        <ul>
+          <li data-copy="29">ذكر أثناء انتظار ردّ الذكاء الاصطناعي</li>
+          <li data-copy="30">تنبيه قبل الصلاة بدقائق</li>
+          <li data-copy="31">تتبّع الكلمات أثناء التلاوة</li>
+          <li data-copy="32">دليل مصوّر داخل البطاقة</li>
+        </ul>
+      </section>
+      <section id="pace" aria-labelledby="paceTitle">
+        <h2 id="paceTitle" data-copy="20">اختر وتيرة التذكير</h2>
+        <p data-copy="21">اختيار اختياري، ويمكنك تغييره في أي وقت من الإعدادات.</p>
+        <div class="pace" role="group" aria-labelledby="paceTitle">
+          <button type="button" data-pace="calm" aria-pressed="false"><strong data-copy="22">هادئ</strong><span data-copy="23">بطاقة في أول زيارة كل يوم، وذكر عند انتظار ردّ الذكاء الاصطناعي.</span></button>
+          <button type="button" data-pace="balanced" aria-pressed="false"><strong data-copy="24">متوازن</strong><span data-copy="25">بطاقة كل ٣٠ دقيقة تقريبًا، تناسب وقت اليوم.</span></button>
+          <button type="button" data-pace="frequent" aria-pressed="false"><strong data-copy="26">مكثّف</strong><span data-copy="27">بطاقة كل ١٥ دقيقة تقريبًا، مع تفعيل الذكر السريع.</span></button>
+        </div>
+        <p id="paceStatus" role="status"></p>
+      </section>
+      <div class="steps">
+        <article><h2 data-copy="2">ثبّت الأيقونة</h2><p data-copy="3">من قائمة «الإضافات» في كروم، اضغط رمز التثبيت بجانب معين.</p></article>
+        <article><h2 data-copy="4">اضبط التذكيرات</h2><p data-copy="5">اختر ما تحب ظهوره وفعّل مواقيت الصلاة لموقعك من الإعدادات.</p></article>
+        <article><h2 data-copy="6">ابدأ من الرئيسية</h2><p data-copy="7">اضغط على أذكار الوقت الحالي، أو افتح المصحف والمسبحة العائمة.</p></article>
+      </div>
+      <p><a href="https://chromewebstore.google.com/detail/libagpbppfgncllgoakcnfcoalfohijm" target="_blank" rel="noopener noreferrer" data-copy="8">شارك تقييمك أو اقتراحك على متجر كروم</a></p>
+    </section>
+    <section class="feedback" id="feedback" aria-labelledby="feedbackTitle">
+      <h1 id="feedbackTitle" data-copy="9">ما الذي يمكننا تحسينه؟</h1>
+      <p data-copy="10">يمكنك نسخ ملاحظتك ومشاركتها على صفحة معين في المتجر.</p>
+      <label for="reason" data-copy="11">سبب الإزالة</label>
+      <select id="reason">
+        <option value="" data-copy="12">اختر سببًا إن أحببت</option>
+        <option data-copy="13">التذكيرات كانت كثيرة</option>
+        <option data-copy="14">واجهت مشكلة في الاستخدام</option>
+        <option data-copy="15">احتجت ميزة غير متوفرة</option>
+        <option data-copy="16">سبب آخر</option>
+      </select>
+      <label for="notes" data-copy="17">ملاحظتك</label>
+      <textarea id="notes" rows="4" maxlength="1000"></textarea>
+      <div class="actions">
+        <button type="button" id="copyNote" data-copy="18">نسخ الملاحظة</button>
+        <a href="https://chromewebstore.google.com/detail/libagpbppfgncllgoakcnfcoalfohijm" target="_blank" rel="noopener noreferrer" data-copy="19">افتح صفحة معين لإرسالها</a>
+      </div>
+      <textarea id="manualCopy" rows="4" readonly hidden aria-label="النص الجاهز للنسخ"></textarea>
+      <p id="feedbackStatus" role="status"></p>
+    </section>
+  </main>
+  <script src="page-01.js"></script>
+</body>
+</html>
