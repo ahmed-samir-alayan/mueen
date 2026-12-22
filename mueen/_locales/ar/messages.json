@@ -1,0 +1,23 @@
+{
+  "extName": {
+    "message": "مُعين — أذكار ومواقيت الصلاة"
+  },
+  "extShort": {
+    "message": "مُعين"
+  },
+  "extDescription": {
+    "message": "أذكار، ومصحف، ومسبحة، ومواقيت الصلاة في متصفحك."
+  },
+  "cmdOpen": {
+    "message": "فتح مُعين"
+  },
+  "cmdNext": {
+    "message": "الذكر التالي في البطاقة"
+  },
+  "cmdHide": {
+    "message": "إخفاء البطاقة"
+  },
+  "cmdMushaf": {
+    "message": "فتح المصحف"
+  }
+}
