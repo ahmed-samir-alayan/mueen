@@ -1,0 +1,100 @@
+المختصر في تفسير القرآن الكريم
+Al-Mukhtasar in Interpreting the Noble Quran
+
+© Tafsir Center for Quranic Studies (مركز تفسير للدراسات القرآنية)
+https://tafsir.net
+
+Licensed under Creative Commons Attribution 4.0 International.
+https://creativecommons.org/licenses/by/4.0/
+
+Publisher's license:
+https://github.com/tafsircenter/tafsir-mcp/blob/main/LICENSE-DATA
+
+Source: tafsircenter/tafsir-mcp-data, quran.db, QuranTafseer table,
+Mukhtasarar and Mukhtasaren columns.
+https://huggingface.co/datasets/tafsircenter/tafsir-mcp-data/tree/dbbfa77518a724a10e72d8d7fd48d2d36a50fa9e
+Source SHA-256: 10e61f615ab5e6a3440e8ecc8ba1dc2273d12cd9048752760fe53a44d191cc27
+
+Mueen (previously Azkar) selects and reformats the passages for 62 cited verses in its reader.
+The Arabic and English wording is unchanged. Paired underscores from the
+source are displayed as emphasis. Mueen supplies the verse labels and
+identifies cards that show excerpts of the original verses.
+
+
+Quran recitation — sources and permissions
+
+Audio streams directly from Quran Foundation's audio hosts with reciter credit under the
+Quran Foundation Developer Terms of Service. See §§2.1–2.3 and §3.1 (direct audio URLs).
+https://api-docs.quran.com/legal/developer-terms/
+https://api-docs.quran.com/docs/tutorials/faq/#audio-and-recitations
+
+**Audio recordings are not packaged with Mueen.**
+Hafs ‘an ‘Asim, murattal recordings:
+- Mishary Rashid Alafasy — verses.quran.foundation/Alafasy/mp3/
+- Mahmoud Khalil Al-Husary — mirrors.quranicaudio.com/everyayah/Husary_64kbps/
+- Muhammad Siddiq Al-Minshawi — verses.quran.foundation/Minshawi/Murattal/mp3/
+
+Word timing data: “quran-align” by Collin Fair and contributors, release 2016-11-24.
+https://github.com/cpfair/quran-align/releases/tag/release-2016-11-24
+https://github.com/cpfair/quran-align#data
+Licensed CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+Changes: selected three matching recordings, sorted by canonical verse offset, kept
+validated word indexes and time ranges, preserved the source's multi-word spans,
+and compressed the resulting tables. Untimed or structurally inconsistent ranges
+are never estimated. The timing data is separate from the rights
+for the recordings. Copyright and licensing for the corpus and other pre-existing
+third-party assets are listed separately in Mueen's credits.
+
+
+Adhan prayer time calculation · MIT
+The MIT License (MIT)
+
+Copyright (c) 2016 Batoul Apps
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+# PLEASE DO NOT REMOVE OR CHANGE THIS COPYRIGHT BLOCK
+#====================================================================
+#
+#  Tanzil Quran Text (Simple, Version 1.1)
+#  Copyright (C) 2007-2026 Tanzil Project
+#  License: Creative Commons Attribution 3.0
+#
+#  This copy of the Quran text is carefully produced, highly 
+#  verified and continuously monitored by a group of specialists 
+#  at Tanzil Project.
+#
+#  TERMS OF USE:
+#
+#  - Permission is granted to copy and distribute verbatim copies 
+#    of this text, but CHANGING IT IS NOT ALLOWED.
+#
+#  - This Quran text can be used in any website or application, 
+#    provided that its source (Tanzil Project) is clearly indicated, 
+#    and a link is made to tanzil.net to enable users to keep
+#    track of changes.
+#
+#  - This copyright notice shall be included in all verbatim copies 
+#    of the text, and shall be reproduced appropriately in all files 
+#    derived from or containing substantial portion of this text.
+#
+#  Please check updates at: http://tanzil.net/updates/
+#
+#====================================================================
