@@ -8,5 +8,5 @@ The root MIT license applies only to original Mueen software owned by its copyri
 - **Fonts**: SIL OFL 1.1; see the individual OFL notices under `mueen/assets/licenses/`.
 - **Word timing data**: quran-align by Collin Fair and contributors, CC BY 4.0, attribution and transformations in `mueen/assets/licenses/content-notices.txt`.
 - **Recitation**: Quran Foundation and reciter credit; audio is streamed directly, not bundled or rehosted. See [Quran Foundation terms](https://api-docs.quran.foundation/legal/developer-terms/).
-- **Tajweed annotations**: the optional precomputed annotation table is excluded from this public source snapshot pending confirmation of its independent origin or appropriate redistribution rights. No raw Quran Foundation API data is included. See [SOURCE-STATUS.md](SOURCE-STATUS.md).
+- **Tajweed annotations**: selected from Quranpedia Tajweed Rule Corpus (CC BY 4.0 rules, MIT engine), cross-checked against cpfair/quran-tajweed (CC BY 4.0). Mueen’s transformed annotation table is CC BY 4.0, with pinned source revisions, credit and transformation details in the bundled content notices. No Quran Foundation Tajweed markup or raw API responses are included. See [SOURCE-STATUS.md](SOURCE-STATUS.md).
 - Other upstream notices and credits are preserved in their original locations. Retain them when redistributing.

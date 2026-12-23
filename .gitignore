@@ -6,6 +6,5 @@ dist/
 *.zip
 *.pem
 *.key
-mueen/mushaf/data/tajweed.json
 qf-*.json
 quran-foundation-*.json

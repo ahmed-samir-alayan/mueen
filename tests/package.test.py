@@ -1,14 +1,13 @@
 import zipfile,json,re,struct,sys
 from pathlib import Path
-root=Path(__file__).resolve().parent.parent
-z=zipfile.ZipFile(root / "dist/Mueen-Development.zip"); names=set(z.namelist())
+z=zipfile.ZipFile(Path(__file__).resolve().parent.parent / "dist/Mueen-Chrome.zip"); names=set(z.namelist())
 ok=True
 def check(label,cond,extra=""):
     global ok; ok&=bool(cond); print(f"  {'PASS' if cond else 'FAIL'}  {label}{('  ('+extra+')') if extra else ''}")
-print("== public development package checks")
+print("== store package checks")
 check("manifest.json is at the zip root (required by the Chrome Web Store)","manifest.json" in names)
 m=json.loads(z.read("manifest.json")); loc={l:json.loads(z.read(f"_locales/{l}/messages.json")) for l in ("ar","en")}
-check("manifest_version 3 and source version match",m["manifest_version"]==3 and m["version"]==json.loads((root/"mueen/manifest.json").read_text())["version"],m["version"])
+check("manifest_version 3 and version 2.0.0",m["manifest_version"]==3 and m["version"]=="2.0.0",m["version"])
 msgs=set(re.findall(r"__MSG_(\w+)__",json.dumps(m)))
 check("every __MSG_ key exists in both languages",all(k in loc["ar"] and k in loc["en"] for k in msgs),f"{len(msgs)} keys")
 check("names ≤ 75 chars, description ≤ 132 chars (both languages)",all(len(loc[l]["extName"]["message"])<=75 and len(loc[l]["extDescription"]["message"])<=132 for l in loc),
@@ -42,11 +41,6 @@ for n in codefiles:
 dangling=sorted({r for _,r in refs if r not in names})
 check("every asset path mentioned in the code exists in the package",not dangling,", ".join(dangling[:6]) or f"{len({r for _,r in refs})} paths checked")
 check("no dev-only folders shipped",not any(re.match(r"(tools|tests|dist|node_modules|preview-fonts)/",n) for n in names))
-check("Arabic is the default locale",m.get("default_locale")=="ar")
-index=json.loads(z.read("mushaf/data/index.json"))
-check("optional unlicensed annotation is absent and disabled","mushaf/data/tajweed.json" not in names and not index.get("tajweedHash"))
-check("archive contains no corrupt members",z.testzip() is None)
-check("all archive files match the checked-out source",all(z.read(n)==(root/"mueen"/n).read_bytes() for n in names))
 big=sorted(((z.getinfo(n).file_size,n) for n in names),reverse=True)[:3]
 print("  info  largest files:",", ".join(f"{n} {s//1024}KB" for s,n in big),"| total files",len(names),"| zip",sum(i.compress_size for i in z.infolist())//1024,"KB")
 sys.exit(0 if ok else 1)

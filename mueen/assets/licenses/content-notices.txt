@@ -98,3 +98,22 @@ SOFTWARE.
 #  Please check updates at: http://tanzil.net/updates/
 #
 #====================================================================
+
+
+Tajweed overlay (Hafs an Asim) — licensed source replacement, TEST
+Tajweed Rule Corpus, Quranpedia — https://github.com/quranpedia/tajweed-engine
+Source snapshot: https://github.com/quran-ws/quran-tajweed/tree/18efc6e299a54d3ac36ec293f09dab634b3a4719
+Corpus version 0.5.0, © 2026 Quranpedia, CC BY 4.0.
+License: https://creativecommons.org/licenses/by/4.0/
+Engine license: MIT (used offline for generation; not bundled).
+Independent cross-check: cpfair/quran-tajweed, commit 496f71cd191da00fa2a37ded79dbbddb033bb0ad.
+https://github.com/cpfair/quran-tajweed/tree/496f71cd191da00fa2a37ded79dbbddb033bb0ad
+Annotation data CC BY 4.0, same license URL. Exact source edition:
+https://github.com/cpfair/quran-tajweed/files/7281388/quran-uthmani.txt
+Mueen generated the spans from the unchanged Tanzil text using selected stable
+rules, compared them with the licensed second dataset through strict alignment,
+expanded approved marks to existing grapheme clusters, and excluded disagreements,
+ambiguous clusters and unsupported contexts. Source rules were not changed.
+Mueen's resulting annotation data is made available under CC BY 4.0.
+No claim that either publisher endorses Mueen or reviewed Mueen's resulting spans.
+Not a comprehensive teaching mushaf or a substitute for qualified instruction.

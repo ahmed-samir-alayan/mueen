@@ -37,7 +37,10 @@
       closeSources: "إغلاق المصادر", closeLegend: "إغلاق دليل التجويد", returnReading: "العودة إلى موضع القراءة", returnShort: "رجوع",
       textCredit: "نص عثماني من مشروع تنزيل", metadataCredit: "فهرس الصفحات والسور · تنزيل",
       reference: "مرجع مقابلة النص · مجمع الملك فهد", typeface: "خط نوتو نسخ عربي",
-      tajweedSource: "زبدة التجويد ومتنه", tajweedCredit: "إشارات مبسّطة على نص حفص · إعداد مُعين",
+      tajweedSource: "قواعد التجويد · موسوعة القرآن (Quranpedia)", tajweedCredit: "ترخيص CC BY 4.0 · مواضع منتقاة آليًا في مُعين",
+      tajweedFeedbackTitle: "ملاحظات التجويد",
+      tajweedFeedbackNote: "ألوان التجويد إرشادية واختيارية، ومواضعها منتقاة بتحقق آلي ولم تُراجع جميعها من مختص. ولا تُغني عن التلقي من معلّم متقن. إن لاحظت موضعًا يحتاج إلى تصحيح، نرحّب بملاحظتك مع اسم السورة ورقم الآية والحكم.",
+      tajweedFeedbackStore: "أرسل ملاحظتك عبر صفحة مُعين في المتجر", tajweedFeedbackGithub: "الإبلاغ عبر GitHub",
       continueSurah: "تابع السورة", surahNext: (name,page) => `تابع سورة ${name} في الصفحة ${page}`,
       pagination: "التنقّل بين الصفحات", previous: "الصفحة السابقة", next: "الصفحة التالية",
       juz: "الجزء", sajdah: "آية سجدة", findSurah: "ابحث عن سورة",
@@ -46,7 +49,7 @@
       bookmarkAdded: "حُفظ موضع القراءة. يمكنك العودة إليه من الرئيسية أو الفهرس.", bookmarkRemoved: "أُزيلت علامة القراءة.",
       tajweed: "ألوان التجويد", tajweedShort: "التجويد", legend: "دليل ألوان التجويد", saveError: "تعذّر حفظ موضع القراءة على هذا الجهاز.",
       bookmarkError: "تعذّر تحديث علامة القراءة. حاول مرة أخرى.",
-      colorError: "تعذّر عرض ألوان التجويد. يمكنك متابعة القراءة.", partialColors: "توضح الألوان مواضع محددة من الأحكام الأساسية. أحكام الوقف وسائر المواضع قد تظهر بلا تلوين."
+      colorError: "تعذّر عرض ألوان التجويد. يمكنك متابعة القراءة.", partialColors: "توضح الألوان بعض المواضع التي اجتازت التحقق الآلي. لا تشمل جميع أحكام التجويد، ولا تغني عن التلقي من معلّم متقن."
     },
     en: {
       more: "More", title: "Mushaf", edition: "Hafs ʿan ʿAsim · Uthmani script", index: "Index", display: "Reading view",
@@ -56,7 +59,10 @@
       closeSources: "Close sources", closeLegend: "Close Tajweed key", returnReading: "Return to reading", returnShort: "Return",
       textCredit: "Uthmani text by the Tanzil Project", metadataCredit: "Page and surah index · Tanzil",
       reference: "Text comparison reference · King Fahd Complex", typeface: "Noto Naskh Arabic typeface",
-      tajweedSource: "Zubdat al-Tajwid and its verse manual", tajweedCredit: "Selected hints on the Hafs text · prepared by Mueen",
+      tajweedSource: "Tajweed Rule Corpus · Quranpedia", tajweedCredit: "CC BY 4.0 · automated selection by Mueen",
+      tajweedFeedbackTitle: "Tajweed feedback",
+      tajweedFeedbackNote: "Optional colors provide guidance at positions selected through automated checks; not every position has been reviewed by a specialist. They do not replace learning with a qualified teacher. If you notice a possible correction, please include the surah, ayah number and rule.",
+      tajweedFeedbackStore: "Send feedback via Mueen’s Store listing", tajweedFeedbackGithub: "Report on GitHub",
       continueSurah: "Continue surah", surahNext: (name,page) => `Continue Surah ${name} on page ${page}`,
       pagination: "Page navigation", previous: "Previous page", next: "Next page",
       juz: "Juz", sajdah: "Prostration verse", findSurah: "Find a surah",
@@ -65,7 +71,7 @@
       bookmarkAdded: "Reading position saved. Return to it from Home or the index.", bookmarkRemoved: "Bookmark removed.",
       tajweed: "Tajweed colors", tajweedShort: "Tajweed", legend: "Tajweed color key", saveError: "Reading position could not be saved on this device.",
       bookmarkError: "Could not update the bookmark. Try again.",
-      colorError: "Tajweed colors could not be loaded. You can continue reading.", partialColors: "Colors mark selected, basic rules. Stops and other rules may appear without color."
+      colorError: "Tajweed colors could not be loaded. You can continue reading.", partialColors: "Colors mark selected positions that passed automated checks, not all Tajweed rules. Learn recitation from a qualified teacher."
     }
   };
 
@@ -88,7 +94,7 @@
   let savedPosition = "";
   let notice;
   const t = key => {
-    if (key === "tajweedCheck") return language === "en" ? "Tajweed markings cross-check" : "مقارنة مواضع التلوين";
+    if (key === "tajweedCheck") return language === "en" ? "Independent annotation cross-check · CC BY 4.0" : "مقارنة مستقلة لمواضع التلوين · CC BY 4.0";
     if (key === "audioCredit") return language === "en" ? "Recitation streaming" : "بث تسجيلات التلاوة";
     if (key === "timingCredit") return language === "en" ? "2016 word timings, filtered and compressed" : "توقيت الكلمات، إصدار ٢٠١٦، مفلتر ومضغوط";
     return labels[language][key];

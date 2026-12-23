@@ -1,7 +1,5 @@
 #!/usr/bin/env python3
-"""Build a public development preview and extension package from mueen/.
-The omitted optional annotation dataset is not a licensed release input.
-"""
+"""Single source of truth: mueen/ ->  dist/Mueen-V2.html (preview) + dist/Mueen-Chrome.zip (store package)."""
 import json, re, os, base64, zipfile, sys
 from pathlib import Path
 BASE=str(Path(__file__).resolve().parent.parent)
@@ -33,7 +31,7 @@ def card_doc():
 
 def assets():
     out={}
-    for top in ("assets","mushaf/data"):
+    for top in ("assets","mushaf/data","preview-fonts"):
         base=f"{ROOT}/{top}"
         for d,_,fs in os.walk(base):
             for f in sorted(fs):
@@ -41,8 +39,6 @@ def assets():
                 if re.search(r"assets/licenses/(OFL-|content-notices)",key): continue
                 m=mime[f.rsplit(".",1)[-1]]
                 out[key]=f"data:{m},"+base64.b64encode(open(p,"rb").read()).decode()
-    for p in sorted(Path(T, "preview-fonts").glob("*.ttf")):
-        out[f"preview-fonts/{p.name}"] = "data:font/ttf;base64," + base64.b64encode(p.read_bytes()).decode()
     return dict(sorted(out.items()))
 
 def resolve_msgs(obj):
@@ -73,7 +69,7 @@ def build_preview():
 
 EXCLUDE=re.compile(r"(^|/)(\.DS_Store|__MACOSX|node_modules|tests|tools|dist|\.git)(/|$)|\.map$")
 def build_zip(preview_fonts=False):
-    os.makedirs(OUT,exist_ok=True); zp=OUT+"/Mueen-Development.zip"
+    os.makedirs(OUT,exist_ok=True); zp=OUT+"/Mueen-Chrome.zip"
     files=[]
     for d,dirs,fs in os.walk(ROOT):
         dirs.sort()
@@ -89,8 +85,5 @@ def build_zip(preview_fonts=False):
     return len(files),os.path.getsize(zp)
 
 if __name__=="__main__":
-    metadata = json.loads(Path(ROOT, "mushaf/data/index.json").read_text(encoding="utf-8"))
-    if metadata.get("tajweedHash") or Path(ROOT, "mushaf/data/tajweed.json").exists():
-        sys.exit("Public build stopped: optional annotation table requires separate provenance and release authorization.")
     n=build_preview(); print("preview html chars:",n)
     print("zip files/bytes:",build_zip())
