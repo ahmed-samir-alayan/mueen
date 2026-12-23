@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="docs/promotional/ar-marquee.png" alt="مُعين — معين على ما يعينك" width="100%">
+  <a href="https://github.com/ahmed-samir-alayan/mueen/raw/refs/heads/main/docs/promotional/mueen-sunbreak.gif"><img src="https://github.com/ahmed-samir-alayan/mueen/raw/refs/heads/main/docs/promotional/mueen-sunbreak.webp" alt="مُعين — معين على ما يعينك، لوحة زيتية بأمواج متحركة وسحب وانعكاس الشمس." width="100%"></a>
 
   # مُعين — Mueen
 
