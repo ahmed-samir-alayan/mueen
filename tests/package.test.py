@@ -6,6 +6,7 @@ def check(label,cond,extra=""):
     global ok; ok&=bool(cond); print(f"  {'PASS' if cond else 'FAIL'}  {label}{('  ('+extra+')') if extra else ''}")
 print("== store package checks")
 check("manifest.json is at the zip root (required by the Chrome Web Store)","manifest.json" in names)
+check("Mueen copyright and MIT license included verbatim", "LICENSE" in names and z.read("LICENSE") == (Path(__file__).resolve().parent.parent / "LICENSE").read_bytes())
 m=json.loads(z.read("manifest.json")); loc={l:json.loads(z.read(f"_locales/{l}/messages.json")) for l in ("ar","en")}
 check("manifest_version 3 and version 2.0.0",m["manifest_version"]==3 and m["version"]=="2.0.0",m["version"])
 msgs=set(re.findall(r"__MSG_(\w+)__",json.dumps(m)))
