@@ -12,7 +12,7 @@
 
 ## ما هو مُعين؟
 
-مُعين إضافة مفتوحة المصدر لمتصفح Chrome، وهي تطوير لإضافة [أذكار](https://github.com/ahmed-samir-alayan/azkar-store). تهدف إلى جعل ذكر الله أقرب إلى المسلم أثناء التصفح، بتجربة هادئة تحترم اختياراته وخصوصيته.
+مُعين إضافة مفتوحة المصدر لمتصفح Chrome، تجمع القرآن الكريم ومواقيت الصلاة والذكر والمسبحة والتذكيرات في تجربة واحدة هادئة تحترم اختيارات المسلم وخصوصيته، وتعينه على اغتنام أوقات التصفّح.
 
 ### المزايا
 
@@ -30,13 +30,17 @@
 
 ## التثبيت والتطوير
 
-للإصدار المنشور، استخدم [متجر Chrome](https://chromewebstore.google.com/detail/libagpbppfgncllgoakcnfcoalfohijm). هذه الشجرة هي مصدر الإصدار 2.0.0؛ قد يظل المتجر يعرض أذكار حتى يكتمل اعتماد التحديث وتوزيعه.
+يمكن تثبيت مُعين من [متجر Chrome](https://chromewebstore.google.com/detail/libagpbppfgncllgoakcnfcoalfohijm)، أو تشغيله محليًا من المصدر.
 
 للتطوير المحلي (Chrome 116+):
 
 1. استنسخ المستودع بالأمر أدناه.
 2. افتح `chrome://extensions`، فعّل **Developer mode**، ثم اختر **Load unpacked** وحدّد المجلد `mueen/` داخل المستودع.
 3. بعد التعديل، اضغط **Reload** من صفحة الإضافات. استخدم ملف المعاينة للاختبارات السريعة وChrome الحقيقي لاختبار الصلاحيات والتثبيت والترقية.
+
+وإذا كانت لديك حزمة ZIP، فكّ الضغط عنها واختر المجلد الذي يحتوي على `manifest.json` في **Load unpacked**.
+
+**التوافق:** الإصدار الحالي مختبَر على Chrome للكمبيوتر. يمكن تجربة الحزمة على المتصفحات المبنية على Chromium، مثل Edge وBrave، لكن لم يُتحقق من كل وظائفها عليها. لا توجد حزمة معتمدة لـFirefox أو Safari.
 
 ### البناء والاختبارات
 
@@ -74,7 +78,7 @@ python3 tests/tajweed-contrast.py
 
 ## الترخيص والنسب
 
-الكود الأصلي للمشروع متاح بترخيص [MIT](LICENSE)، باسم **Eng. Ahmed Samir**. يمكن استخدامه وتعديله وإعادة توزيعه مع الإبقاء على إشعار حقوق النشر والترخيص. للقرآن والتفاسير والخطوط وبيانات التوقيت والتجويد وغيرها تراخيص مستقلة؛ راجع [THIRD-PARTY.md](THIRD-PARTY.md) و[حالة المصدر](SOURCE-STATUS.md).
+الكود الأصلي للمشروع متاح بترخيص [MIT](LICENSE)، باسم **Eng. Ahmed Samir**. يمكن استخدامه وتعديله وإعادة توزيعه مع الإبقاء على إشعار حقوق النشر والترخيص. يُضمَّن الترخيص أيضًا داخل حزمة الإضافة لضمان بقاء النسب عند التوزيع المستقل. للقرآن والتفاسير والخطوط وبيانات التوقيت والتجويد وغيرها تراخيص مستقلة؛ راجع [THIRD-PARTY.md](THIRD-PARTY.md) و[حالة المصدر](SOURCE-STATUS.md).
 
 ---
 
@@ -82,7 +86,7 @@ python3 tests/tajweed-contrast.py
 
 <img src="docs/promotional/en-marquee.png" alt="Mueen — Your companion in remembrance" width="100%">
 
-**Mueen is an open-source Chrome extension for daily remembrance, Quran reading, prayer times and tasbih.** Evolved from [Azkar](https://github.com/ahmed-samir-alayan/azkar-store), it is an ongoing charity dedicated to deceased Muslims.
+**Mueen is an open-source Chrome extension for daily remembrance, Quran reading, prayer times and tasbih.** It brings these practices together in a calm browsing experience that respects personal preferences and privacy. Mueen is an ongoing charity dedicated to deceased Muslims.
 
 - Mushaf reading by page or ayah, surah index search, bookmarks, recitation and optional Tajweed color guidance.
 - On-device prayer times, configurable reminders, and Hijri/Gregorian calendars.
@@ -95,10 +99,18 @@ python3 tests/tajweed-contrast.py
 
 ### Install and develop
 
-Install the published extension from the [Chrome Web Store](https://chromewebstore.google.com/detail/libagpbppfgncllgoakcnfcoalfohijm). This repository contains the V2.0.0 source; the published listing may remain Azkar until the update is approved and distributed.
+Install Mueen from the [Chrome Web Store](https://chromewebstore.google.com/detail/libagpbppfgncllgoakcnfcoalfohijm), or run it locally from the source.
 
-For development, clone the repository, open `chrome://extensions` in Chrome 116+, enable **Developer mode**, choose **Load unpacked**, and select `mueen/`. Reload after changes. Run the build commands above with Python 3.9+ and Node.js 20+. They produce an offline preview and a reproducible extension ZIP. See [test instructions](tests/README.md), [contributing guide](CONTRIBUTING.md) and [changelog](CHANGELOG.md).
+For development, clone the repository, open `chrome://extensions` in Chrome 116+, enable **Developer mode**, choose **Load unpacked**, and select `mueen/`. For an extension ZIP, extract it first and select the folder containing `manifest.json`. Reload after changes. The desktop Chrome build is tested; Chromium-based browsers such as Edge and Brave may work but are not fully verified. Firefox and Safari do not have supported builds yet. Run the build commands above with Python 3.9+ and Node.js 20+. They produce an offline preview and a reproducible extension ZIP. See [test instructions](tests/README.md), [contributing guide](CONTRIBUTING.md) and [changelog](CHANGELOG.md).
 
 ### Privacy, feedback and license
 
-Mueen uses no developer account, ads or analytics trackers. Reminder processing is local; Chrome may sync certain preferences, and recitation streams from its providers. Read the [privacy policy](https://ahmed-samir-alayan.github.io/mueen/Privacy-Policy.html) for details. Report bugs and suggestions in [GitHub Issues](https://github.com/ahmed-samir-alayan/mueen/issues), including possible Tajweed corrections (surah, ayah, rule). The optional hints are automated selections, not a complete specialist-reviewed edition. Original software is [MIT licensed](LICENSE), copyright **Eng. Ahmed Samir**; third-party content has independent terms listed in [THIRD-PARTY.md](THIRD-PARTY.md) and [SOURCE-STATUS.md](SOURCE-STATUS.md).
+Mueen uses no developer account, ads or analytics trackers. Reminder processing is local; Chrome may sync certain preferences, and recitation streams from its providers. Read the [privacy policy](https://ahmed-samir-alayan.github.io/mueen/Privacy-Policy.html) for details. Report bugs and suggestions in [GitHub Issues](https://github.com/ahmed-samir-alayan/mueen/issues), including possible Tajweed corrections (surah, ayah, rule). The optional hints are automated selections, not a complete specialist-reviewed edition. Original software is [MIT licensed](LICENSE), copyright **Eng. Ahmed Samir**. The license is also included in the extension package; third-party content has independent terms listed in [THIRD-PARTY.md](THIRD-PARTY.md) and [SOURCE-STATUS.md](SOURCE-STATUS.md).
+
+---
+
+### تاريخ المشروع · Project history
+
+بدأت رحلة مُعين بمشروع [أذكار (Azkar)](https://github.com/ahmed-samir-alayan/azkar-store)، ثم تطوّرت إلى المشروع الحالي.
+
+Mueen grew from this earlier project into the broader extension it is today.
